@@ -296,7 +296,7 @@ window.Quarto = {
   </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
@@ -384,28 +384,9 @@ window.Quarto = {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Auf dieser Seite</h2>
-   
-  <ul>
-  <li><a href="#welche-entscheidung-optimieren-wir" id="toc-welche-entscheidung-optimieren-wir" class="nav-link active" data-scroll-target="#welche-entscheidung-optimieren-wir">1 · Welche Entscheidung optimieren wir?</a>
-  <ul class="collapse">
-  <li><a href="#max-im-controlling-min-im-or-tableau" id="toc-max-im-controlling-min-im-or-tableau" class="nav-link" data-scroll-target="#max-im-controlling-min-im-or-tableau">Max im Controlling, Min im OR-Tableau</a></li>
-  </ul></li>
-  <li><a href="#von-grenzen-zu-gleichungen" id="toc-von-grenzen-zu-gleichungen" class="nav-link" data-scroll-target="#von-grenzen-zu-gleichungen">2 · Von Grenzen zu Gleichungen</a></li>
-  <li><a href="#das-tableau-verstehen-und-bedienen" id="toc-das-tableau-verstehen-und-bedienen" class="nav-link" data-scroll-target="#das-tableau-verstehen-und-bedienen">3 · Das Tableau verstehen und bedienen</a>
-  <ul class="collapse">
-  <li><a href="#woher-kommen-die-neuen-zahlen" id="toc-woher-kommen-die-neuen-zahlen" class="nav-link" data-scroll-target="#woher-kommen-die-neuen-zahlen">Woher kommen die neuen Zahlen?</a></li>
-  </ul></li>
-  <li><a href="#zwei-phasen-statt-unzulässigem-start" id="toc-zwei-phasen-statt-unzulässigem-start" class="nav-link" data-scroll-target="#zwei-phasen-statt-unzulässigem-start">4 · Zwei Phasen statt unzulässigem Start</a></li>
-  <li><a href="#abbruchfälle-richtig-deuten" id="toc-abbruchfälle-richtig-deuten" class="nav-link" data-scroll-target="#abbruchfälle-richtig-deuten">5 · Abbruchfälle richtig deuten</a></li>
-  <li><a href="#quellen-und-abgrenzung" id="toc-quellen-und-abgrenzung" class="nav-link" data-scroll-target="#quellen-und-abgrenzung">Quellen und Abgrenzung</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -416,7 +397,7 @@ window.Quarto = {
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page-right">
 
     
   
@@ -428,7 +409,43 @@ window.Quarto = {
 </header>
 
 
-<p><strong>Interaktiv lernen:</strong> Neun Beispiele, eigene Min-/Max-Modelle, exakte Brüche und Übungen zur Aufstellung, Pivotwahl und Zeilenrechnung. Arbeite zuerst selbst; die Lösung lässt sich anschließend schrittweise aufdecken.</p>
+<p><strong>Interaktiv lernen:</strong> Neun Beispiele, eine abspielbare visuelle Demo und ein eigener Übungsmodus. Zeilen, Spalten und Pivot werden direkt im Tableau hervorgehoben; animierte Zahlen zeigen, wie aus alten Werten neue entstehen.</p>
+<section id="das-visuelle-tutorial" class="level2">
+<h2 class="anchored" data-anchor-id="das-visuelle-tutorial">Das visuelle Tutorial</h2>
+<p><strong>So startest du:</strong> „Demo abspielen“ führt vom Modell bis zur Lösung. Links siehst du die markierten Tableau-Schritte, rechts die passende Erklärung. Mit den Kapiteln oder dem Positionsregler springst du direkt zu einer Stelle. Tippe Zeilen- und Spaltenköpfe an: Die ganze Auswahl färbt sich violett; „Algorithmusfokus“ bringt dich zur Demo-Markierung zurück. Im Modus „Selbst rechnen“ bleiben neue Zeilenwerte zunächst verdeckt.</p>
+<section id="simplex-studio" aria-label="Interaktives Simplex-Tutorial">
+<div class="sx-studio-heading"><div><p class="sx-eyebrow">SIMPLEX · SCHRITT FÜR SCHRITT</p><h2 class="anchored">Sieh dem Algorithmus beim Rechnen zu.</h2><p>Demo abspielen, jederzeit anhalten und jede Zeile, Spalte und Zahl selbst erkunden.</p></div><label for="sx-mode">Lernmodus <select id="sx-mode"><option value="demo">Geführte Demo · alle Rechenwege</option><option value="practice">Selbst rechnen · Werte aufdecken</option></select></label></div>
+<div class="sx-model-bar"><label for="sx-case">Beispiel <select id="sx-case"></select></label><p id="sx-model"></p></div>
+<details class="sx-model-details"><summary>Min/Max-Umformung, Normalisierung und Startbasis</summary><p id="sx-conversion"></p><p id="sx-normalization"></p></details>
+<nav class="sx-chapters" aria-label="Tutorial-Kapitel"><button type="button" data-chapter="setup">01 · Aufstellen</button><button type="button" data-chapter="pivot">02 · Pivot finden</button><button type="button" data-chapter="arithmetic">03 · Zeilen rechnen</button><button type="button" data-chapter="basis">04 · Basis wechseln</button><button type="button" data-chapter="result">05 · Ergebnis</button></nav>
+<div class="sx-controls"><button type="button" id="sx-play" aria-pressed="false">▶ Demo abspielen</button><button type="button" id="sx-back">← Zurück</button><button type="button" id="sx-next">Nächster Schritt →</button><button type="button" id="sx-replay-step">Schritt wiederholen</button><button type="button" id="sx-reset">Von vorn</button><label for="sx-speed">Zeit pro Schritt <select id="sx-speed"><option value="6000">6 Sekunden · erklärt</option><option value="10000">10 Sekunden · in Ruhe</option><option value="3000">3 Sekunden · Überblick</option><option value="1500">1,5 Sekunden · schnell</option></select></label></div>
+<div class="sx-timeline"><label for="sx-timeline">Demo-Position</label><input type="range" id="sx-timeline" min="0" max="1" value="0" step="1"><p id="sx-step" aria-live="polite"></p></div>
+<div class="sx-progress-track" aria-hidden="true"><div id="sx-progress"></div></div>
+<div id="sx-phase-banner" class="sx-phase-banner"></div>
+<p id="sx-setup-guide" class="sx-setup-guide"></p><ol id="sx-algorithm" class="sx-algorithm" aria-label="Ablauf einer Simplex-Runde"></ol>
+<div class="sx-player-bar" aria-label="Demo-Steuerung am Tableau"><button type="button" id="sx-mini-back" aria-label="Vorheriger Demo-Schritt">←</button><button type="button" id="sx-mini-play" aria-label="Demo abspielen oder pausieren">▶ Abspielen</button><button type="button" id="sx-mini-next" aria-label="Nächster Demo-Schritt">Weiter →</button><span id="sx-mini-step"></span></div>
+<div class="sx-workspace">
+<div class="sx-board">
+<div class="sx-board-heading"><h3 id="sx-table-caption" class="anchored">Vom Modell zum Starttableau</h3><div class="sx-legend"><span class="sx-dot sx-blue">Spalte</span><span class="sx-dot sx-orange">Pivotzeile</span><span class="sx-dot sx-green">Pivot ⊙</span></div></div>
+<div id="sx-equations" class="sx-equations"></div>
+<div class="sx-table-wrap" id="sx-table-wrap" tabindex="0" role="region" aria-label="Simplex-Tableau, bei Bedarf horizontal scrollbar"><table id="sx-table"></table></div>
+<div class="sx-selection-bar"><p id="sx-selection" aria-live="polite"></p><button type="button" id="sx-selection-reset" hidden="">Algorithmusfokus</button></div>
+<div id="sx-metrics" class="sx-metrics"></div>
+<div id="sx-operation-visual" class="sx-operation-visual" hidden=""><h4 class="anchored">Zahlenfluss · Alt → Rechenregel → Neu</h4><p id="sx-operation-formula"></p><div id="sx-row-machine" class="sx-row-machine" tabindex="0" role="region" aria-label="Zeilenoperation im Zahlenfluss"></div></div>
+<div class="sx-cell-workbench"><h4 class="anchored">Eine Zahl unter der Lupe</h4><p id="sx-origin" aria-live="polite"></p><div id="sx-flow" class="sx-flow" aria-live="polite"></div></div>
+<details><summary>Basislösung, Kosten und Zielwert nachlesen</summary><p id="sx-costs"></p><p id="sx-basis-details"></p><p id="sx-result"></p></details>
+</div>
+<div class="sx-tutorial" role="complementary" aria-label="Erklärung zum aktuellen Tableau-Schritt"><p id="sx-tutorial-kicker" class="sx-eyebrow"></p><h3 id="sx-tutorial-title" class="anchored"></h3><p id="sx-explanation" aria-live="polite"></p><div id="sx-calculation" class="sx-calculation"></div><h4 class="anchored">Warum machen wir das?</h4><p id="sx-why"></p><div class="sx-takeaway"><strong>Das nimmst du mit</strong><p id="sx-takeaway"></p></div></div>
+</div>
+<fieldset id="sx-practice" hidden=""><legend>Selbst rechnen · bevor du weitergehst</legend><p>Welche Variable tritt ein, welche Zeile begrenzt ihren Anstieg? Du kannst direkt die farbigen Zeilen- und Spaltenköpfe im Tableau antippen oder die Auswahlfelder nutzen.</p><label for="sx-column">Pivotspalte <select id="sx-column"></select></label><label for="sx-row">Pivotzeile <select id="sx-row"></select></label><button type="button" id="sx-check">Pivotwahl prüfen</button><button type="button" id="sx-hint">Hinweis</button><p id="sx-feedback" aria-live="polite"></p><label for="sx-answer">Neue rechte Seite der normierten Pivotzeile <input id="sx-answer" type="text" autocomplete="off" placeholder="z. B. 3/2"></label><button type="button" id="sx-check-cell">Rechnung prüfen</button><p id="sx-cell-feedback" aria-live="polite"></p></fieldset>
+<noscript>Für das interaktive Tableau bitte JavaScript aktivieren. Die Grundlagen unterhalb bleiben ohne JavaScript lesbar.</noscript>
+</section>
+<script src="../simplex-core.js"></script>
+<script src="../simplex-studio.js"></script>
+</section>
+<section id="grundlagen-zum-nachlesen" class="level2">
+<h2 class="anchored" data-anchor-id="grundlagen-zum-nachlesen">Grundlagen zum Nachlesen</h2>
+</section>
 <section id="welche-entscheidung-optimieren-wir" class="level2">
 <h2 class="anchored" data-anchor-id="welche-entscheidung-optimieren-wir">1 · Welche Entscheidung optimieren wir?</h2>
 <p>Im Controlling ist eine typische Frage: <strong>Welche Produktionsmengen erzielen bei begrenzten Ressourcen den höchsten Gesamtdeckungsbeitrag?</strong> Bei mehreren knappen Ressourcen genügt eine einzige Rangfolge nach relativem Deckungsbeitrag nicht allgemein. Ein lineares Programm (LP) stellt alle Grenzen gleichzeitig dar.</p>
@@ -456,33 +473,7 @@ window.Quarto = {
 <p>Die Kosten <span class="math inline">\(c_B\)</span> gehören zu den aktuellen Basisvariablen. Für jede Spalte rechnen wir</p>
 <p><span class="math display">\[\delta_j=\sum_i c_{B_i}a_{ij}-c_j.\]</span></p>
 <p>Im <strong>Min-Tableau</strong> ist <span class="math inline">\(\delta_j&gt;0\)</span> ein Verbesserungsindikator. Erhöhen wir diese Nichtbasisvariable um <span class="math inline">\(t\)</span>, verändert sich das Ziel um <span class="math inline">\(-\delta_j t\)</span>. Der Quotiententest <span class="math inline">\(\min\{b_i/a_{ij}:a_{ij}&gt;0\}\)</span> begrenzt <span class="math inline">\(t\)</span>, damit kein Basiswert negativ wird. Ein Quotient von null ist erlaubt. Die Studio-Automatik verwendet bei der Spaltenwahl den kleinsten geeigneten Variablenindex (Bland-Regel); nicht zwingend das größte δ. In den Übungen ist jede zulässige verbessernde Pivotwahl erlaubt.</p>
-<p><strong>Erst selbst wählen, dann weiterklicken.</strong> Die Übung prüft die eigene Auswahl ohne die Lösung vorwegzunehmen. „Nächster Schritt“ zeigt anschließend Spalte, Quotienten, Normierung, einzelne Eliminierungen und Basiswechsel. Tippe eine Zahl an, um ihre Rechnung zu sehen. Während eines Zwischenzustands wird die δ-Zeile bewusst ausgeblendet: Erst nach Abschluss aller Operationen ist die neue Basis kanonisch.</p>
-<div id="simplex-studio">
-<label for="sx-case">Beispiel <select id="sx-case"></select></label>
-<p id="sx-model"></p><p id="sx-conversion"></p>
-<details><summary>Normalisierung und Startbasis</summary><p id="sx-normalization"></p></details>
-<div class="sx-controls">
-<button type="button" id="sx-back">Zurück</button><button type="button" id="sx-next">Nächster Schritt</button><button type="button" id="sx-reset">Reset</button>
-<button type="button" id="sx-play" aria-pressed="false">Automatisch weiter</button>
-<label for="sx-speed">Zeit pro Schritt <select id="sx-speed"><option value="3000">3 Sekunden</option><option value="1500">1,5 Sekunden</option><option value="6000">6 Sekunden</option></select></label>
-</div>
-<p id="sx-step"></p><p id="sx-explanation" aria-live="polite"></p>
-<p id="sx-costs"></p>
-<div class="sx-table-wrap" tabindex="0" role="region" aria-label="Simplex-Tableau, bei Bedarf horizontal scrollbar"><table id="sx-table"></table></div>
-<p id="sx-origin" aria-live="polite"></p><p id="sx-result" aria-live="polite"></p>
-<fieldset id="sx-practice"><legend>Selbst rechnen · bevor du weitergehst</legend>
-<p>Welche Variable tritt ein, welche Zeile begrenzt ihren Anstieg?</p>
-<label for="sx-column">Pivotspalte <select id="sx-column"></select></label>
-<label for="sx-row">Pivotzeile <select id="sx-row"></select></label>
-<button type="button" id="sx-check">Pivotwahl prüfen</button><button type="button" id="sx-hint">Hinweis</button>
-<p id="sx-feedback" aria-live="polite"></p>
-<label for="sx-answer">Neue rechte Seite der normierten Pivotzeile <input id="sx-answer" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 3/2"></label>
-<button type="button" id="sx-check-cell">Rechnung prüfen</button><p id="sx-cell-feedback" aria-live="polite"></p>
-</fieldset>
-<noscript>Für das interaktive Tableau bitte JavaScript aktivieren. Die Einführung und Regeln sind auch ohne JavaScript lesbar.</noscript>
-</div>
-<script src="../simplex-core.js"></script>
-<script src="../simplex-studio.js"></script>
+<p><strong>Erst zuschauen, dann selbst rechnen.</strong> In der Demo sind die Rechenwege sichtbar; im Übungsmodus prüfst du deine eigene Auswahl und deckst neue Werte erst nach deinem Versuch auf. „Nächster Schritt“ führt durch Spaltenwahl, Quotienten, Pivotmarkierung, Normierung, einzelne Eliminierungen und Basiswechsel. Tippe eine Zahl an, um ihre Rechnung zu sehen. Während eines Zwischenzustands wird die δ-Zeile bewusst ausgeblendet: Erst nach Abschluss aller Operationen ist die neue Basis kanonisch.</p>
 <section id="woher-kommen-die-neuen-zahlen" class="level3">
 <h3 class="anchored" data-anchor-id="woher-kommen-die-neuen-zahlen">Woher kommen die neuen Zahlen?</h3>
 <p>Ist das Pivotelement <span class="math inline">\(p=a_{rk}\)</span>, wird zunächst <strong>die ganze Pivotzeile</strong> geteilt: <span class="math inline">\(Z_r^{neu}=Z_r^{alt}/p\)</span>, einschließlich ihrer rechten Seite. Anschließend gilt für jede andere Zeile <span class="math inline">\(i\)</span>:</p>

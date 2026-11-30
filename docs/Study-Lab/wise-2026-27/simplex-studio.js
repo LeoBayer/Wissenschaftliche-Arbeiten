@@ -12,96 +12,218 @@ const cases=[
  {name:'Unbeschränkt · fehlende Obergrenze',sense:'max',c:[1],constraints:[k([1],'>=',1)],story:'Mindestens 1 Einheit, positiver Deckungsbeitrag, aber keine obere Kapazitätsgrenze: Das Modell besitzt keinen endlichen maximalen Wert.'}
 ];
 cases.push({name:'Alternative Optima',sense:'max',c:[1,1],constraints:[k([1,1],'<=',4)],story:'Jeder Punkt auf x1+x2=4 ist optimal. Vergleiche (4,0) und (0,4): beide liefern 4.'},{name:'Negative rechte Seite',sense:'min',c:[1],constraints:[k([-1],'<=',-4)],story:'−x1 ≤ −4 wird zu x1 ≥ 4 normalisiert. Das Minimum ist 4.'},{name:'Redundante Gleichungen',sense:'min',c:[1],constraints:[k([1],'=',1),k([2],'=',2)],story:'Die zweite Gleichung wiederholt die erste. Eine künstliche Null-Basiszeile muss vor Phase II entfernt werden.'});
-let customModel=null;
-let model,frames=[],index=0,timer=null,selectedCol=null;
+let customModel=null,model,frames=[],index=0,timer=null,selectedCol=null,selectedRow=null,inspected=null;
 const expr=a=>a.map((v,i)=>`${v}·x${i+1}`).join(' + ').replaceAll('+ -','− ');
-function frame(state,text,extra={}){return {state,text,stable:true,...extra};}
-function stop(){root.getAnimations({subtree:true}).forEach(a=>a.cancel());if(timer!==null)clearTimeout(timer);timer=null;$('play').textContent='Automatisch weiter';$('play').setAttribute('aria-pressed','false');}
-function load(){stop();model=$('case').value==='custom'?customModel:cases[Number($('case').value)];selectedCol=null;const state=C.start(model);frames=[frame(state,'Startbasis: Nichtbasisvariablen sind 0; die rechte Seite enthält die Basiswerte.')];index=0;
- $('model').textContent=`${model.story} Original: ${model.sense} f = ${expr(model.c)}. `+model.constraints.map(c=>`${expr(c.a)} ${c.op.replace('<=','≤').replace('>=','≥')} ${c.b}`).join('; ')+'. Alle x ≥ 0.';
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const practiceMode=()=>$('mode').value==='practice';
+const terminal=f=>['optimal','infeasible','unbounded'].includes(f.kind);
+function clearMotion(){root.getAnimations({subtree:true}).forEach(a=>a.cancel());root.querySelectorAll('.sx-flight').forEach(e=>e.remove());}
+function syncPlayer(){$('mini-play').textContent=timer!==null?'Ⅱ Pause':index===frames.length-1?'↻ Wiederholen':'▶ Abspielen';$('mini-play').setAttribute('aria-pressed',String(timer!==null));}
+function stop(){clearMotion();if(timer!==null)clearTimeout(timer);timer=null;$('play').textContent=index===frames.length-1?'↻ Demo wiederholen':'▶ Demo abspielen';$('play').setAttribute('aria-pressed','false');syncPlayer();}
+function buildFrames(m){
+ let s=C.start(m),out=[];const add=(kind,text,extra={})=>{if(out.length>=1800)throw Error('Anzeigegrenze von 1800 Schritten erreicht. Bitte ein kleineres Modell verwenden.');out.push({kind,text,state:s,stable:true,chapter:'pivot',...extra});};
+ add('model','Zuerst das Modell: Was dürfen wir entscheiden, was begrenzt uns und was wollen wir optimieren?',{chapter:'setup'});
+ add('conversion',m.sense==='max'?'Maximieren wird Minimieren: Wir negieren nur die Zielfunktion, nicht die Nebenbedingungen.':'Das Modell ist schon ein Minimierungsproblem. Die Kosten können direkt übernommen werden.',{chapter:'setup'});
+ s.rows.forEach((_,row)=>add('constraint',`Nebenbedingung ${row+1} wird zu einer Tableau-Zeile. Zusatzvariablen machen aus Ungleichungen Gleichungen.`,{row,chapter:'setup'}));
+ add('start-basis','Die Einheitsvektoren bilden die Startbasis. Nichtbasisvariablen sind 0; die rechten Seiten sind die Basiswerte.',{chapter:'setup'});
+ add('cost','Jetzt ordnen wir jeder Basisvariable ihre Kosten cB zu. Diese Kosten bestimmen die δ-Zeile.',{chapter:'setup'});
+ add('delta','Für jede Nichtbasisspalte berechnen wir δ = Σ cB·a − c. Klicke eine δ-Zelle an, um alle Summanden zu sehen.',{chapter:'setup'});
+ for(let iteration=1;iteration<=201;iteration++){
+  if(iteration>200)throw Error('Iterationsgrenze erreicht.');
+  const c=C.choice(s);
+  add('test','Prüfe zuerst die δ-Zeile: Kann eine Nichtbasisvariable das Minimierungsziel noch senken?',{iteration});
+  if(c.kind==='pivot'){
+   const source=s,details={row:c.row,col:c.col,ratios:c.ratios,source,iteration};
+   add('column',`${s.names[c.col]} tritt ein: δ = ${c.delta[c.col]} > 0. Die Automatik nimmt den kleinsten geeigneten Variablenindex (Bland-Regel).`,details);
+   add('ratio',`Wie weit darf ${s.names[c.col]} steigen? Nur positive Spalteneinträge liefern eine obere Grenze. Z${c.row+1} hat den kleinsten zulässigen Quotienten.`,details);
+   add('pivot',`Die Kreuzung von Spalte ${s.names[c.col]} und Zeile Z${c.row+1} ist das Pivotelement ${s.rows[c.row][c.col]}. ${s.names[s.basis[c.row]]} verlässt die Basis.`,details);
+   const p=C.pivot(s,c.row,c.col);
+   for(const step of p.steps){s=step.after;add(step.kind,step.text,{...details,step,stable:step.kind==='basis',chapter:step.kind==='basis'?'basis':'arithmetic'});}
+   add('recalculate','Die neue Basis steht. δ und Zielwert werden jetzt aus den neuen cB-Kosten berechnet.',{...details,chapter:'basis'});
+  }else if(c.kind==='phase-end'){
+   add('phase-check','Phase I erreicht w = 0. Es gibt eine zulässige Lösung des Originalproblems. Jetzt müssen künstliche Basisvariablen bereinigt werden.',{chapter:'phase',iteration});
+   const p=C.phaseTwo(s);
+   for(const step of p.cleanup){const source=s;s=step.after||step.state;add(step.kind,'Bereinigung · '+step.text,{step,source,row:step.row,col:step.col,stable:!step.after||step.kind==='basis',chapter:'phase',iteration});}
+   const source=s;s=p.next;add('transition','Künstliche Spalten verschwinden. Für Phase II setzen wir die Originalkosten ein und berechnen δ neu.',{source,chapter:'phase',iteration});
+  }else{
+   add(c.kind,c.kind==='optimal'?'Alle δ ≤ 0: Keine Nichtbasisvariable verbessert das Min-Ziel. Wir lesen die optimale Lösung und den Originalzielwert ab.':c.kind==='infeasible'?'Phase I endet mit w > 0. Die künstlichen Variablen lassen sich nicht alle auf 0 bringen: Das Originalproblem ist unzulässig.':'Eine verbessernde Spalte hat keinen positiven Eintrag. Kein Quotient begrenzt den Anstieg: Das Modell ist unbeschränkt.',{chapter:'result',iteration,col:c.col,ratios:c.ratios});
+   break;
+  }
+ }
+ return out;
+}
+function load(){
+ stop();model=$('case').value==='custom'?customModel:cases[Number($('case').value)];frames=buildFrames(model);index=0;selectedCol=null;selectedRow=null;inspected=null;
+ $('model').textContent=model.story;
  $('conversion').textContent=model.sense==='max'?`Wir rechnen min g = −f = ${expr(model.c.map(v=>q(v).neg()))}. Nur die Zielfunktion wird negiert; Nebenbedingungen bleiben unverändert. Am Ende gilt f = −g.`:'Wir rechnen direkt min g = f. Der Originalwert entspricht dem internen Wert.';
- $('normalization').textContent=state.normalization.join(' ');$('feedback').textContent='';$('cell-feedback').textContent='';render();}
-function advance(){
- if(index<frames.length-1){index++;render();return;}
- const f=frames[index],s=f.state,c=C.choice(s);
- if(frames.length>1800){stop();$('explanation').textContent='Schrittgrenze erreicht. Bitte ein kleineres Modell verwenden.';return;}
- if(!f.stable){stop();return;}
- if(c.kind==='pivot'){
-  const details={row:c.row,col:c.col,ratios:c.ratios,source:s};
-  frames.push(frame(s,`1 · Pivotspalte: ${s.names[c.col]} tritt ein. δ = ${c.delta[c.col]} > 0. Bei mehreren Kandidaten wählen wir den kleinsten Variablenindex (Bland-Regel).`,{...details,kind:'column'}));
-  frames.push(frame(s,`2 · Quotiententest: nur positive Spalteneinträge zählen. Der kleinste nichtnegative Quotient liegt in Z${c.row+1}. Bei Gleichstand entscheidet der kleinere Basisvariablenindex.`,{...details,kind:'ratio'}));
-  const p=C.pivot(s,c.row,c.col);
-  for(const step of p.steps)frames.push(frame(step.after,step.text,{...details,step,kind:step.kind,stable:step.kind==='basis'}));
-  index++;render();return;
- }
- if(c.kind==='phase-end'){
-  const p=C.phaseTwo(s);for(const step of p.cleanup){if(step.after)frames.push(frame(step.after,'Bereinigung · '+step.text,{step,kind:step.kind,stable:step.kind==='basis'}));else if(step.state)frames.push(frame(step.state,'Bereinigung · '+step.text,{kind:'cleanup'}));}frames.push(frame(p.next,`Phase I endet mit w = 0: Das Originalproblem ist zulässig. ${p.cleanup.length?'Künstliche Null-Basisvariablen bereinigt; redundante Zeilen entfernt, falls erforderlich. ':''}Künstliche Spalten entfernt. Originalkosten eingesetzt und δ vollständig neu berechnet.`,{kind:'transition'}));index++;render();return;
- }
- stop();render();
+ $('normalization').textContent=frames[0].state.normalization.join(' ');$('feedback').textContent='';$('cell-feedback').textContent='';$('timeline').max=String(frames.length-1);render();
 }
-function next(){
- // Selection/ratio/micro-operation frames are already queued.
- if(index<frames.length-1){index++;render();}else advance();
-}
-function formula(f,i,j){const step=f.step,s=f.state;if(step?.kind==='normalize'&&i===step.row)return `Z${i+1}, ${j===s.names.length?'b':s.names[j]}: ${step.before.rows[i][j]} / (${step.before.rows[i][step.col]}) = ${s.rows[i][j]}`;
- if(step?.kind==='eliminate'&&i===step.row)return `Z${i+1}, ${j===s.names.length?'b':s.names[j]}: ${step.before.rows[i][j]} − (${step.factor}) · (${step.before.rows[step.pivotRow][j]}) = ${s.rows[i][j]}`;
- return `Z${i+1}, ${j===s.names.length?'b':s.names[j]} = ${s.rows[i][j]}. ${step?'In diesem Teilschritt unverändert.':'Aktueller Koeffizient; die Originaleingaben stehen im Modell.'}`;}
+function go(i){stop();index=Math.max(0,Math.min(frames.length-1,i));selectedCol=null;selectedRow=null;inspected=null;render();}
+function next(){if(index<frames.length-1){index++;selectedCol=null;selectedRow=null;inspected=null;render();}}
+function formula(f,i,j){const st=f.step,s=f.state;if(st?.kind==='normalize'&&i===st.row)return `Z${i+1}, ${j===s.names.length?'b':s.names[j]}: ${st.before.rows[i][j]} / (${st.before.rows[i][st.col]}) = ${s.rows[i][j]}`;
+ if(st?.kind==='eliminate'&&i===st.row)return `Z${i+1}, ${j===s.names.length?'b':s.names[j]}: ${st.before.rows[i][j]} − (${st.factor}) · (${st.before.rows[st.pivotRow][j]}) = ${s.rows[i][j]}`;
+ return `Z${i+1}, ${j===s.names.length?'b':s.names[j]} = ${s.rows[i][j]}. ${st?'In diesem Teilschritt unverändert.':'Aktueller Koeffizient; wähle eine Zeile oder Spalte, um sie im ganzen Tableau zu verfolgen.'}`;}
+const stages=[['test','1','Verbesserung prüfen'],['column','2','Spalte wählen'],['ratio','3','Engpass suchen'],['pivot','4','Pivot markieren'],['normalize','5','Pivotzeile teilen'],['eliminate','6','Spalte nullen'],['basis','7','Basis wechseln']];
 function render(){
- const f=frames[index],s=f.state,c=C.choice(s),n=s.names.length;
- $('step').textContent=`Schritt ${index+1} · Phase ${s.phase} · ${f.stable?'Basis-Tableau':'Zeilenrechnung in Arbeit; Basiswechsel noch nicht abgeschlossen'}`;
- $('explanation').textContent=f.text;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){$('explanation').getAnimations().forEach(a=>a.cancel());$('explanation').animate([{opacity:.3,transform:'translateY(.4rem)'},{opacity:1,transform:'none'}],{duration:350});}$('back').disabled=index===0;
- const end=index===frames.length-1&&['optimal','infeasible','unbounded'].includes(c.kind);
- $('next').disabled=end;$('play').disabled=end;
- if(end)stop();
- const table=$('table');table.replaceChildren();const caption=document.createElement('caption');caption.textContent='Kurskonvention: Minimierung; δ = Σ cB·a − c. Zahlen antippen: Herkunft und Rechenregel.';table.append(caption);
- const head=document.createElement('thead'),hr=document.createElement('tr');
- for(const title of ['cB','Basis',...s.names,'b','b/a']){const th=document.createElement('th');th.scope='col';th.textContent=title;hr.append(th);}head.append(hr);table.append(head);
- const body=document.createElement('tbody');
- s.rows.forEach((r,i)=>{const tr=document.createElement('tr');if(i===f.row)tr.classList.add('sx-row');
-  for(const text of [String(s.cost[s.basis[i]]),s.names[s.basis[i]]]){const th=document.createElement('th');th.scope='row';th.textContent=text;tr.append(th);}
-  r.forEach((v,j)=>{const td=document.createElement('td'),b=document.createElement('button');b.type='button';b.textContent=String(v);b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: ${v}. Rechenweg anzeigen`);b.onclick=()=>{showOrigin(f,i,j);};td.append(b);if(j===f.col){td.classList.add('sx-col');if(i===f.row){td.classList.add('sx-pivot');b.setAttribute('aria-label',`Pivotelement. ${b.getAttribute('aria-label')}`);}}tr.append(td);});
-  const ratio=document.createElement('td');ratio.textContent=f.ratios?(f.ratios[i]===null?'– (a ≤ 0)':String(f.ratios[i])):'–';tr.append(ratio);body.append(tr);
+ clearMotion();const f=frames[index],s=f.state,n=s.names.length,c=C.choice(s),table=$('table');
+ root.dataset.index=String(index);root.dataset.phase=String(s.phase);root.dataset.kind=c.kind;root.dataset.frame=f.kind;root.dataset.mode=$('mode').value;
+ $('step').textContent=`Schritt ${index+1} / ${frames.length} · Phase ${s.phase}${f.iteration?' · Runde '+f.iteration:''} · ${f.stable?'Basis-Tableau':'Zeilenrechnung in Arbeit; Basiswechsel folgt'}`;
+ $('explanation').textContent=f.text;$('back').disabled=index===0;$('next').disabled=index===frames.length-1;
+ $('mini-back').disabled=index===0;$('mini-next').disabled=index===frames.length-1;$('mini-step').textContent=`${index+1} / ${frames.length}`;syncPlayer();$('timeline').value=String(index);$('progress').style.width=`${100*(index+1)/frames.length}%`;
+ $('play').textContent=timer!==null?'Ⅱ Pause':index===frames.length-1?'↻ Demo wiederholen':'▶ Demo abspielen';
+ $('table-caption').textContent=f.chapter==='setup'?'Vom Modell zum Starttableau':terminal(f)?'Lösung und Abbruchkriterium':`Phase ${s.phase} · ${f.iteration||1}. Simplex-Runde`;
+ const rail=$('algorithm');rail.replaceChildren();let active=stages.findIndex(t=>t[0]===f.kind);if(f.kind==='recalculate')active=6;
+ for(const [i,[kind,num,title]] of stages.entries()){
+  const item=el('li',i===active?'is-current':i<active?'is-done':'');item.append(el('span','sx-stage-number',i<active?'✓':num),el('span','',title));if(i===active)item.setAttribute('aria-current','step');rail.append(item);
+ }
+ $('setup-guide').hidden=f.chapter!=='setup';$('algorithm').hidden=f.chapter==='setup';
+ $('setup-guide').textContent=({model:'1 · Modell lesen',conversion:'2 · Min/Max umformen',constraint:'3 · Gleichungen aufstellen','start-basis':'4 · Einheitsbasis finden',cost:'5 · Basiskosten zuordnen',delta:'6 · δ-Zeile berechnen'})[f.kind]||'';
+ $('phase-banner').textContent=s.phase===1?'PHASE I · Zulässigkeit herstellen · min w = Σ künstliche Variablen':'PHASE II · Originalziel optimieren · Kurskonvention min';
+ const equations=$('equations');equations.replaceChildren();
+ const objective=el('div','sx-equation'+(f.kind==='conversion'?' is-active':''));objective.append(el('strong','',`${model.sense} f = ${expr(model.c)}`));if(f.kind!=='model')objective.append(el('span','sx-equation-arrow','↓'),el('span','',`min ${s.phase===1?'g (erst nach Phase I)':'g'} = ${expr(model.c.map(v=>model.sense==='max'?q(v).neg():v))}`));equations.append(objective);
+ model.constraints.forEach((constraint,i)=>{const row=el('div','sx-equation'+(f.kind==='constraint'&&i===f.row?' is-active':''));row.append(el('span','',`${expr(constraint.a)} ${constraint.op.replace('<=','≤').replace('>=','≥')} ${constraint.b}`));if(f.chapter!=='setup'||!['model','conversion'].includes(f.kind))row.append(el('span','sx-equation-arrow','→'),el('span','',frames[0].state.rows[i].slice(0,-1).map((v,j)=>v.cmp(0)!==0?`${v}·${frames[0].state.names[j]}`:null).filter(Boolean).join(' + ').replaceAll('+ -','− ')+' = '+frames[0].state.rows[i].at(-1)));equations.append(row);});
+ equations.hidden=!['model','conversion','constraint'].includes(f.kind);
+ table.replaceChildren();const caption=el('caption','','Min-Tableau · δ = Σ cB·a − c · Spaltenkopf, Zeilenkopf oder Zahl antippen.');table.append(caption);
+ const head=el('thead'),hr=el('tr');for(const [j,title] of ['cB','Basis / Zeile',...s.names,'b','b/a'].entries()){const th=el('th');th.scope='col';if(j>=2&&j<n+2){const b=el('button','sx-col-select',title);b.type='button';b.dataset.col=String(j-2);b.setAttribute('aria-label',`Spalte ${title} auswählen`);b.onclick=()=>selectColumn(j-2);th.append(b);}else th.textContent=title;hr.append(th);}head.append(hr);table.append(head);
+ const body=el('tbody');s.rows.forEach((r,i)=>{const tr=el('tr');tr.dataset.row=String(i);const cb=el('th','sx-cb',String(s.cost[s.basis[i]]));cb.scope='row';tr.append(cb);const basis=el('th');basis.scope='row';const rowButton=el('button','sx-row-select',`${s.names[s.basis[i]]} · Z${i+1}`);rowButton.type='button';rowButton.dataset.row=String(i);rowButton.setAttribute('aria-label',`Zeile ${i+1} auswählen, Basis ${s.names[s.basis[i]]}`);rowButton.onclick=()=>selectRow(i);basis.append(rowButton);tr.append(basis);
+  r.forEach((v,j)=>{const td=el('td');td.dataset.col=String(j);const b=el('button','sx-cell');b.type='button';b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: ${v}. Rechenweg anzeigen`);const active=f.step&&['normalize','eliminate'].includes(f.kind)&&i===f.step.row;
+   if(active&&!practiceMode())b.append(el('small','sx-old',String(f.step.before.rows[i][j])),el('span','sx-cell-arrow','↓'));
+   if(active&&practiceMode()&&!f.revealed?.has(`${i}:${j}`))b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: Wert verdeckt. Zum Aufdecken aktivieren`);
+   const value=el('span','sx-value',active&&practiceMode()&&!f.revealed?.has(`${i}:${j}`)?'?':String(v));b.append(value);b.dataset.value=String(v);b.onclick=()=>{value.textContent=String(v);b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: ${v}. Rechenweg anzeigen`);showOrigin(f,i,j);};td.append(b);tr.append(td);
+  });const ratio=el('td','sx-ratio-cell');ratio.textContent=f.ratios?(f.ratios[i]===null?'– (a ≤ 0)':String(f.ratios[i])):'–';tr.append(ratio);body.append(tr);
  });table.append(body);
- const foot=document.createElement('tfoot'),dr=document.createElement('tr');for(const text of ['','δ',...Array.from({length:n+1},(_,j)=>f.stable?String(C.objective(s)[j]):'…'),'']){const td=document.createElement('td');if(f.stable&&dr.children.length>=2&&dr.children.length<n+3){const j=dr.children.length-2,b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=()=>{$('origin').textContent=(j===n?'Zielwert':'δ für '+s.names[j])+': '+s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) · (${r[j]})`).join(' + ')+(j===n?'':` − (${s.cost[j]})`)+` = ${C.objective(s)[j]}`;};td.append(b);}else td.textContent=text;dr.append(td);}foot.append(dr);table.append(foot);
- $('costs').textContent='Aktuelle Kosten c: '+s.names.map((name,j)=>`${name}: ${s.cost[j]}`).join(' · ');
- $('origin').textContent=f.step?f.text+' · Tippe eine Zahl der bearbeiteten Zeile für ihre vollständige Rechnung an.':'Tippe eine Tableau-Zahl an. Rahmen = Pivotspalte; fett umrandete Zelle = Pivot; Zeilenmarkierung = austretende Basisvariable.';
- const sol=C.solution(s);
- $('result').textContent=!f.stable?'Zwischenzustand: Erst nach allen Zeilenoperationen ist die neue Basislösung ablesbar.':c.kind==='infeasible'?`Unzulässig: min w = ${C.objective(s).at(-1)} > 0. Künstliche Variablen können nicht alle null werden. Kein Originaloptimum.`:c.kind==='unbounded'?'Unbeschränkt: Verbessernde Spalte, aber kein positiver Eintrag für einen Engpass. Kein endlicher Optimalwert.':`Basislösung: ${sol.x.map((x,i)=>`x${i+1} = ${x}`).join(', ')}. ${s.phase===1?`Hilfsziel w = ${C.objective(s).at(-1)}; noch kein Originaloptimum.`:`Interner Wert g = ${sol.internal}; Original f = ${sol.value}. ${c.kind==='optimal'?'Optimal: alle δ ≤ 0.':'Noch nicht optimal.'}`}`;
- $('practice').hidden=!f.stable||c.kind!=='pivot';
- if(!$('practice').hidden){$('column').replaceChildren();const placeholder=new Option('Bitte wählen','');$('column').add(placeholder);s.names.forEach((name,j)=>{if(!s.basis.includes(j))$('column').add(new Option(name,String(j)));});$('row').replaceChildren(new Option('Bitte wählen',''));s.rows.forEach((_,i)=>$('row').add(new Option(`Z${i+1}`,String(i))));$('answer').value='';$('feedback').textContent='';$('cell-feedback').textContent='';}
- renderExtras(f);root.dataset.index=String(index);root.dataset.phase=String(s.phase);root.dataset.kind=c.kind;
+ const foot=el('tfoot'),dr=el('tr');dr.append(el('td'),el('th','','δ = cB·A − c'));
+ for(let j=0;j<=n;j++){const td=el('td');td.dataset.col=String(j);if(f.stable){const b=el('button','',String(C.objective(s)[j]));b.type='button';b.setAttribute('aria-label',j===n?'Zielwert erklären':`δ für ${s.names[j]} erklären`);b.onclick=()=>showDelta(j);td.append(b);}else td.textContent='…';dr.append(td);}dr.append(el('td'));foot.append(dr);table.append(foot);
+ $('costs').textContent='Kosten c: '+s.names.map((name,j)=>`${name}: ${s.cost[j]}`).join(' · ');
+ const sol=C.solution(s);$('result').textContent=!f.stable?'Zwischenzustand: Erst nach allen Zeilenoperationen ist die neue Basislösung ablesbar.':c.kind==='infeasible'?`Unzulässig: min w = ${C.objective(s).at(-1)} > 0. Künstliche Variablen können nicht alle null werden. Kein Originaloptimum.`:c.kind==='unbounded'?'Unbeschränkt: Verbessernde Spalte, aber kein positiver Eintrag für einen Engpass. Kein endlicher Optimalwert.':`Basislösung: ${sol.x.map((x,i)=>`x${i+1} = ${x}`).join(', ')}. ${s.phase===1?`Hilfsziel w = ${C.objective(s).at(-1)}; noch kein Originaloptimum.`:`Interner Wert g = ${sol.internal}; Original f = ${sol.value}. ${c.kind==='optimal'?'Optimal: alle δ ≤ 0.':'Noch nicht optimal.'}`}`;
+ $('basis-details').textContent=s.basis.map((j,i)=>`Z${i+1}: ${s.names[j]} = ${s.rows[i].at(-1)}, cB = ${s.cost[j]}`).join(' · ');
+ const metrics=$('metrics');metrics.replaceChildren();metrics.append(el('div','',`Basis: ${s.basis.map(j=>s.names[j]).join(', ')}`),el('strong','',f.stable?(s.phase===1?`Hilfsziel w = ${C.objective(s).at(-1)}`:`Originalziel f = ${sol.value}`):'Zeilenrechnung …'));
+ $('practice').hidden=!practiceMode()||!f.stable||c.kind!=='pivot';
+ if(!$('practice').hidden){$('column').replaceChildren(new Option('Bitte wählen',''));s.names.forEach((name,j)=>{if(!s.basis.includes(j))$('column').add(new Option(name,String(j)));});$('row').replaceChildren(new Option('Bitte wählen',''));s.rows.forEach((_,i)=>$('row').add(new Option(`Z${i+1}`,String(i))));$('answer').value='';$('feedback').textContent='';$('cell-feedback').textContent='';}
+ renderSetup(f);renderNarration(f);renderOperation(f);renderGeometry(f);paint();
+ root.querySelectorAll('[data-chapter]').forEach(b=>{const current=b.dataset.chapter===f.chapter;b.classList.toggle('is-active',current);b.setAttribute('aria-pressed',String(current));});
+ if(index===frames.length-1&&timer!==null){clearTimeout(timer);timer=null;$('play').textContent='↻ Demo wiederholen';$('play').setAttribute('aria-pressed','false');syncPlayer();}
+ animateFocus(f);if(f.step&&['normalize','eliminate'].includes(f.kind)&&!practiceMode())animateRows(f);
 }
-$('check').onclick=()=>{const f=frames[index],s=f.state;const col=Number($('column').value),row=Number($('row').value);if($('column').value===''||$('row').value===''){$('feedback').textContent='Wähle zuerst eine Spalte und eine Zeile.';return;}
- try{C.pivot(s,row,col);selectedCol=col;$('feedback').textContent=`Richtig: ${s.names[col]} verbessert das Min-Ziel und Z${row+1} erfüllt den Quotiententest. Berechne nun die neue rechte Seite dieser Pivotzeile.`;}catch(e){$('feedback').textContent=s.basis.includes(col)||C.objective(s)[col].cmp(0)<=0?'Noch nicht: Eine eintretende Nichtbasisvariable braucht δ > 0.':'Noch nicht: Nutze nur a > 0 und wähle den kleinsten Quotienten b/a; null ist erlaubt.';}};
-$('check-cell').onclick=()=>{const s=frames[index].state;if(selectedCol===null||$('column').value===''||$('row').value===''){$('cell-feedback').textContent='Prüfe zunächst eine zulässige Pivotwahl.';return;}try{const col=Number($('column').value),row=Number($('row').value);C.pivot(s,row,col);const target=s.rows[row].at(-1).div(s.rows[row][col]);$('cell-feedback').textContent=q($('answer').value).cmp(target)===0?'Richtig: Die gesamte Pivotzeile wird durch das Pivotelement geteilt.':'Noch nicht: Neue rechte Seite = alte rechte Seite / Pivotelement. Die Lösung bleibt verborgen.';}catch(e){$('cell-feedback').textContent='Prüfe Pivotwahl und Zahleneingabe (z. B. 3/2 oder 1,5).';}};
-$('hint').onclick=()=>{$('feedback').textContent='Suche eine Nichtbasisspalte mit δ > 0. Teile dann b durch jeden positiven Eintrag dieser Spalte. Der kleinste Quotient begrenzt den zulässigen Anstieg.';};
-$('column').onchange=$('row').onchange=()=>{selectedCol=null;$('feedback').textContent='Auswahl geändert – erneut prüfen.';$('cell-feedback').textContent='';};
-$('case').onchange=load;$('reset').onclick=load;$('back').onclick=()=>{stop();selectedCol=null;if(index)index--;render();};$('next').onclick=()=>{stop();selectedCol=null;next();};
-$('play').onclick=()=>{if(timer!==null){stop();return;}if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('explanation').textContent='Reduzierte Bewegung aktiv: Bitte mit „Nächster Schritt“ im eigenen Tempo weitergehen.';return;}
- const tick=()=>{next();if(!$('next').disabled){timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');}else stop();};timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');};
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-
+function selectColumn(col){stop();selectedCol=col;const f=frames[index];if(!$('practice').hidden)$('column').value=String(col);paint();$('selection').textContent=`Deine Auswahl: Spalte ${f.state.names[col]}. Wähle zusätzlich eine Zeile für die Kreuzungszelle. Die Demo selbst bleibt unverändert.`;}
+function selectRow(row){stop();selectedRow=row;if(!$('practice').hidden)$('row').value=String(row);paint();const s=frames[index].state;$('selection').textContent=`Deine Auswahl: Z${row+1} (${s.names[s.basis[row]]})${selectedCol!==null?`, Kreuzungswert ${s.rows[row][selectedCol]}`:''}. Die Demo selbst bleibt unverändert.`;}
+function paint(){
+ const f=frames[index],s=f.state,manual=selectedCol!==null||selectedRow!==null;
+ let col=manual?selectedCol:f.col,row=manual?selectedRow:f.row;
+ if(!manual&&!['ratio','pivot','normalize','eliminate','basis','recalculate','constraint'].includes(f.kind))row=null;
+ if(!manual&&!['column','ratio','pivot','normalize','eliminate','basis','recalculate','unbounded'].includes(f.kind))col=null;
+ const table=$('table');table.dataset.selection=manual?'manual':'algorithm';
+ table.querySelectorAll('tr').forEach(tr=>{const i=Number(tr.dataset.row);const isBody=tr.dataset.row!==undefined;tr.classList.toggle('sx-row',isBody&&i===row);tr.classList.toggle('sx-working-row',isBody&&f.kind==='eliminate'&&i===f.step.row);tr.classList.toggle('sx-pivot-source',isBody&&f.kind==='eliminate'&&i===f.step.pivotRow);tr.classList.toggle('sx-start-basis',isBody&&f.kind==='start-basis');tr.classList.toggle('sx-constraint-muted',isBody&&f.kind==='constraint'&&i>f.row);
+  Array.from(tr.children).forEach((cell,j)=>{cell.classList.toggle('sx-col',col!==null&&col!==undefined&&j===col+2);cell.classList.toggle('sx-pivot',isBody&&row!=null&&col!=null&&i===row&&j===col+2);cell.classList.toggle('sx-unit',isBody&&f.kind==='start-basis'&&j===s.basis[i]+2);cell.classList.toggle('sx-cost-highlight',f.kind==='cost'&&(j===0||j===1));});
+ });
+ table.querySelectorAll('.sx-cell').forEach(b=>{const label=b.getAttribute('aria-label').replace(/^Pivotelement\. /,'');b.setAttribute('aria-label',(b.parentElement.classList.contains('sx-pivot')?'Pivotelement. ':'')+label);});
+ table.querySelectorAll('thead button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.col)===col)));
+ table.querySelectorAll('.sx-row-select').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.row)===row)));
+ table.querySelector('tfoot').classList.toggle('sx-delta-highlight',['test','delta','recalculate','optimal','infeasible'].includes(f.kind));
+ if(inspected)table.querySelector(`tbody tr[data-row="${inspected.i}"] td[data-col="${inspected.j}"]`)?.classList.add('sx-source');
+ $('selection-reset').hidden=!manual;
+ if(!manual)$('selection').textContent=col!==null&&col!==undefined?`Algorithmusfokus: Spalte ${s.names[col]}${row!==null&&row!==undefined?`, Pivotzeile Z${row+1}, Kreuzung ${s.rows[row][col]}`:''}. Blau = Spalte · Orange = Pivotzeile · Ring = Pivot.`:'Tableau erkunden: Zeilenkopf oder Spaltenkopf antippen. Deine Auswahl wird violett markiert.';
+}
+function renderNarration(f){
+ const s=f.state,source=f.source||s,c=C.choice(source),d=C.objective(s),n=s.names.length;
+ const titles={model:'Was soll optimiert werden?',conversion:'Nur das Zielvorzeichen ändern',constraint:`Aus Bedingung ${f.row+1} wird eine Zeile`,'start-basis':'Die Basis sichtbar ablesen',cost:'Kosten der Basis zuordnen',delta:'Verbesserung messbar machen',test:'Gibt es noch eine Verbesserung?',column:'Die eintretende Variable wählen',ratio:'Die engste Grenze finden',pivot:'Hier wird umgeformt',normalize:'Aus dem Pivot wird eine 1',eliminate:'Alle anderen Einträge werden 0',basis:'Eine Variable rein, eine raus',recalculate:'Neue Basis, neue δ-Werte','phase-check':'Zulässigkeit erreicht',transition:'Von Phase I nach Phase II',redundant:'Eine überflüssige Gleichung entfernen',optimal:'Optimum erreicht',infeasible:'Keine zulässige Lösung',unbounded:'Keine endliche Grenze'};
+ $('tutorial-title').textContent=titles[f.kind]||'Basis bereinigen';$('tutorial-kicker').textContent=f.chapter==='setup'?'TUTORIAL · AUFSTELLUNG':terminal(f)?'TUTORIAL · ERGEBNIS':`TUTORIAL · ${f.chapter==='phase'?'PHASENWECHSEL':'ALGORITHMUS'}`;
+ const calc=$('calculation');calc.replaceChildren();let why='',takeaway='';
+ const line=(label,value,cls='')=>{const r=el('div','sx-calculation-line '+cls);r.append(el('span','',label),el('strong','',value));calc.append(r);};
+ if(f.kind==='model'){why='Das Tableau ist kein Zahlensalat: Jede Zeile steht für eine Grenze, jede Spalte für eine Variable. x-Werte sind Mengen, b sind verfügbare oder geforderte Mengen.';line('Ziel',`${model.sense} ${expr(model.c)}`);line('Variablen',model.c.map((_,j)=>`x${j+1} ≥ 0`).join(', '));takeaway='Lies zuerst das wirtschaftliche Modell, dann die Rechenregeln.';}
+ else if(f.kind==='conversion'){why='Die OR-Regel δ > 0 gilt hier für Minimierung. Ein Maximum wird deshalb als Minimum des negativen Ziels gerechnet.';line('Original',`${model.sense} f = ${expr(model.c)}`);line('Intern',`min g = ${expr(model.c.map(v=>model.sense==='max'?q(v).neg():v))}`);line('Rückrechnung',model.sense==='max'?'f = −g':'f = g');takeaway='Die Nebenbedingungen bleiben gleich. Nicht das ganze Tableau negieren.';}
+ else if(f.kind==='constraint'){why=s.normalization.filter(t=>t.startsWith(`Nebenbedingung ${f.row+1}:`)).join(' ');line('Rechte Seite',String(s.rows[f.row].at(-1)));line('Start-Basisvariable',s.names[s.basis[f.row]]);takeaway='Jeder Koeffizient wandert in die gleichnamige Spalte. Schlupf +1, Überschuss −1; künstliche Variablen sichern bei Bedarf die Startbasis.';}
+ else if(f.kind==='start-basis'){why='In jeder Basisspalte steht genau eine 1 und sonst 0. Setzen wir alle Nichtbasisvariablen auf 0, bleiben die Basiswerte direkt rechts stehen.';s.basis.forEach((j,i)=>line(`Z${i+1} · ${s.names[j]}`,String(s.rows[i].at(-1))));takeaway=s.phase===1?'Künstliche Variablen machen nur den Rechenstart möglich; Phase I muss sie auf 0 bringen.':'Die Schlupfwerte zeigen die anfänglich ungenutzten Kapazitäten.';}
+ else if(f.kind==='cost'){why=s.phase===1?'In Phase I kosten künstliche Variablen 1; alle anderen 0. So misst w die Summe der künstlichen Restmengen.':'cB kommt aus der Kostenzeile c: Suche die aktuelle Basisvariable und übernimm ihren Zielkoeffizienten.';s.basis.forEach((j,i)=>line(`Z${i+1} · c(${s.names[j]})`,String(s.cost[j])));takeaway='cB ist kein zusätzlicher frei gewählter Wert, sondern gehört zur jeweiligen Basisvariable.';}
+ else if(['delta','test','column','recalculate'].includes(f.kind)){
+  why='Bei δj > 0 senkt eine Erhöhung von xj um t das Min-Ziel um δj·t. Basisvariablen haben δ = 0. Die Automatik nutzt Bland, nicht zwingend das größte δ.';
+  s.names.forEach((name,j)=>{if(!s.basis.includes(j))line(`δ(${name})`,`${d[j]} ${d[j].cmp(0)>0?'→ verbessert':d[j].cmp(0)===0?'→ neutral':'→ verbessert nicht'}`,j===f.col?'is-selected':'');});
+  if(f.col!==undefined)line('Ausgewählt',s.names[f.col]);takeaway='δ = Σ cB·a − c. Tippe unten im Tableau auf einen δ-Wert für die vollständige Summe.';
+ }
+ else if(['ratio','pivot'].includes(f.kind)){
+  why='Mit jedem Anstieg der eintretenden Variable schrumpfen die Basiswerte um a·t. Der kleinste Quotient b/a verhindert, dass ein Basiswert negativ wird. a ≤ 0 liefert keine obere Grenze.';
+  source.rows.forEach((r,i)=>{const b=el('button','sx-ratio-card'+(i===f.row?' is-winner':''));b.type='button';b.setAttribute('aria-label',`Quotient Zeile ${i+1} anzeigen`);b.append(el('span','',`Z${i+1} · ${source.names[source.basis[i]]}`),el('strong','',r[f.col].cmp(0)>0?`${r.at(-1)} ÷ ${r[f.col]} = ${f.ratios[i]}`:`a = ${r[f.col]} ≤ 0 · entfällt`),el('span','',i===f.row?'✓ kleinster Quotient · verlässt die Basis':''));b.onclick=()=>selectRow(i);calc.append(b);});
+  takeaway=`Pivot: Z${f.row+1} × ${s.names[f.col]} = ${source.rows[f.row][f.col]}. Bei Quotientengleichstand entscheidet der kleinere Basisvariablenindex.`;
+ }
+ else if(f.kind==='normalize'){why='Die neue Basisspalte muss eine Einheitsvektorspalte werden. Dafür teilen wir wirklich jeden Wert der Pivotzeile durch das Pivotelement – auch b.';line('Operation',f.step.text);line('Pivotelement vorher',String(f.step.before.rows[f.step.row][f.step.col]));line('Pivotelement nachher','1');takeaway='Nur die Pivotzeile ändert sich. Wähle eine ihrer Zellen für die einzelne Bruchrechnung.';}
+ else if(f.kind==='eliminate'){why='Die neue Variable darf in keiner anderen Basisgleichung mehr vorkommen. Wir ziehen ein passendes Vielfaches der bereits normierten Pivotzeile ab.';line('Operation',f.step.text);line('Faktor = alter Spaltenwert',String(f.step.factor));line('Ziel in der Pivotspalte',`${f.step.factor} − (${f.step.factor}) × 1 = 0`);takeaway=f.step.factor.cmp(0)===0?'Der Faktor ist 0: Diese Zeile bleibt unverändert. Auch das gehört zum Algorithmus.':'Die Pivotzeile bleibt stehen. Nur die orange Arbeitszeile wird ersetzt; δ folgt erst nach dem Basiswechsel.';}
+ else if(f.kind==='basis'){const st=f.step;why='Die Eintrittsspalte ist jetzt ein Einheitsvektor. Deshalb ersetzt die eintretende Variable die bisherige Basisvariable dieser Zeile.';line('Verlässt',st.before.names[st.before.basis[st.row]]);line('Tritt ein',s.names[st.col]);line('Neuer Basiswert',String(s.rows[st.row].at(-1)));takeaway='Die Gleichungsmenge bleibt gleich. Wir lesen jetzt eine andere Basislösung ab und übernehmen ihre Kosten cB.';}
+ else if(f.kind==='phase-check'){why='Die Summe nichtnegativer künstlicher Variablen ist 0. Damit ist jede davon 0; das ursprüngliche Gleichungssystem besitzt eine zulässige Lösung.';line('Hilfsziel w','0');takeaway='Eine künstliche Variable kann trotz Wert 0 noch Basisvariable sein. Diese Basis wird vor Phase II bereinigt.';}
+ else if(f.kind==='redundant'){why='Nach der Bereinigung enthält diese Gleichung keine neue Information mehr: 0 = 0. Sie darf entfernt werden, damit keine künstliche Basisvariable zurückbleibt.';line('Verbleibende Zeilen',String(s.rows.length));takeaway='Eine redundante Gleichung bedeutet nicht, dass das ganze Modell unzulässig ist.';}
+ else if(f.kind==='transition'){why='Phase I hat nur die Zulässigkeit gesucht. Jetzt verschwinden die künstlichen Spalten; das ursprüngliche wirtschaftliche Ziel wird eingesetzt.';line('Phase','I → II');line('Künstliche Spalten',`${f.source.art.length} → 0`);line('Neue Kosten',s.cost.map(String).join(', '));takeaway='Nicht einfach mit den Phase-I-δ-Werten weiterrechnen: cB und δ werden mit den Originalkosten neu aufgebaut.';}
+ else if(f.kind==='optimal'){why='Alle Nichtbasis-δ sind nichtpositiv. Keine zulässige Eintrittsrichtung verbessert das Minimierungsziel. Die Nichtbasisvariablen sind 0, die Basiswerte stehen in b.';const sol=C.solution(s);sol.x.forEach((v,j)=>line(`x${j+1}`,String(v)));line('Interner Min-Wert g',String(sol.internal));line('Originalziel f',String(sol.value),'is-selected');takeaway=s.names.some((_,j)=>!s.basis.includes(j)&&d[j].cmp(0)===0)?'Es gibt ein Nichtbasis-δ = 0. Ein zulässiger positiver Schritt kann zu einem weiteren optimalen Punkt führen.':'Bei Max nicht die Rückrechnung vergessen: f = −g. Der Mengenvektor bleibt unverändert.';}
+ else if(f.kind==='infeasible'){why='Selbst im Minimum bleibt künstliche Restmenge übrig. Die Originalbedingungen können daher nicht gleichzeitig erfüllt werden.';line('min w',String(d.at(-1)));line('Schluss','Originalproblem unzulässig');takeaway='Es gibt keinen Originaloptimalwert. Nicht mit Phase II fortfahren.';}
+ else if(f.kind==='unbounded'){why='Das Ziel lässt sich verbessern, aber in der Eintrittsspalte ist kein a > 0 vorhanden. Keine Basisvariable erreicht beim Erhöhen ihre Nullgrenze.';line('Verbessernde Spalte',s.names[c.col]);line('Obere Schrittgrenze','keine');takeaway='Das Modell hat keinen endlichen Optimalwert. Prüfe wirtschaftlich, ob eine Kapazitäts- oder Absatzgrenze fehlt.';}
+ $('why').textContent=why;$('takeaway').textContent=takeaway;
+ $('origin').textContent='Zahl antippen → vollständige Zellrechnung. δ antippen → Kosten-Summe. Die farbige Auswahl erklärt den Algorithmus, verändert aber nicht die Demo.';
+}
+function showDelta(j){const f=frames[index],s=f.state,n=s.names.length;stop();$('origin').textContent=(j===n?'Zielwert':'δ für '+s.names[j])+': '+s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) · (${r[j]})`).join(' + ')+(j===n?'':` − (${s.cost[j]})`)+` = ${C.objective(s)[j]}`;const box=$('flow');box.replaceChildren();s.rows.forEach((r,i)=>box.append(el('span','',`cB(${s.names[s.basis[i]]}) ${s.cost[s.basis[i]]} × ${r[j]}`)));if(j<n)box.append(el('span','',`− c(${s.names[j]}) ${s.cost[j]}`));box.append(el('strong','',`= ${C.objective(s)[j]}`));}
 function showOrigin(f,i,j){
- (f.revealed??=new Set()).add(`${i}:${j}`);
- $('origin').textContent=formula(f,i,j);const box=$('flow');box.replaceChildren();const st=f.step;
+ stop();(f.revealed??=new Set()).add(`${i}:${j}`);inspected={i,j};if(i===f.step?.row)$('row-machine').querySelectorAll('.sx-new-vector .sx-chip strong')[j]?.replaceChildren(String(f.state.rows[i][j]));$('table').querySelectorAll('.sx-source').forEach(e=>e.classList.remove('sx-source'));paint();$('origin').textContent=formula(f,i,j);const box=$('flow');box.replaceChildren();const st=f.step;
  if(!st||!['normalize','eliminate'].includes(st.kind)||i!==st.row)return;
  const old=st.before.rows[i][j],factor=st.kind==='normalize'?st.before.rows[i][st.col]:st.factor;
  const terms=st.kind==='normalize'?[`Altzelle ${old}`,`÷ Pivot ${factor}`,`Neuzelle ${f.state.rows[i][j]}`]:[`Altzelle ${old}`,`− Faktor ${factor} × Pivotzeile ${st.before.rows[st.pivotRow][j]}`,`Neuzelle ${f.state.rows[i][j]}`];
- terms.forEach((t,k)=>{const el=document.createElement('span');el.textContent=t;box.append(el);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.2,transform:`translateX(${k===2?-24:24}px)`},{opacity:1,transform:'none'}],{duration:700,delay:k*180,fill:'backwards'});});
- const rows=$('table').querySelectorAll('tbody tr');[i,st.pivotRow??i].forEach(r=>rows[r]?.querySelectorAll('td')[j]?.classList.add('sx-source'));
+ terms.forEach((t,k)=>{const e=el('span','',t);box.append(e);if(motion())e.animate([{opacity:.1,transform:`translateY(${k===2?-12:12}px)`},{opacity:1,transform:'none'}],{duration:650,delay:k*130,fill:'backwards'});});
+ $('table').querySelector(`tbody tr[data-row="${st.pivotRow??i}"] td[data-col="${j}"]`)?.classList.add('sx-source');
 }
-function renderExtras(f){
- $('flow').replaceChildren();const s=f.state;
- const setup=$('setup-fields');setup.replaceChildren();
- if(index===0){const targets=[...s.basis.map((j,i)=>({label:`Basis Z${i+1}`,value:s.names[j],text:true})),...s.rows.flatMap((r,i)=>r.map((v,j)=>({label:`Z${i+1}, ${j===s.names.length?'b':s.names[j]}`,value:v}))),...s.cost.map((v,j)=>({label:`Kosten c(${s.names[j]})`,value:v})),...C.objective(s).map((v,j)=>({label:j===s.names.length?'Zielwert':`δ(${s.names[j]})`,value:v}))];
- for(const t of targets){const label=document.createElement('label');label.textContent=t.label+' ';const input=document.createElement('input');input.type='text';input.size=5;input.setAttribute('aria-label',t.label);input.dataset.expected=String(t.value);if(t.text)input.dataset.text='true';label.append(input);setup.append(label);}}
- $('setup').hidden=index!==0;
- const st=f.step;const active=st&&['normalize','eliminate'].includes(st.kind);$('operation').hidden=!active;
- if(active){$('operation-label').textContent=`${st.text}: Berechne ${s.names[0]} und b in Z${st.row+1} selbst. Die Werte im Tableau kannst du zur Kontrolle aufdecken.`;$('op-a').dataset.expected=String(s.rows[st.row][0]);$('op-b').dataset.expected=String(s.rows[st.row].at(-1));$('op-a').value='';$('op-b').value='';$('op-feedback').textContent='';}
- if(active){$('table').querySelectorAll('tbody tr')[st.row].querySelectorAll('button').forEach((b,j)=>{b.dataset.value=b.textContent;if(!f.revealed?.has(`${st.row}:${j}`))b.textContent='?';b.onclick=()=>{b.textContent=b.dataset.value;showOrigin(f,st.row,Array.from(b.parentElement.parentElement.querySelectorAll('td button')).indexOf(b));};});}
- const cb=$('basis-details');cb.textContent=s.basis.map((j,i)=>`Z${i+1}: Basis ${s.names[j]}, cB = c(${s.names[j]}) = ${s.cost[j]}, Wert = ${s.rows[i].at(-1)}`).join(' · ');
- const geo=$('geometry');geo.replaceChildren();if(model.c.length!==2||!f.stable)return;
+function renderOperation(f){
+ const st=f.step,active=st&&['normalize','eliminate'].includes(st.kind);$('operation').hidden=!active||!practiceMode();$('operation-visual').hidden=!active;$('flow').replaceChildren();
+ if(!active)return;
+ const s=f.state;$('operation-label').textContent=`${st.text}: Berechne ${s.names[0]} und b in Z${st.row+1} selbst.`;$('op-a').dataset.expected=String(s.rows[st.row][0]);$('op-b').dataset.expected=String(s.rows[st.row].at(-1));$('op-a').value='';$('op-b').value='';$('op-feedback').textContent='';
+ const board=$('row-machine');board.replaceChildren();const names=[...s.names,'b'];
+ const lane=(title,values,cls)=>{const row=el('div','sx-vector '+cls);row.append(el('strong','sx-vector-label',title));values.forEach((v,j)=>{const chip=el('button','sx-chip');chip.type='button';chip.append(el('small','',names[j]),el('strong','',String(v)));chip.onclick=()=>{const button=$('table').querySelector(`tbody tr[data-row="${st.row}"] td[data-col="${j}"] .sx-value`);if(button)button.textContent=String(s.rows[st.row][j]);showOrigin(f,st.row,j);};row.append(chip);});board.append(row);};
+ lane(`Alt · Z${st.row+1}`,st.before.rows[st.row],'sx-old-vector');
+ if(st.kind==='normalize')board.append(el('p','sx-machine-rule',`↓ Alle Zellen ÷ ${st.before.rows[st.row][st.col]} ↓`));
+ else{board.append(el('p','sx-machine-rule',`− (${st.factor}) × normierte Pivotzeile Z${st.pivotRow+1}`));lane('Pivotzeile',st.before.rows[st.pivotRow],'sx-pivot-vector');board.append(el('p','sx-machine-rule','↓ Spaltenweise verrechnen ↓'));}
+ lane(`Neu · Z${st.row+1}`,s.rows[st.row].map((v,j)=>practiceMode()&&!f.revealed?.has(`${st.row}:${j}`)?'?':v),'sx-new-vector');
+ $('operation-formula').textContent=st.text+' · einschließlich rechter Seite b';
+ if(!practiceMode()){const j=st.col;const old=st.before.rows[st.row][j];const terms=st.kind==='normalize'?[`Altzelle ${old}`,`÷ Pivot ${old}`,`Neuzelle ${s.rows[st.row][j]}`]:[`Altzelle ${old}`,`− Faktor ${st.factor} × Pivotzeile 1`,`Neuzelle ${s.rows[st.row][j]}`];terms.forEach(t=>$('flow').append(el('span','',t)));$('origin').textContent=formula(f,st.row,j);}
+}
+function animateFocus(f){
+ if(!motion())return;
+ const selectors={model:'.sx-equation',conversion:'.sx-equation.is-active',constraint:'.sx-equation.is-active, #sx-table .sx-row>*','start-basis':'#sx-table .sx-unit',cost:'#sx-table .sx-cost-highlight',delta:'#sx-table tfoot>*',test:'#sx-table tfoot td',column:'#sx-table .sx-col',ratio:'.sx-ratio-card',pivot:'#sx-table .sx-pivot',basis:'#sx-table .sx-row th',recalculate:'#sx-table tfoot td',transition:'#sx-table thead th',optimal:'.sx-calculation-line'};
+ const selector=selectors[f.kind];if(!selector)return;
+ root.querySelectorAll(selector).forEach((node,i)=>node.animate([{opacity:.2,transform:f.kind==='pivot'?'scale(1.12)':'translateY(6px)'},{opacity:1,transform:'none'}],{duration:650,delay:Math.min(i*65,400),fill:'backwards'}));
+}
+function animateRows(f){
+ if(!motion())return;const st=f.step,wrap=$('table-wrap'),rect=wrap.getBoundingClientRect(),rows=$('table').querySelectorAll('tbody tr');
+ const target=rows[st.row];if(!target)return;
+ target.querySelectorAll('td[data-col]').forEach((td,j)=>{
+  const dest=td.getBoundingClientRect(),source=rows[st.kind==='eliminate'?st.pivotRow:st.row].querySelector(`td[data-col="${j}"]`).getBoundingClientRect();
+  const flight=el('span','sx-flight',st.kind==='eliminate'?`− (${st.factor}) × ${st.before.rows[st.pivotRow][j]}`:`÷ ${st.before.rows[st.row][st.col]}`);
+  flight.setAttribute('aria-hidden','true');flight.style.left=`${dest.left-rect.left+wrap.scrollLeft}px`;flight.style.top=`${dest.top-rect.top+wrap.scrollTop}px`;flight.style.width=`${dest.width}px`;wrap.append(flight);
+  const a=flight.animate([{opacity:0,transform:`translateY(${source.top-dest.top-20}px) scale(.85)`},{opacity:1,offset:.25},{opacity:.95,offset:.7,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(10px) scale(.9)'}],{duration:Math.min(1100,Number($('speed').value)-450),delay:Math.min(j*55,250),fill:'both'});a.onfinish=()=>flight.remove();
+ });
+ $('row-machine').querySelectorAll('.sx-new-vector .sx-chip').forEach((chip,j)=>chip.animate([{opacity:.15,transform:'translateY(-18px)'},{opacity:1,transform:'none'}],{duration:600,delay:Math.min(j*55,250),fill:'backwards'}));
+}
+function renderSetup(f){
+ const setup=$('setup-fields');setup.replaceChildren();const s=frames[0].state;
+ $('setup').hidden=f.chapter!=='setup'||!practiceMode();
+ if(!$('setup').hidden){const targets=[...s.basis.map((j,i)=>({label:`Basis Z${i+1}`,value:s.names[j],text:true})),...s.rows.flatMap((r,i)=>r.map((v,j)=>({label:`Z${i+1}, ${j===s.names.length?'b':s.names[j]}`,value:v}))),...s.cost.map((v,j)=>({label:`Kosten c(${s.names[j]})`,value:v})),...C.objective(s).map((v,j)=>({label:j===s.names.length?'Zielwert':`δ(${s.names[j]})`,value:v}))];for(const t of targets){const label=el('label','',t.label+' '),input=el('input');input.type='text';input.size=5;input.setAttribute('aria-label',t.label);input.dataset.expected=String(t.value);if(t.text)input.dataset.text='true';label.append(input);setup.append(label);}}
+}
+$('selection-reset').onclick=()=>{selectedCol=null;selectedRow=null;paint();};
+$('check').onclick=()=>{const s=frames[index].state,col=Number($('column').value),row=Number($('row').value);if($('column').value===''||$('row').value===''){$('feedback').textContent='Wähle zuerst eine Spalte und eine Zeile.';return;}try{C.pivot(s,row,col);selectedCol=col;selectedRow=row;paint();$('feedback').textContent=`Richtig: ${s.names[col]} verbessert das Min-Ziel und Z${row+1} erfüllt den Quotiententest. Berechne nun die neue rechte Seite dieser Pivotzeile.`;}catch(e){$('feedback').textContent=s.basis.includes(col)||C.objective(s)[col].cmp(0)<=0?'Noch nicht: Eine eintretende Nichtbasisvariable braucht δ > 0.':'Noch nicht: Nutze nur a > 0 und wähle den kleinsten Quotienten b/a; null ist erlaubt.';}};
+$('check-cell').onclick=()=>{const s=frames[index].state;if(selectedCol===null||$('column').value===''||$('row').value===''){$('cell-feedback').textContent='Prüfe zunächst eine zulässige Pivotwahl.';return;}try{const col=Number($('column').value),row=Number($('row').value);C.pivot(s,row,col);const target=s.rows[row].at(-1).div(s.rows[row][col]);$('cell-feedback').textContent=q($('answer').value).cmp(target)===0?'Richtig: Die gesamte Pivotzeile wird durch das Pivotelement geteilt.':'Noch nicht: Neue rechte Seite = alte rechte Seite / Pivotelement. Die Lösung bleibt verborgen.';}catch(e){$('cell-feedback').textContent='Prüfe Pivotwahl und Zahleneingabe (z. B. 3/2 oder 1,5).';}};
+$('hint').onclick=()=>{$('feedback').textContent='Suche eine Nichtbasisspalte mit δ > 0. Teile dann b durch jeden positiven Eintrag dieser Spalte. Der kleinste Quotient begrenzt den zulässigen Anstieg.';};
+$('column').onchange=()=>{stop();selectedCol=$('column').value===''?null:Number($('column').value);paint();$('feedback').textContent='Auswahl geändert – erneut prüfen.';};
+$('row').onchange=()=>{stop();selectedRow=$('row').value===''?null:Number($('row').value);paint();$('feedback').textContent='Auswahl geändert – erneut prüfen.';};
+$('case').onchange=load;$('reset').onclick=load;$('back').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('mode').onchange=()=>{stop();selectedCol=null;selectedRow=null;inspected=null;render();};
+$('timeline').oninput=()=>go(Number($('timeline').value));
+root.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>{const i=frames.findIndex(f=>f.chapter===b.dataset.chapter);if(i>=0)go(i);});
+$('replay-step').onclick=()=>{stop();render();};
+$('play').onclick=()=>{
+ if(timer!==null){stop();return;}if(index===frames.length-1)index=0;
+ const tick=()=>{next();if(index<frames.length-1){timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');syncPlayer();}else stop();};
+ timer=setTimeout(tick,Number($('speed').value));render();root.querySelector('.sx-player-bar').scrollIntoView({behavior:motion()?'smooth':'instant',block:'start'});$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');syncPlayer();
+};
+$('mini-back').onclick=()=>go(index-1);$('mini-next').onclick=()=>go(index+1);$('mini-play').onclick=()=>$('play').click();
+$('speed').onchange=()=>{if(timer!==null){stop();$('play').click();}};
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+
+function renderGeometry(f){const s=f.state; const geo=$('geometry');geo.replaceChildren();if(model.c.length!==2||!f.stable)return;
  const num=v=>Number(q(v).n)/Number(q(v).d);const sol=C.solution(s),x=sol.x.map(num),bound=Math.max(5,...model.constraints.map(k=>Math.abs(num(k.b))),...x.map(Math.abs))*1.15;
  const pts=[];for(let i=0;i<=30;i++)for(let j=0;j<=30;j++){const a=i*bound/30,b=j*bound/30;if(model.constraints.every(k=>{const z=num(k.a[0])*a+num(k.a[1])*b-num(k.b);return k.op==='<='?z<=1e-8:k.op==='>='?z>=-1e-8:Math.abs(z)<bound/60;}))pts.push(`<circle cx="${30+a/bound*250}" cy="${280-b/bound*250}" r="2" fill="currentColor" opacity=".18"/>`);}
  geo.innerHTML=`<svg viewBox="0 0 330 310" role="img" aria-label="Zulässige Rasterpunkte und aktuelle Basislösung; Raster ist nur eine Anschauung, kein exakter Lösungsnachweis"><path d="M30 15V280H310" fill="none" stroke="currentColor"/>${pts.join('')}<circle cx="${30+x[0]/bound*250}" cy="${280-x[1]/bound*250}" r="6" fill="none" stroke="currentColor" stroke-width="3"/><text x="290" y="300" fill="currentColor">x1</text><text x="5" y="20" fill="currentColor">x2</text></svg><p>Raster = zulässige Punkte (nur Anschauung); Ring = aktuelle Basislösung (${sol.x.join(', ')}). Achsen von 0 bis ${bound.toFixed(1)}. Phase I kann außerhalb des Originalbereichs starten; bei Gleichheiten ist das Raster nur näherungsweise sichtbar.</p>`;
@@ -111,16 +233,13 @@ const extra=document.createElement('section');extra.innerHTML=`
 <details><summary>Eigene Modelle eingeben</summary><p>1–6 nichtnegative kontinuierliche Variablen, 1–8 Bedingungen. Kosten durch Leerzeichen trennen; jede Bedingung: Koeffizienten, dann &lt;=, &gt;= oder =, dann rechte Seite. Brüche und Dezimalkomma erlaubt. Beispiel: 1 1 &lt;= 4. Maximal Betrag 10000, Nenner 10000, 12 Zeichen je Zahl; keine freien oder ganzzahligen Variablen.</p><label>Ziel <select id="sx-sense"><option>max</option><option>min</option></select></label><label>Kosten <input id="sx-custom-c" value="3 2"></label><label>Nebenbedingungen <textarea id="sx-custom-rows" rows="4">1 1 &lt;= 4\n1 0 &lt;= 2\n0 1 &lt;= 3</textarea></label><button id="sx-custom-load" type="button">Eigenes Modell starten</button><p id="sx-custom-feedback" aria-live="polite"></p></details>
 <details id="sx-setup"><summary>Starttableau selbst aufstellen</summary><p>Zuerst ohne Abschreiben lösen: jede Nebenbedingung normalisieren, Zusatzvariablen eintragen, Phase-I-Kosten setzen, dann δ berechnen. Die Tabelle darüber dient erst anschließend der Kontrolle.</p><div id="sx-setup-fields" class="sx-grid"></div><button id="sx-setup-check" type="button">Aufstellung prüfen</button><p id="sx-setup-feedback" aria-live="polite"></p></details>
 <fieldset id="sx-operation" hidden><legend>Zeilenrechnung selbst ausführen</legend><p id="sx-operation-label"></p><label>Neuer x1-Koeffizient <input id="sx-op-a"></label><label>Neue rechte Seite <input id="sx-op-b"></label><button id="sx-op-check" type="button">Beide Werte prüfen</button><p id="sx-op-feedback" aria-live="polite"></p></fieldset>
-<p id="sx-basis-details"></p><div id="sx-flow" class="sx-flow" aria-live="polite"></div><details><summary>2D-Anschauung der Basislösung</summary><div id="sx-geometry"></div></details>`;
+<details><summary>2D-Anschauung der Basislösung</summary><div id="sx-geometry"></div></details>`;
 root.append(extra);
-root.insertBefore(extra.firstElementChild,$('model'));
-root.insertBefore($('setup'),root.querySelector('.sx-controls'));
-root.insertBefore($('operation'),root.querySelector('.sx-table-wrap'));
-$('origin').after($('flow'));
-$('costs').after($('basis-details'));
+$('operation-visual').after($('operation'));
+$('practice').after($('setup'));
 $('setup-check').onclick=()=>checkInputs(Array.from($('setup-fields').querySelectorAll('input')),$('setup-feedback'));
 $('op-check').onclick=()=>checkInputs([$ ('op-a'),$('op-b')],$('op-feedback'));
-$('custom-load').onclick=()=>{try{const parse=t=>{if(t.length>12)throw Error('Zahl zu lang.');const v=q(t);if(v.n>10000n*v.d||v.n< -10000n*v.d||v.d>10000n)throw Error('Zahl außerhalb der Eingabegrenzen.');return String(v);};const c=$('custom-c').value.trim().split(/\s+/).map(parse);const lines=$('custom-rows').value.trim().split(/\n/);const constraints=lines.map(line=>{const m=line.trim().match(/^(.*?)\s*(<=|>=|=)\s*(\S+)$/);if(!m)throw Error('Bedingung benötigt Koeffizienten, Vergleich und rechte Seite.');return k(m[1].trim().split(/\s+/).map(parse),m[2],parse(m[3]));});const candidate={name:'Eigenes Modell',story:'Eigenes kontinuierliches LP.',sense:$('sense').value,c,constraints};C.start(candidate);C.solve(candidate,200);customModel=candidate;if(!$('case').querySelector('[value="custom"]'))$('case').add(new Option('Eigenes Modell','custom'));$('case').value='custom';load();$('custom-feedback').textContent='Modell geprüft und geladen.';}catch(e){$('custom-feedback').textContent='Nicht geladen: '+e.message;}};
+$('custom-load').onclick=()=>{try{const parse=t=>{if(t.length>12)throw Error('Zahl zu lang.');const v=q(t);if(v.n>10000n*v.d||v.n< -10000n*v.d||v.d>10000n)throw Error('Zahl außerhalb der Eingabegrenzen.');return String(v);};const c=$('custom-c').value.trim().split(/\s+/).map(parse);const lines=$('custom-rows').value.trim().split(/\n/);const constraints=lines.map(line=>{const m=line.trim().match(/^(.*?)\s*(<=|>=|=)\s*(\S+)$/);if(!m)throw Error('Bedingung benötigt Koeffizienten, Vergleich und rechte Seite.');return k(m[1].trim().split(/\s+/).map(parse),m[2],parse(m[3]));});const candidate={name:'Eigenes Modell',story:'Eigenes kontinuierliches LP.',sense:$('sense').value,c,constraints};C.start(candidate);C.solve(candidate,200);buildFrames(candidate);customModel=candidate;if(!$('case').querySelector('[value="custom"]'))$('case').add(new Option('Eigenes Modell','custom'));$('case').value='custom';load();$('custom-feedback').textContent='Modell geprüft und geladen.';}catch(e){$('custom-feedback').textContent='Nicht geladen: '+e.message;}};
 
 cases.forEach((c,i)=>$('case').add(new Option(c.name,String(i))));load();
 })();
