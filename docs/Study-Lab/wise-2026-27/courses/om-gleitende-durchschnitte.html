@@ -508,6 +508,15 @@ Vollständige Musterlösung und Bewertung
 <section id="fehlerreflexion-und-verzögerte-wiederholung" class="level3">
 <h3 class="anchored" data-anchor-id="fehlerreflexion-und-verzögerte-wiederholung">Fehlerreflexion und verzögerte Wiederholung</h3>
 <p>Maximal <strong>18 selbst bewertete Punkte</strong> (4 + 5 + 4 + 5). Vergib Begründungspunkte nur für den erklärten Mechanismus; fachlich gleichwertige Formulierungen zählen. Notiere einen Fehler im Erstversuch, seine Ursache und eine Kontrollfrage. <strong>Morgen:</strong> Erkläre den Mechanismus und löse Aufgabe 2 ohne Vorlage. <strong>In einer Woche:</strong> Löse Aufgabe 4 mit T = 2 statt 4 und weiterhin vier alten 100er-Werten. Sage die Wirkung zuerst voraus, rechne dann und erkläre die Grenze des Ergebnisses.</p>
+<details>
+<summary>
+Musterlösung zur verzögerten Wiederholung (T = 2 statt 4)
+</summary>
+<p><strong>Eigene Ergänzung zur Wochenwiederholung, unabhängig mit Dezimalrechnung nachgerechnet.</strong> Aufgabe 4 mit T = 2 statt 4, weiterhin vier alte 100er-Werte (y1–y4) und dauerhafter Sprung auf 160 ab y5. Gleitender Durchschnitt mit T = 2: F(t+1) = (y(t) + y(t−1)) / 2.</p>
+<p>F5 = (100 + 100)/2 = <strong>100</strong>; F6 = (160 + 100)/2 = <strong>130</strong>; F7 = (160 + 160)/2 = <strong>160</strong>; F8 = <strong>160</strong>; F9 = <strong>160</strong> Stück.</p>
+<p><strong>Kausaler Informationsstand:</strong> Jede Prognose F(t+1) entsteht am Ende von Woche t nur aus den dann bekannten Werten. F5 nutzt y4 und y3 (bevor y5 bekannt ist); F6 verwendet erstmals y5 und y4. Es wird keine Zukunftsinformation verwendet; der Sprung wird nicht vorausgesehen.</p>
+<p><strong>Grenze des Ergebnisses (Rauschgrenze):</strong> Mit T = 2 erreicht MA das neue Niveau bereits in F7, also nach zwei neuen 160er-Beobachtungen im Fenster — statt erst in F9 wie bei T = 4. Der kleinere Fenster reagiert schneller auf den Niveausprung, mittelt aber weniger Werte und schwankt deshalb in einem verrauschten Fall stärker. Der Trade-off ist bei T = 2 deutlicher als bei T = 4.</p>
+</details>
 </section>
 </section>
 <section id="selbstcheck" class="level2">
@@ -706,13 +715,19 @@ document.addEventListener("click", (event) => {
 
   if (!output) return;
 
+  const english = (document.querySelector("#feedback-builder")?.closest("[lang]")?.lang || document.documentElement.lang)
+    .toLowerCase()
+    .startsWith("en");
+
   output.value = [
-    `Course/page: ${page}`,
-    `Type: ${type}`,
-    `Problem: ${change}`,
-    "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice.",
-    `Source/context: ${source}`,
-    "Urgency: normal"
+    (english ? `Course/page: ${page}` : `Kurs/Seite: ${page}`),
+    (english ? `Type: ${type}` : `Typ: ${type}`),
+    (english ? `Problem: ${change}` : `Problem: ${change}`),
+    (english
+      ? "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice."
+      : "Vorgeschlagene Änderung: Bitte die Seite so überarbeiten, dass die Erklärung klarer, quellengestützt und leichter zu üben ist."),
+    (english ? `Source/context: ${source}` : `Quelle/Kontext: ${source}`),
+    (english ? "Urgency: normal" : "Dringlichkeit: normal")
   ].join("\n");
 
   output.focus();

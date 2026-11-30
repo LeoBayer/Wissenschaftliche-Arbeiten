@@ -357,7 +357,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Auf dieser Seite</h2>
    
   <ul>
-  <li><a href="#session-modes" id="toc-session-modes" class="nav-link active" data-scroll-target="#session-modes">Session Modes</a></li>
+  <li><a href="#simplex-lernstudio" id="toc-simplex-lernstudio" class="nav-link active" data-scroll-target="#simplex-lernstudio">Simplex-Lernstudio</a></li>
+  <li><a href="#session-modes" id="toc-session-modes" class="nav-link" data-scroll-target="#session-modes">Session Modes</a></li>
   <li><a href="#mixed-demo-set" id="toc-mixed-demo-set" class="nav-link" data-scroll-target="#mixed-demo-set">Mixed Demo Set</a></li>
   <li><a href="#review-queue-placeholder" id="toc-review-queue-placeholder" class="nav-link" data-scroll-target="#review-queue-placeholder">Review Queue Placeholder</a></li>
   <li><a href="#answer-review-rubric" id="toc-answer-review-rubric" class="nav-link" data-scroll-target="#answer-review-rubric">Answer Review Rubric</a></li>
@@ -394,6 +395,10 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="simplex-lernstudio" class="level2">
+<h2 class="anchored" data-anchor-id="simplex-lernstudio">Simplex-Lernstudio</h2>
+<p><a href="./courses/simplex-lernstudio.html">Simplex interaktiv üben</a>: Min/Max verstehen, Pivotwahl prüfen und Zeilenoperationen mit exakten Brüchen nachvollziehen. Erster Lernbatch; Ausbau läuft.</p>
+</section>
 <section id="session-modes" class="level2">
 <h2 class="anchored" data-anchor-id="session-modes">Session Modes</h2>
 <table class="caption-top table">
@@ -926,13 +931,19 @@ document.addEventListener("click", (event) => {
 
   if (!output) return;
 
+  const english = (document.querySelector("#feedback-builder")?.closest("[lang]")?.lang || document.documentElement.lang)
+    .toLowerCase()
+    .startsWith("en");
+
   output.value = [
-    `Course/page: ${page}`,
-    `Type: ${type}`,
-    `Problem: ${change}`,
-    "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice.",
-    `Source/context: ${source}`,
-    "Urgency: normal"
+    (english ? `Course/page: ${page}` : `Kurs/Seite: ${page}`),
+    (english ? `Type: ${type}` : `Typ: ${type}`),
+    (english ? `Problem: ${change}` : `Problem: ${change}`),
+    (english
+      ? "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice."
+      : "Vorgeschlagene Änderung: Bitte die Seite so überarbeiten, dass die Erklärung klarer, quellengestützt und leichter zu üben ist."),
+    (english ? `Source/context: ${source}` : `Quelle/Kontext: ${source}`),
+    (english ? "Urgency: normal" : "Dringlichkeit: normal")
   ].join("\n");
 
   output.focus();

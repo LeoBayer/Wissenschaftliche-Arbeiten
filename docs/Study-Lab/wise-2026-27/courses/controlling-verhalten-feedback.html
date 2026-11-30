@@ -714,13 +714,19 @@ document.addEventListener("click", (event) => {
 
   if (!output) return;
 
+  const english = (document.querySelector("#feedback-builder")?.closest("[lang]")?.lang || document.documentElement.lang)
+    .toLowerCase()
+    .startsWith("en");
+
   output.value = [
-    `Course/page: ${page}`,
-    `Type: ${type}`,
-    `Problem: ${change}`,
-    "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice.",
-    `Source/context: ${source}`,
-    "Urgency: normal"
+    (english ? `Course/page: ${page}` : `Kurs/Seite: ${page}`),
+    (english ? `Type: ${type}` : `Typ: ${type}`),
+    (english ? `Problem: ${change}` : `Problem: ${change}`),
+    (english
+      ? "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice."
+      : "Vorgeschlagene Änderung: Bitte die Seite so überarbeiten, dass die Erklärung klarer, quellengestützt und leichter zu üben ist."),
+    (english ? `Source/context: ${source}` : `Quelle/Kontext: ${source}`),
+    (english ? "Urgency: normal" : "Dringlichkeit: normal")
   ].join("\n");
 
   output.focus();

@@ -369,6 +369,10 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#transfer-to-difficult-unresolved-cases" id="toc-transfer-to-difficult-unresolved-cases" class="nav-link" data-scroll-target="#transfer-to-difficult-unresolved-cases">4. Transfer to difficult unresolved cases</a></li>
   <li><a href="#error-reflection-and-delayed-retrieval" id="toc-error-reflection-and-delayed-retrieval" class="nav-link" data-scroll-target="#error-reflection-and-delayed-retrieval">Error reflection and delayed retrieval</a></li>
   </ul></li>
+  <li><a href="#transfer-an-ai-service-without-a-parcel" id="toc-transfer-an-ai-service-without-a-parcel" class="nav-link" data-scroll-target="#transfer-an-ai-service-without-a-parcel">Transfer: an AI service without a parcel</a>
+  <ul class="collapse">
+  <li><a href="#self-test-locate-the-failure" id="toc-self-test-locate-the-failure" class="nav-link" data-scroll-target="#self-test-locate-the-failure">Self-test: locate the failure</a></li>
+  </ul></li>
   <li><a href="#self-check" id="toc-self-check" class="nav-link" data-scroll-target="#self-check">Supplementary self-check</a></li>
   <li><a href="#related-study-pages" id="toc-related-study-pages" class="nav-link" data-scroll-target="#related-study-pages">Related study pages</a></li>
   <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources and scope</a></li>
@@ -493,6 +497,25 @@ Complete worked answer and criteria
 <p>Maximum <strong>18 self-assessed points</strong> (4 + 5 + 4 + 5). Record an error from your first attempt, its cause and the corrected reasoning. Distinguish a denominator error, a unit error and an unjustified causal claim. Tomorrow, map a new purchase through all five phases and repeat the 25% calculation. In one week, compare self-service with community support, including moderation and unresolved-case costs.</p>
 </section>
 </section>
+<section id="transfer-an-ai-service-without-a-parcel" class="level2">
+<h2 class="anchored" data-anchor-id="transfer-an-ai-service-without-a-parcel">Transfer: an AI service without a parcel</h2>
+<p><strong>Own hypothetical case.</strong> An AI transcription service sells monthly access to interview transcription. A university software catalogue introduces the service and links to the provider. The customer selects a plan and accepts a paid subscription on the provider’s website. After payment, the account remains locked for an hour; once activated, it accepts recordings and returns transcripts.</p>
+<p><strong>Purchase</strong> is the transaction: agreeing to the subscription and paying. <strong>Delivery</strong> is making the promised value available: usable access and, when requested, transcription output. A payment receipt alone does not establish successful delivery. For a digital service, no physical shipment is required.</p>
+<p><strong>Distribution</strong> describes the route through which the offering reaches customers, including direct and partner routes; it is not a sixth phase alongside purchase and delivery. Here, the catalogue is a partner discovery route, while the provider handles the direct transaction and service provision. Do not infer that the university resells subscriptions merely because it lists a link.</p>
+<section id="self-test-locate-the-failure" class="level3">
+<h3 class="anchored" data-anchor-id="self-test-locate-the-failure">Self-test: locate the failure</h3>
+<p>Classify (a) the catalogue listing, (b) subscription acceptance/payment and (c) account activation/transcript availability. Which phase fails during the locked hour? Would moving checkout into the catalogue automatically fix it?</p>
+<details>
+<summary>
+Show solution and assessment criteria
+</summary>
+<ol type="a">
+<li>A partner touchpoint supporting awareness/evaluation within the distribution route; (b) purchase; (c) delivery. The locked hour is a delivery failure if immediate access was promised, even though purchase succeeded. A partner checkout changes the transaction route, not necessarily activation: test the handoff from confirmed payment to usable access.</li>
+</ol>
+<p><strong>Criteria:</strong> distinguish route from phase; identify purchase and delivery separately; state the promise-dependent failure; explain why checkout relocation alone proves no fix. One point each, <strong>4 self-assessed points</strong>, separate from the earlier 18-point pathway.</p>
+</details>
+</section>
+</section>
 <section id="self-check" class="level2">
 <h2 class="anchored" data-anchor-id="self-check">Supplementary self-check</h2>
 <fieldset class="study-check" data-type="multiple" data-answer="b,c"><legend>Which statements preserve the distinctions? Select all correct answers.</legend>
@@ -518,6 +541,7 @@ Show the reasoning
 <ul>
 <li><strong>Mechanisms and distinctions:</strong> pp.&nbsp;21–34.</li>
 <li><strong>Channel functions/types/phases and integration:</strong> pp.&nbsp;21–25; diagram crop p.&nbsp;23, preserving all types, phases, explanatory questions and highlighted boundaries. <strong>Relationship forms and retention:</strong> pp.&nbsp;26–34. The support-cost table is an own teaching case; no original numerical worksheet appears in this section.</li>
+<li><strong>AI-service transfer and its self-test:</strong> own hypothetical application of the channel types/phases on pp.&nbsp;21–25 and the distinctions explained above; “distribution” names the route, not an additional Canvas phase. No current company claims or official exercise solutions.</li>
 <li><strong>Worked example, open tasks, selection questions and delayed retrieval:</strong> own didactic applications of those sections, not official solutions or measured company data. All added numbers and participation responses are hypothetical.</li>
 <li><strong>Scope:</strong> selected customer-facing Canvas blocks, not full course coverage or proof of competitive success. Current company, legal and investment claims are outside scope; historical company illustrations are not treated as current facts.</li>
 </ul>
@@ -689,13 +713,19 @@ document.addEventListener("click", (event) => {
 
   if (!output) return;
 
+  const english = (document.querySelector("#feedback-builder")?.closest("[lang]")?.lang || document.documentElement.lang)
+    .toLowerCase()
+    .startsWith("en");
+
   output.value = [
-    `Course/page: ${page}`,
-    `Type: ${type}`,
-    `Problem: ${change}`,
-    "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice.",
-    `Source/context: ${source}`,
-    "Urgency: normal"
+    (english ? `Course/page: ${page}` : `Kurs/Seite: ${page}`),
+    (english ? `Type: ${type}` : `Typ: ${type}`),
+    (english ? `Problem: ${change}` : `Problem: ${change}`),
+    (english
+      ? "Suggested change: Please revise the page so the explanation is clearer, source-backed, and easier to practice."
+      : "Vorgeschlagene Änderung: Bitte die Seite so überarbeiten, dass die Erklärung klarer, quellengestützt und leichter zu üben ist."),
+    (english ? `Source/context: ${source}` : `Quelle/Kontext: ${source}`),
+    (english ? "Urgency: normal" : "Dringlichkeit: normal")
   ].join("\n");
 
   output.focus();
