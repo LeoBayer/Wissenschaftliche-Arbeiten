@@ -10,3 +10,5 @@ p:has(> math[display="block"]){overflow-x:auto;max-width:100%;padding-block:.4re
 .capacity-row{margin:1rem 0}.capacity-bar{height:14px;border-radius:5px;margin-top:.3rem}.wait-visual{display:flex;gap:.4rem;margin:1.5rem 0}.wait-visual>div{padding:1rem;border:1px solid #8888;border-radius:8px;flex:19.5}.wait-visual>div+div{flex:37;background:#477b8925}.scenario button{margin:.2rem}:focus-visible{outline:3px solid #db9750;outline-offset:3px}
 
 td,th{overflow-wrap:anywhere}.btn{white-space:normal;max-width:100%}
+
+@media(max-width:700px){table.table{display:block;max-width:100%;overflow-x:auto}main{min-width:0}}

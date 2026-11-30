@@ -1,0 +1,36 @@
+---
+title: "Wechsellabor: Kosten und Risiko zusammen sehen"
+---
+
+Wie verändert sich das optimale Wechselalter, wenn Stillstand teurer ist, Düsen länger halten oder weniger frühe Ausfälle akzeptiert werden? Die Rechnung findet das günstigste **zulässige Zehnerintervall bis 5.000 h** und berücksichtigt, dass manche Düsen vor dem geplanten Termin ausfallen. Auch „nur bei Alarm“ wird verglichen, sofern keine Risikogrenze dagegen spricht.
+
+```{=html}
+<section class="lab-panel" aria-label="Szenariorechner">
+<div class="preset-row"><button id="reset" type="button">Betriebsdaten zurücksetzen</button></div>
+<label for="comparison">Vergleichsgrundlage</label>
+<select id="comparison"><option value="compliant">Beide Strategien mit Einmessen</option><option value="actual">Empfehlung mit Einmessen gegen heutigen Ablauf ohne</option><option value="uncalibrated">Beide ohne Einmessen – nur Rechenszenario</option></select>
+<div class="input-grid">
+<label>Weibull-Form β<input id="beta" type="number" min="0.5" max="6" step="any" value="2.929337"></label>
+<label>Lebensdauerskala η (h)<input id="eta" type="number" min="50" max="1500" step="any" value="392.451199"></label>
+<label>Düse inklusive O-Ring (€)<input id="part" type="number" min="0" max="2000" step="1" value="128"></label>
+<label>Kabinenstillstand (€/min)<input id="minute" type="number" min="0" max="200" step="0.5" value="30"></label>
+<label>Mechanischer Wechsel (min)<input id="mechanical" type="number" min="1" max="120" step="1" value="10"></label>
+<label>Zusätzliche Suche nach Alarm (min)<input id="search" type="number" min="0" max="120" step="1" value="15"></label>
+<label>Nacharbeit je Alarm (€)<input id="rework" type="number" min="0" max="10000" step="1" value="693"></label>
+<label>Max. Anteil vorzeitiger Ausfälle je Zyklus<select id="risk"><option value="1">Keine zusätzliche Risikogrenze</option><option value="0.4">40 %</option><option value="0.3">30 %</option><option value="0.2">20 %</option><option value="0.1">10 %</option><option value="0.05">5 %</option></select></label>
+</div>
+<div id="result" class="decision" role="status" aria-live="polite"></div>
+<p id="interpretation"></p>
+<div class="plot-wrap"><svg id="curve" viewBox="0 0 760 340" role="img" aria-labelledby="chart-title chart-description"><title id="chart-title">Kosten über dem geplanten Wechselalter</title><desc id="chart-description">Der Kostenverlauf und die Vergleichsstrategie aktualisieren sich mit den Eingaben. Die Tabelle enthält dieselben Werte.</desc></svg></div>
+<details><summary>Zahlen zum Diagramm</summary><div class="table-wrap"><table><thead><tr><th>Intervall (h)</th><th>Kosten (€/h)</th><th>Ausfall vor Termin</th></tr></thead><tbody id="numbers"></tbody></table></div></details>
+</section>
+<script src="model.js"></script><script src="labor.js"></script>
+```
+
+## So liest du das Ergebnis
+
+**Maximales Düsenalter ist nicht mittlere Nutzungsdauer.** Bei 310 h liegt die erwartete Nutzungsdauer pro Zyklus bei etwa 275,53 h: Rund 39,42 % der Düsen fallen bereits vor dem Termin aus und werden sofort ersetzt. Der Zähler für das Düsenalter beginnt dann wieder bei null.
+
+Eine Risikogrenze ist eine **zusätzliche Entscheidungsvorgabe**, keine aus den Daten abgeleitete Pflicht. Bei höchstens 10 % frühen Ausfällen wird ein deutlich kürzeres Intervall nötig; die häufigeren Wechsel kosten mehr. Die Prozentangabe ist eine Wahrscheinlichkeit **je Düsenzyklus**, kein Ausschussanteil und keine Wahrscheinlichkeit für ein bestimmtes Rad.
+
+Die Eingabegrenzen sind Bediengrenzen, keine nachgewiesenen betrieblichen Optionen. Der Rechner ändert keine Daten, führt keine Gespräche und sendet nichts ab. Geänderte Parameter sind **Was-wäre-wenn-Annahmen**, keine neu geschätzten Befunde. Eine zustandsabhängige oder gemeinsame Wechselstrategie wird hier nicht simuliert.

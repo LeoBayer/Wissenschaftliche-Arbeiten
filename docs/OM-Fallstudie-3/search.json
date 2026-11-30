@@ -1,0 +1,86 @@
+[
+  {
+    "objectID": "methoden.html",
+    "href": "methoden.html",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "",
+    "text": "Die Weibull-Verteilung beschreibt eine mit dem Alter steigende Ausfallrate und passt damit zur Verschleißgeschichte der Düse. Das allein genügt nicht als Nachweis. Deshalb wurden vier Verteilungen mit jeweils zwei freien Parametern und festem Nullpunkt an denselben bereinigten, rechtszensierten Daten geschätzt.\n\n\n\n\n\n\n\n\n\n\nModell\nAIC ↓\nGruppierte Test-Log-Likelihood ↑\nOptimales Intervall\nKosten mit Einmessen\n\n\n\n\nWeibull\n592,84\n-297,15\n310 h\n5,37 €/h\n\n\nLognormal\n600,07\n-300,97\n370 h\n5,56 €/h\n\n\nGamma\n595,24\n-298,00\n310 h\n5,50 €/h\n\n\nLoglogistisch\n595,93\n-298,11\n300 h\n5,44 €/h\n\n\n\nWeibull ist unter diesen vier Kandidaten am besten, sowohl nach AIC (kleiner ist besser) als auch nach gruppierter Kreuzvalidierung (größer, also weniger negativ, ist besser). Der Abstand zum Gammamodell ist jedoch klein. Das ist eine Begründung für ein sparsames Hauptmodell, kein Beweis einer „wahren“ Weibull-Verteilung. Die Kostenwerte der verschiedenen Modelle sind jeweils deren eigene Erwartungswerte, kein gemessener Leistungsvergleich.\nBei der Kreuzvalidierung wird jeweils eine ganze Pistole ausgelassen. Ihre Daten werden nur zur Bewertung der Vorhersage verwendet; trainiert wird auf den anderen fünf. So werden Düsen derselben Pistole nicht zufällig auf Training und Test verteilt. Die Bewertung umfasst Ausfalldichten und Überlebenswahrscheinlichkeiten der zensierten Beobachtungen. Es bleiben nur sechs Gruppen und keine externe Testanlage."
+  },
+  {
+    "objectID": "methoden.html#gut-begründet-nicht-alternativlos",
+    "href": "methoden.html#gut-begründet-nicht-alternativlos",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "",
+    "text": "Die Weibull-Verteilung beschreibt eine mit dem Alter steigende Ausfallrate und passt damit zur Verschleißgeschichte der Düse. Das allein genügt nicht als Nachweis. Deshalb wurden vier Verteilungen mit jeweils zwei freien Parametern und festem Nullpunkt an denselben bereinigten, rechtszensierten Daten geschätzt.\n\n\n\n\n\n\n\n\n\n\nModell\nAIC ↓\nGruppierte Test-Log-Likelihood ↑\nOptimales Intervall\nKosten mit Einmessen\n\n\n\n\nWeibull\n592,84\n-297,15\n310 h\n5,37 €/h\n\n\nLognormal\n600,07\n-300,97\n370 h\n5,56 €/h\n\n\nGamma\n595,24\n-298,00\n310 h\n5,50 €/h\n\n\nLoglogistisch\n595,93\n-298,11\n300 h\n5,44 €/h\n\n\n\nWeibull ist unter diesen vier Kandidaten am besten, sowohl nach AIC (kleiner ist besser) als auch nach gruppierter Kreuzvalidierung (größer, also weniger negativ, ist besser). Der Abstand zum Gammamodell ist jedoch klein. Das ist eine Begründung für ein sparsames Hauptmodell, kein Beweis einer „wahren“ Weibull-Verteilung. Die Kostenwerte der verschiedenen Modelle sind jeweils deren eigene Erwartungswerte, kein gemessener Leistungsvergleich.\nBei der Kreuzvalidierung wird jeweils eine ganze Pistole ausgelassen. Ihre Daten werden nur zur Bewertung der Vorhersage verwendet; trainiert wird auf den anderen fünf. So werden Düsen derselben Pistole nicht zufällig auf Training und Test verteilt. Die Bewertung umfasst Ausfalldichten und Überlebenswahrscheinlichkeiten der zensierten Beobachtungen. Es bleiben nur sechs Gruppen und keine externe Testanlage."
+  },
+  {
+    "objectID": "methoden.html#was-die-optimierung-schon-leistet",
+    "href": "methoden.html#was-die-optimierung-schon-leistet",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "Was die Optimierung schon leistet",
+    "text": "Was die Optimierung schon leistet\n\nKosten je produktiver Stunde statt je Wechsel: Frühe Ausfälle verkürzen den Zyklus und gehen in den Nenner ein.\nZensierung berücksichtigt: Noch funktionierende oder früh ausgebaute Düsen sind keine beobachteten Ausfälle.\nQS-Abgleich statt blinder Codeübernahme: Drei V-Einträge passen zu einem Alarm und werden als Ausfälle gewertet.\nGleiche technische Grundlage: Der reine Strategievergleich enthält bei beiden Alternativen das vorgeschriebene Einmessen.\nUnabhängige Rechenwege: Direkte Quadratur, Zehnerraster und eine Simulation mit zwei Millionen Düsen bestätigen die Kostenauswertung. Sie prüfen die Rechnung, nicht die Wahrheit der Modellannahmen.\n\nDas Weibull-Netz mit Johnson-Korrektur liefert als Gegenrechnung 320 h; die nichtparametrische Kaplan-Meier-Auswertung ein lokales Minimum um 335 h. Um 300–350 h ist die Kostenkurve flach. 310 h ist deshalb eine nachvollziehbare Planungsregel, keine exakt bekannte Naturkonstante."
+  },
+  {
+    "objectID": "methoden.html#was-sich-noch-verbessern-lässt",
+    "href": "methoden.html#was-sich-noch-verbessern-lässt",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "Was sich noch verbessern lässt",
+    "text": "Was sich noch verbessern lässt\n\n1. Neue Daten nach richtigem Einmessen\nDer größte Engpass ist nicht die Rechenmethode. Die historischen Standzeiten stammen aus einem Betrieb, der das Einmessen ausgelassen hat. Ob die geschätzte Verteilung nach der Umstellung noch gilt, muss zuerst mit neuen Daten geprüft werden. Eine fiktive Verbesserung wird nicht vorweggenommen.\n\n\n2. Unsicherheit auf Pistolenebene\nEin ergänzender Cluster-Bootstrap zieht jeweils sechs ganze Pistolen mit Zurücklegen, statt einzelne Düsen unabhängig zu ziehen. Bei 300 Wiederholungen liegt der 2,5–97,5-%-Bereich für das gerundete optimale Intervall bei 270–370 h. Das ist nur eine Orientierung: Sechs Gruppen sind wenig, und systematische Mess- oder Ausbaufehler verschwinden durch Bootstrap nicht.\n\n\n3. Risiko zusätzlich zu Kosten begrenzen\nBei 310 h fallen im Modell noch rund 39 % der Düsen vor dem Termin aus. Falls das betrieblich nicht akzeptabel ist, sollte eine explizite Risikogrenze vorgegeben werden. Das Wechsellabor zeigt die Mehrkosten kürzerer Intervalle. Die Grenze ist eine Managemententscheidung, keine neue Erkenntnis aus denselben Daten.\n\n\n4. Zustandsabhängigen Wechsel untersuchen\nEine verlässliche frühe Warnung durch Schichtdicke oder Pulverausstoß könnte Restlebensdauer besser nutzen. Dafür fehlen zeitlich aufgelöste Messreihen und ein getesteter Warnwert. Die bisherige Alarmgrenze erkennt die Unterschreitung erst nach ihrem Eintritt. „Regelkarte vorhanden“ ist daher noch keine wirtschaftlich validierte Zustandsstrategie.\n\n\n5. Gemeinsame Wechsel nicht ungeprüft empfehlen\nWeil beim Einzelwechsel die ganze Kabine steht, könnten gemeinsame Stopps oder ein opportunistischer Mitwechsel wirtschaftlicher sein. Dem stehen verlorene Restlaufzeiten und mehrere Einmessvorgänge gegenüber. Ohne belastbare Angaben zu gemeinsam nutzbaren Stillstands- und Arbeitszeiten wäre ein numerisch „optimales“ Gruppenintervall erfunden. Die sechs Einzelkosten einfach durch sechs zu teilen ist keine zulässige Abkürzung."
+  },
+  {
+    "objectID": "methoden.html#rechenprüfung-und-zusätzliche-sensitivität",
+    "href": "methoden.html#rechenprüfung-und-zusätzliche-sensitivität",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "Rechenprüfung und zusätzliche Sensitivität",
+    "text": "Rechenprüfung und zusätzliche Sensitivität\nDie Kosten wurden sowohl mit der unvollständigen Gammafunktion als auch durch direkte numerische Integration berechnet. Beide Rechenwege liefern bei 310 h denselben Wert. Die Suche auf einem Zehnerraster zwischen 10 und 5.000 h bestätigt das gerundete Minimum. Eine Simulation mit zwei Millionen Düsen ergibt 5,3661 €/h beim Intervallwechsel und 6,2016 €/h beim Alarmwechsel mit Einmessen.\n\n\n\nAnnahme\nOptimales Zehnerraster-Intervall\nKosten mit Einmessen\n\n\n\n\nHauptmodell, bereinigte Daten\n310 h\n5,37 €/h\n\n\nWeibull-Netz mit Johnson-Korrektur\n320 h\n5,38 €/h\n\n\nUrsprüngliche A-/V-Codes unverändert\n320 h\n5,23 €/h\n\n\n20 % kürzere Lebensdauern, gleiche Form\n250 h\n6,71 €/h\n\n\n20 % längere Lebensdauern, gleiche Form\n370 h\n4,47 €/h\n\n\n\nDie letzten beiden Zeilen sind Szenarien, keine Messbefunde. Der ergänzende Bootstrap mit 500 unabhängig gezogenen Düsenlaufzeiten ergibt 270–350 h als 2,5–97,5-%-Bereich; der oben beschriebene Cluster-Bootstrap berücksichtigt die Gruppierung nach Pistole und ist deshalb für diese Abhängigkeitsstruktur die passendere Ergänzung. Beide Verfahren beheben keine informative Zensierung."
+  },
+  {
+    "objectID": "methoden.html#methodische-grenzen-bleiben-sichtbar",
+    "href": "methoden.html#methodische-grenzen-bleiben-sichtbar",
+    "title": "Ist Weibull wirklich die beste Wahl?",
+    "section": "Methodische Grenzen bleiben sichtbar",
+    "text": "Methodische Grenzen bleiben sichtbar\nVorzeitige Ausbauten aufgrund eines auffälligen Sprühbilds können informativ zensiert sein: Der Ausbau hängt möglicherweise mit dem bevorstehenden Ausfall zusammen. Die Standardmodelle setzen dagegen voraus, dass die Zensierung die latente Restlebensdauer nicht zusätzlich erklärt. Ein Modellvergleich zwischen vier Verteilungen löst dieses Problem nicht. Auch der wahre Ausfallzeitpunkt liegt vor dem erst später entdeckten Alarm; die verwendeten Laufzeiten enden bei dessen Erkennung.\nFazit: Die 310-h-Regel bleibt als vorläufige, herstellerkonforme Empfehlung bestehen. Mehr Komplexität ist derzeit nicht automatisch besser. Den größten Erkenntnisgewinn versprechen saubere Folgedaten, ein explizites Risikoziel und eine belastbare Erfassung gemeinsam nutzbarer Wechselzeiten.\nDie allgemeine Behandlung zensierter Daten folgt der NIST-Darstellung der Maximum-Likelihood-Schätzung. Die zusätzliche Parameterschätzung wurde mit SciPy CensoredData unabhängig vom ursprünglichen Profil-Likelihood-Code durchgeführt."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Wann lohnt sich eine neue Düse?",
+    "section": "",
+    "text": "Vorläufige Empfehlung: spätestens nach 310 Sprühstunden einzeln wechseln, bei früherem Alarm sofort. Nach jedem Wechsel gehört das Einmessen dazu. Auf gleicher technischer Grundlage sinken die erwarteten Kosten von 6,20 auf 5,37 €/Sprühstunde und Pistole.\nKosten und Annahmen selbst verändern Methoden kritisch vergleichen PDF herunterladen"
+  },
+  {
+    "objectID": "index.html#zwei-vergleiche-zwei-unterschiedliche-aussagen",
+    "href": "index.html#zwei-vergleiche-zwei-unterschiedliche-aussagen",
+    "title": "Wann lohnt sich eine neue Düse?",
+    "section": "Zwei Vergleiche, zwei unterschiedliche Aussagen",
+    "text": "Zwei Vergleiche, zwei unterschiedliche Aussagen\n\n\n\n\n\n\n\n\nAblauf\nWechselkosten\nKosten je Sprühstunde\n\n\n\n\nVorbeugend bei 310 h, mit Einmessen\n1.028,00 € geplant / 2.171,00 € bei Ausfall\n5,37 €/h\n\n\nNur nach Alarm, mit Einmessen\n2.171,00 €\n6,20 €/h\n\n\nNur nach Alarm, bisher ohne Einmessen\n1.571,00 €\n4,49 €/h\n\n\n\nBei gleichem Einmessstandard spart der vorbeugende Wechsel 835,17 € je 1.000 Sprühstunden und Pistole. Gegenüber dem tatsächlich berichteten Ablauf ohne Einmessen entstehen rechnerisch 878,67 € Mehrkosten. Eine Einsparung gegenüber diesem Istzustand ist daher nicht belegt. Die Kosten sind auf produktive Sprühstunden bezogen, nicht auf Kalenderstunden."
+  },
+  {
+    "objectID": "index.html#warum-nicht-einfach-500-stunden",
+    "href": "index.html#warum-nicht-einfach-500-stunden",
+    "title": "Wann lohnt sich eine neue Düse?",
+    "section": "Warum nicht einfach 500 Stunden?",
+    "text": "Warum nicht einfach 500 Stunden?\nDie Herstellerempfehlung gilt für Standardpulver und durchschnittliche Kosten. Die eigenen Daten liefern eine mittlere Lebensdauer von etwa 350 Stunden. In die Auswertung gehen 83 Düsenlaufzeiten ein: 44 Ausfälle und 39 Beobachtungen, deren späterer Ausfallzeitpunkt unbekannt ist. Diese rechtszensierten Laufzeiten werden mit ausgewertet, nicht als Ausfall fehlgedeutet.\nDrei Einträge mit Grund „V“ wurden anhand passender QS-Alarme als Ausfälle eingeordnet. Das Sperrprotokoll enthält 2.333 gesperrte Teile, aber nur 847 Nachbeschichtungen: 19,25 Teile je Alarm werden mit 36,00 € angesetzt. Alle gesperrten Teile als Nacharbeit abzurechnen wäre falsch."
+  },
+  {
+    "objectID": "index.html#was-die-empfehlung-voraussetzt",
+    "href": "index.html#was-die-empfehlung-voraussetzt",
+    "title": "Wann lohnt sich eine neue Düse?",
+    "section": "Was die Empfehlung voraussetzt",
+    "text": "Was die Empfehlung voraussetzt\n\nMechanischer Wechsel: zehn Minuten; nach Alarm zusätzlich 15 Minuten Suche.\nEinmessen: weitere zwanzig Minuten; währenddessen steht die gesamte Kabine.\nStillstand: 30,00 €/Minute; Düse inklusive O-Ring: 128,00 €.\nKeine zusätzlichen, nicht belegten Personal- oder Prüfkosten. Der Stillstandssatz wird als verfügbarer betrieblicher Kostenansatz verwendet.\nDie sechs Pistolen werden zunächst gemeinsam modelliert. Eine Düse wird einzeln ersetzt; die Stillstandskosten werden nicht durch sechs geteilt.\n\nDas Modell übernimmt die bisher beobachteten Lebensdauern auch für den zukünftigen Betrieb mit korrektem Einmessen. Diese Übertragbarkeit ist eine Annahme, kein nachgewiesener Effekt. Nach der Umstellung müssen neue Daten zeigen, ob sich Standzeit und Nacharbeit tatsächlich ändern.\n← Prozessdesign · Alle Fallstudien"
+  },
+  {
+    "objectID": "labor.html",
+    "href": "labor.html",
+    "title": "Wechsellabor: Kosten und Risiko zusammen sehen",
+    "section": "",
+    "text": "Wie verändert sich das optimale Wechselalter, wenn Stillstand teurer ist, Düsen länger halten oder weniger frühe Ausfälle akzeptiert werden? Die Rechnung findet das günstigste zulässige Zehnerintervall bis 5.000 h und berücksichtigt, dass manche Düsen vor dem geplanten Termin ausfallen. Auch „nur bei Alarm“ wird verglichen, sofern keine Risikogrenze dagegen spricht."
+  },
+  {
+    "objectID": "labor.html#so-liest-du-das-ergebnis",
+    "href": "labor.html#so-liest-du-das-ergebnis",
+    "title": "Wechsellabor: Kosten und Risiko zusammen sehen",
+    "section": "So liest du das Ergebnis",
+    "text": "So liest du das Ergebnis\nMaximales Düsenalter ist nicht mittlere Nutzungsdauer. Bei 310 h liegt die erwartete Nutzungsdauer pro Zyklus bei etwa 275,53 h: Rund 39,42 % der Düsen fallen bereits vor dem Termin aus und werden sofort ersetzt. Der Zähler für das Düsenalter beginnt dann wieder bei null.\nEine Risikogrenze ist eine zusätzliche Entscheidungsvorgabe, keine aus den Daten abgeleitete Pflicht. Bei höchstens 10 % frühen Ausfällen wird ein deutlich kürzeres Intervall nötig; die häufigeren Wechsel kosten mehr. Die Prozentangabe ist eine Wahrscheinlichkeit je Düsenzyklus, kein Ausschussanteil und keine Wahrscheinlichkeit für ein bestimmtes Rad.\nDie Eingabegrenzen sind Bediengrenzen, keine nachgewiesenen betrieblichen Optionen. Der Rechner ändert keine Daten, führt keine Gespräche und sendet nichts ab. Geänderte Parameter sind Was-wäre-wenn-Annahmen, keine neu geschätzten Befunde. Eine zustandsabhängige oder gemeinsame Wechselstrategie wird hier nicht simuliert."
+  }
+]

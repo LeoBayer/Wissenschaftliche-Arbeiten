@@ -2,32 +2,43 @@ project:
   type: website
   output-dir: _site
   render:
-    - index.qmd
-    - rechenweg.qmd
-    - modelle.qmd
-    - szenarien.qmd
-    - quellen.qmd
+  - index.qmd
+  - rechenweg.qmd
+  - modelle.qmd
+  - szenarien.qmd
+  - quellen.qmd
   resources:
-    - scenario.js
-    - charts.js
-    - charts-data.json
-    - downloads/
+  - scenario.js
+  - charts.js
+  - charts-data.json
+  - downloads/
 website:
-  title: "MünsterRad · Nachfrage verstehen"
+  title: MünsterRad · Nachfrage verstehen
   site-url: https://leobayer.github.io/Wissenschaftliche-Arbeiten/OM-Fallstudie-1/
   navbar:
     left:
-      - href: index.qmd
-        text: Entscheidung
-      - href: rechenweg.qmd
-        text: Rechenweg
-      - href: modelle.qmd
-        text: Modelle & Rücktests
-      - href: szenarien.qmd
-        text: Szenarien
-      - href: quellen.qmd
-        text: Quellen & Transparenz
-  page-footer: "MünsterRad · Nachfrageprognose · Stand 30.10.2026"
+    - href: index.qmd
+      text: Entscheidung
+    - href: rechenweg.qmd
+      text: Rechenweg
+    - href: modelle.qmd
+      text: Modelle & Rücktests
+    - href: szenarien.qmd
+      text: Szenarien
+    - href: quellen.qmd
+      text: Quellen & Transparenz
+    right:
+    - text: Fallstudien
+      menu:
+      - href: ../OM-Fallstudien/index.html
+        text: Alle Fallstudien
+      - href: ../OM-Fallstudie-1/index.html
+        text: 1 · Nachfrageprognose
+      - href: ../OM-Fallstudie-2/index.html
+        text: 2 · Prozessdesign
+      - href: ../OM-Fallstudie-3/index.html
+        text: 3 · Qualitätsmanagement
+  page-footer: MünsterRad · Nachfrageprognose · Stand 30.10.2026
 format:
   html:
     lang: de

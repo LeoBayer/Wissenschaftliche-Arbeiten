@@ -1,0 +1,39 @@
+---
+title: "Wann lohnt sich eine neue Düse?"
+---
+
+::: {.decision}
+**Vorläufige Empfehlung: spätestens nach 310 Sprühstunden einzeln wechseln, bei früherem Alarm sofort.** Nach jedem Wechsel gehört das Einmessen dazu. Auf gleicher technischer Grundlage sinken die erwarteten Kosten von **6,20 auf 5,37 €/Sprühstunde und Pistole**.
+:::
+
+[Kosten und Annahmen selbst verändern](labor.qmd){.btn .btn-primary}
+[Methoden kritisch vergleichen](methoden.qmd){.btn .btn-case-outline}
+[PDF herunterladen](downloads/MuensterRad-Fallstudie-3-Abgabe.pdf){.btn .btn-case-outline}
+
+## Zwei Vergleiche, zwei unterschiedliche Aussagen
+
+| Ablauf | Wechselkosten | Kosten je Sprühstunde |
+|:--|--:|--:|
+| Vorbeugend bei 310 h, mit Einmessen | 1.028,00 € geplant / 2.171,00 € bei Ausfall | **5,37 €/h** |
+| Nur nach Alarm, mit Einmessen | 2.171,00 € | **6,20 €/h** |
+| Nur nach Alarm, bisher ohne Einmessen | 1.571,00 € | **4,49 €/h** |
+
+Bei **gleichem Einmessstandard** spart der vorbeugende Wechsel **835,17 € je 1.000 Sprühstunden und Pistole**. Gegenüber dem tatsächlich berichteten Ablauf ohne Einmessen entstehen rechnerisch **878,67 € Mehrkosten**. Eine Einsparung gegenüber diesem Istzustand ist daher nicht belegt. Die Kosten sind auf produktive Sprühstunden bezogen, nicht auf Kalenderstunden.
+
+## Warum nicht einfach 500 Stunden?
+
+Die Herstellerempfehlung gilt für Standardpulver und durchschnittliche Kosten. Die eigenen Daten liefern eine mittlere Lebensdauer von etwa **350 Stunden**. In die Auswertung gehen **83 Düsenlaufzeiten** ein: 44 Ausfälle und 39 Beobachtungen, deren späterer Ausfallzeitpunkt unbekannt ist. Diese rechtszensierten Laufzeiten werden mit ausgewertet, nicht als Ausfall fehlgedeutet.
+
+Drei Einträge mit Grund „V“ wurden anhand passender QS-Alarme als Ausfälle eingeordnet. Das Sperrprotokoll enthält 2.333 gesperrte Teile, aber nur 847 Nachbeschichtungen: **19,25 Teile je Alarm** werden mit 36,00 € angesetzt. Alle gesperrten Teile als Nacharbeit abzurechnen wäre falsch.
+
+## Was die Empfehlung voraussetzt
+
+- Mechanischer Wechsel: zehn Minuten; nach Alarm zusätzlich 15 Minuten Suche.
+- Einmessen: weitere zwanzig Minuten; währenddessen steht die gesamte Kabine.
+- Stillstand: 30,00 €/Minute; Düse inklusive O-Ring: 128,00 €.
+- Keine zusätzlichen, nicht belegten Personal- oder Prüfkosten. Der Stillstandssatz wird als verfügbarer betrieblicher Kostenansatz verwendet.
+- Die sechs Pistolen werden zunächst gemeinsam modelliert. Eine Düse wird einzeln ersetzt; die Stillstandskosten werden nicht durch sechs geteilt.
+
+Das Modell übernimmt die bisher beobachteten Lebensdauern auch für den zukünftigen Betrieb mit korrektem Einmessen. **Diese Übertragbarkeit ist eine Annahme, kein nachgewiesener Effekt.** Nach der Umstellung müssen neue Daten zeigen, ob sich Standzeit und Nacharbeit tatsächlich ändern.
+
+[← Prozessdesign](../OM-Fallstudie-2/index.html) · [Alle Fallstudien](../OM-Fallstudien/index.html)

@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+  - index.qmd
+  - labor.qmd
+  - methoden.qmd
+  resources:
+  - model.js
+  - labor.js
+  - downloads/
+website:
+  title: MünsterRad · Qualitätsmanagement
+  navbar:
+    left:
+    - href: index.qmd
+      text: Entscheidung
+    - href: labor.qmd
+      text: Wechsellabor
+    - href: methoden.qmd
+      text: Methoden & Grenzen
+    right:
+    - text: Fallstudien
+      menu:
+      - href: ../OM-Fallstudien/index.html
+        text: Alle Fallstudien
+      - href: ../OM-Fallstudie-1/index.html
+        text: 1 · Nachfrageprognose
+      - href: ../OM-Fallstudie-2/index.html
+        text: 2 · Prozessdesign
+      - href: ../OM-Fallstudie-3/index.html
+        text: 3 · Qualitätsmanagement
+  page-footer: Fallstudie 3 · Leo Bayer · 30.11.2026
+  site-url: https://leobayer.github.io/Wissenschaftliche-Arbeiten/OM-Fallstudie-3/
+format:
+  html:
+    lang: de
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    html-math-method: mathml
+lang: de

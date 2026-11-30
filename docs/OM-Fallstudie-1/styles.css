@@ -6,3 +6,5 @@
 .math.display{display:block;overflow-x:auto;max-width:100%;padding-block:.35rem} .math.display math{min-width:max-content}
 
 p:has(> math[display="block"]){overflow-x:auto;max-width:100%;padding-block:.4rem} math[display="block"]{min-width:max-content}
+
+@media(max-width:700px){table.table{display:block;max-width:100%;overflow-x:auto}main{min-width:0}}

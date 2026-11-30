@@ -1,0 +1,73 @@
+---
+title: "Ist Weibull wirklich die beste Wahl?"
+---
+
+## Gut begründet, nicht alternativlos
+
+Die Weibull-Verteilung beschreibt eine mit dem Alter steigende Ausfallrate und passt damit zur Verschleißgeschichte der Düse. Das allein genügt nicht als Nachweis. Deshalb wurden **vier Verteilungen mit jeweils zwei freien Parametern und festem Nullpunkt** an denselben bereinigten, rechtszensierten Daten geschätzt.
+
+| Modell | AIC ↓ | Gruppierte Test-Log-Likelihood ↑ | Optimales Intervall | Kosten mit Einmessen |
+|:--|--:|--:|--:|--:|
+| Weibull | 592,84 | -297,15 | 310 h | 5,37 €/h |
+| Lognormal | 600,07 | -300,97 | 370 h | 5,56 €/h |
+| Gamma | 595,24 | -298,00 | 310 h | 5,50 €/h |
+| Loglogistisch | 595,93 | -298,11 | 300 h | 5,44 €/h |
+
+**Weibull ist unter diesen vier Kandidaten am besten**, sowohl nach AIC (kleiner ist besser) als auch nach gruppierter Kreuzvalidierung (größer, also weniger negativ, ist besser). Der Abstand zum Gammamodell ist jedoch klein. Das ist eine Begründung für ein sparsames Hauptmodell, kein Beweis einer „wahren“ Weibull-Verteilung. Die Kostenwerte der verschiedenen Modelle sind jeweils deren eigene Erwartungswerte, kein gemessener Leistungsvergleich.
+
+Bei der Kreuzvalidierung wird jeweils **eine ganze Pistole** ausgelassen. Ihre Daten werden nur zur Bewertung der Vorhersage verwendet; trainiert wird auf den anderen fünf. So werden Düsen derselben Pistole nicht zufällig auf Training und Test verteilt. Die Bewertung umfasst Ausfalldichten und Überlebenswahrscheinlichkeiten der zensierten Beobachtungen. Es bleiben nur sechs Gruppen und keine externe Testanlage.
+
+## Was die Optimierung schon leistet
+
+- **Kosten je produktiver Stunde statt je Wechsel:** Frühe Ausfälle verkürzen den Zyklus und gehen in den Nenner ein.
+- **Zensierung berücksichtigt:** Noch funktionierende oder früh ausgebaute Düsen sind keine beobachteten Ausfälle.
+- **QS-Abgleich statt blinder Codeübernahme:** Drei V-Einträge passen zu einem Alarm und werden als Ausfälle gewertet.
+- **Gleiche technische Grundlage:** Der reine Strategievergleich enthält bei beiden Alternativen das vorgeschriebene Einmessen.
+- **Unabhängige Rechenwege:** Direkte Quadratur, Zehnerraster und eine Simulation mit zwei Millionen Düsen bestätigen die Kostenauswertung. Sie prüfen die Rechnung, nicht die Wahrheit der Modellannahmen.
+
+Das Weibull-Netz mit Johnson-Korrektur liefert als Gegenrechnung 320 h; die nichtparametrische Kaplan-Meier-Auswertung ein lokales Minimum um 335 h. Um 300–350 h ist die Kostenkurve flach. 310 h ist deshalb eine nachvollziehbare Planungsregel, keine exakt bekannte Naturkonstante.
+
+## Was sich noch verbessern lässt
+
+### 1. Neue Daten nach richtigem Einmessen
+
+Der größte Engpass ist nicht die Rechenmethode. Die historischen Standzeiten stammen aus einem Betrieb, der das Einmessen ausgelassen hat. Ob die geschätzte Verteilung nach der Umstellung noch gilt, muss zuerst mit neuen Daten geprüft werden. Eine fiktive Verbesserung wird nicht vorweggenommen.
+
+### 2. Unsicherheit auf Pistolenebene
+
+Ein ergänzender Cluster-Bootstrap zieht jeweils sechs ganze Pistolen mit Zurücklegen, statt einzelne Düsen unabhängig zu ziehen. Bei 300 Wiederholungen liegt der 2,5–97,5-%-Bereich für das gerundete optimale Intervall bei **270–370 h**. Das ist nur eine Orientierung: Sechs Gruppen sind wenig, und systematische Mess- oder Ausbaufehler verschwinden durch Bootstrap nicht.
+
+### 3. Risiko zusätzlich zu Kosten begrenzen
+
+Bei 310 h fallen im Modell noch rund 39 % der Düsen vor dem Termin aus. Falls das betrieblich nicht akzeptabel ist, sollte eine explizite Risikogrenze vorgegeben werden. Das [Wechsellabor](labor.qmd) zeigt die Mehrkosten kürzerer Intervalle. Die Grenze ist eine Managemententscheidung, keine neue Erkenntnis aus denselben Daten.
+
+### 4. Zustandsabhängigen Wechsel untersuchen
+
+Eine verlässliche frühe Warnung durch Schichtdicke oder Pulverausstoß könnte Restlebensdauer besser nutzen. Dafür fehlen zeitlich aufgelöste Messreihen und ein getesteter Warnwert. Die bisherige Alarmgrenze erkennt die Unterschreitung erst nach ihrem Eintritt. „Regelkarte vorhanden“ ist daher noch keine wirtschaftlich validierte Zustandsstrategie.
+
+### 5. Gemeinsame Wechsel nicht ungeprüft empfehlen
+
+Weil beim Einzelwechsel die ganze Kabine steht, könnten gemeinsame Stopps oder ein opportunistischer Mitwechsel wirtschaftlicher sein. Dem stehen verlorene Restlaufzeiten und mehrere Einmessvorgänge gegenüber. Ohne belastbare Angaben zu gemeinsam nutzbaren Stillstands- und Arbeitszeiten wäre ein numerisch „optimales“ Gruppenintervall erfunden. Die sechs Einzelkosten einfach durch sechs zu teilen ist keine zulässige Abkürzung.
+
+
+## Rechenprüfung und zusätzliche Sensitivität
+
+Die Kosten wurden sowohl mit der unvollständigen Gammafunktion als auch durch direkte numerische Integration berechnet. Beide Rechenwege liefern bei 310 h denselben Wert. Die Suche auf einem Zehnerraster zwischen 10 und 5.000 h bestätigt das gerundete Minimum. Eine Simulation mit zwei Millionen Düsen ergibt 5,3661 €/h beim Intervallwechsel und 6,2016 €/h beim Alarmwechsel mit Einmessen.
+
+| Annahme | Optimales Zehnerraster-Intervall | Kosten mit Einmessen |
+|:--|--:|--:|
+| Hauptmodell, bereinigte Daten | 310 h | 5,37 €/h |
+| Weibull-Netz mit Johnson-Korrektur | 320 h | 5,38 €/h |
+| Ursprüngliche A-/V-Codes unverändert | 320 h | 5,23 €/h |
+| 20 % kürzere Lebensdauern, gleiche Form | 250 h | 6,71 €/h |
+| 20 % längere Lebensdauern, gleiche Form | 370 h | 4,47 €/h |
+
+Die letzten beiden Zeilen sind Szenarien, keine Messbefunde. Der ergänzende Bootstrap mit 500 unabhängig gezogenen Düsenlaufzeiten ergibt 270–350 h als 2,5–97,5-%-Bereich; der oben beschriebene Cluster-Bootstrap berücksichtigt die Gruppierung nach Pistole und ist deshalb für diese Abhängigkeitsstruktur die passendere Ergänzung. Beide Verfahren beheben keine informative Zensierung.
+
+## Methodische Grenzen bleiben sichtbar
+
+Vorzeitige Ausbauten aufgrund eines auffälligen Sprühbilds können **informativ zensiert** sein: Der Ausbau hängt möglicherweise mit dem bevorstehenden Ausfall zusammen. Die Standardmodelle setzen dagegen voraus, dass die Zensierung die latente Restlebensdauer nicht zusätzlich erklärt. Ein Modellvergleich zwischen vier Verteilungen löst dieses Problem nicht. Auch der wahre Ausfallzeitpunkt liegt vor dem erst später entdeckten Alarm; die verwendeten Laufzeiten enden bei dessen Erkennung.
+
+**Fazit:** Die 310-h-Regel bleibt als vorläufige, herstellerkonforme Empfehlung bestehen. Mehr Komplexität ist derzeit nicht automatisch besser. Den größten Erkenntnisgewinn versprechen saubere Folgedaten, ein explizites Risikoziel und eine belastbare Erfassung gemeinsam nutzbarer Wechselzeiten.
+
+Die allgemeine Behandlung zensierter Daten folgt der [NIST-Darstellung der Maximum-Likelihood-Schätzung](https://www.itl.nist.gov/div898/handbook/apr/section4/apr412.htm). Die zusätzliche Parameterschätzung wurde mit [SciPy CensoredData](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.CensoredData.html) unabhängig vom ursprünglichen Profil-Likelihood-Code durchgeführt.
