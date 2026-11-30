@@ -136,3 +136,62 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #sx-mini-step {margin-left:auto;font-size:.75rem;color:var(--bs-secondary-color)}
 @media(min-width:1001px){.sx-tutorial {top:8.3rem}}
 .sx-workspace {scroll-margin-top:8.3rem}
+
+/* One control station, adjacent to the tableau and its explanation. */
+#simplex-studio {--sx-soft:color-mix(in srgb,var(--sx-panel) 92%,var(--bs-body-color,#243648));--sx-header:color-mix(in srgb,var(--sx-panel) 84%,var(--sx-blue))}
+.sx-workspace {gap:1rem;scroll-margin-top:5rem}
+.sx-tutorial {top:4.5rem;padding:1rem}
+.sx-navigation {padding-bottom:1rem;margin-bottom:1rem;border-bottom:2px solid var(--sx-line)}
+#simplex-studio .sx-navigation h3 {font-size:1rem;margin:0 0 .7rem}
+.sx-navigation .sx-controls {display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0 .8rem}
+#simplex-studio .sx-navigation #sx-play {grid-column:1/-1;width:100%;font-size:1.05rem;min-height:52px;color:var(--sx-panel)}
+#simplex-studio .sx-navigation #sx-next {background:var(--sx-blue-bg);color:var(--sx-blue);font-weight:750}
+#simplex-studio .sx-navigation button {min-height:46px;font-size:.88rem}
+.sx-navigation .sx-controls label {grid-column:1/-1;margin:0;flex-direction:row;align-items:center;justify-content:space-between;font-size:.8rem}
+.sx-navigation .sx-chapters {margin:.3rem 0 .7rem;gap:.3rem}
+#simplex-studio .sx-navigation .sx-chapters button {font-size:.72rem;min-height:38px;padding:.4rem .55rem}
+.sx-navigation .sx-progress-track {margin:.6rem 0 0}
+.sx-board .sx-phase-banner {margin:0 0 .5rem}
+.sx-board .sx-algorithm {margin:.4rem 0 .7rem!important;gap:.15rem}
+.sx-board .sx-algorithm li {padding:.45rem .25rem;font-size:.65rem;overflow-wrap:normal}
+.sx-board .sx-setup-guide {margin:0 0 .7rem}
+/* Explicit cell surfaces override Quarto/Bootstrap table striping in both themes. */
+#sx-table {color:inherit;background:var(--sx-panel);--bs-table-bg:transparent;--bs-table-color:inherit;--bs-table-striped-bg:transparent}
+#sx-table th,#sx-table td {background-color:var(--sx-panel);color:inherit;box-shadow:none}
+#sx-table thead th,#sx-table tbody th {background-color:var(--sx-header)}
+#simplex-studio #sx-table button {background:transparent;color:inherit}
+#sx-table tfoot th,#sx-table tfoot td {background-color:var(--sx-soft)}
+#sx-table .sx-col {background:var(--sx-blue-bg);color:var(--sx-blue);box-shadow:inset 2px 0 var(--sx-blue),inset -2px 0 var(--sx-blue)}
+#sx-table .sx-row>*,#sx-table .sx-working-row>* {background:var(--sx-orange-bg);color:var(--sx-orange)}
+#sx-table .sx-pivot-source>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
+#sx-table .sx-unit {background:var(--sx-green-bg);color:var(--sx-green)}
+#sx-table .sx-cost-highlight {background:var(--sx-orange-bg);color:var(--sx-orange)}
+#sx-table .sx-delta-highlight>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
+#sx-table .sx-operand {outline:2px dashed var(--sx-blue);outline-offset:-4px}
+#sx-table .sx-destination {box-shadow:inset 0 -4px var(--sx-green)}
+#sx-table .sx-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
+#simplex-studio sub {font-size:.72em;line-height:0}
+.sx-math {font-family:serif;font-size:1.1rem;max-width:100%;overflow-x:auto;padding:.45rem .15rem;line-height:1.7}
+.sx-math mjx-container {margin:0!important;max-width:100%}
+.sx-equation {display:block;font-family:inherit}
+.sx-equation>strong,.sx-equation>span {font-size:.8rem}
+.sx-equation>.sx-math {border-top:1px solid var(--sx-line);margin-top:.4rem}
+#sx-origin,#sx-operation-formula {font-family:inherit}
+.sx-narration {min-width:0}
+@media(max-width:1000px){
+ .sx-workspace {display:grid;grid-template-columns:minmax(0,1fr)}
+ .sx-workspace>.sx-tutorial {display:contents}
+ .sx-navigation {grid-row:1;margin:0;padding:1rem;border:1px solid var(--sx-blue);border-radius:.7rem;background:var(--sx-panel)}
+ .sx-board {grid-row:2}
+ .sx-narration {grid-row:3;padding:1rem;border:1px solid var(--sx-blue);border-radius:.7rem;background:var(--sx-panel)}
+ .sx-navigation .sx-controls {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #simplex-studio .sx-navigation #sx-play {grid-column:1/3}
+ .sx-navigation .sx-controls label {grid-column:3/5;grid-row:2}
+}
+@media(max-width:600px){
+ .sx-navigation {padding:.7rem}
+ .sx-navigation .sx-controls {grid-template-columns:1fr 1fr}
+ #simplex-studio .sx-navigation #sx-play {grid-column:1/-1}
+ .sx-navigation .sx-controls label {grid-column:1/-1;grid-row:auto;flex-wrap:wrap}
+ .sx-board .sx-algorithm {grid-template-columns:repeat(4,minmax(0,1fr))}
+}

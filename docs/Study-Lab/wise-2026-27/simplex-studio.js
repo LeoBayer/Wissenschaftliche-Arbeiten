@@ -18,9 +18,30 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const practiceMode=()=>$('mode').value==='practice';
 const terminal=f=>['optimal','infeasible','unbounded'].includes(f.kind);
+function formatNotation(scope=root){
+ const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);const nodes=[];
+ while(walker.nextNode()){const node=walker.currentNode;if(!node.parentElement.closest('sub,sup,script,style,select,textarea,input,svg,mjx-container,.sx-math'))nodes.push(node);}
+ for(const node of nodes){const text=node.nodeValue,pattern=/\b([xsuaZ])(\d+)\b|\bcB\b|δj\b|\bxj\b/g;let match,last=0,fragment=null;
+  while((match=pattern.exec(text))){fragment??=document.createDocumentFragment();fragment.append(text.slice(last,match.index));const token=match[0],base=match[1]||token[0],sub=match[2]||(token==='cB'?'B':'j');fragment.append(base,el('sub','',sub));last=pattern.lastIndex;}
+  if(fragment){fragment.append(text.slice(last));node.replaceWith(fragment);}
+ }
+}
+const texQ=v=>{const t=String(v);return t.includes('/')?`\\frac{${t.split('/')[0]}}{${t.split('/')[1]}}`:t;};
+let mathQueue=Promise.resolve();
+function typesetRules(){
+ const engine=globalThis.MathJax;if(!engine?.typesetPromise)return;
+ mathQueue=mathQueue.then(()=>engine.startup?.promise).then(()=>{
+  const nodes=Array.from(root.querySelectorAll('.sx-math:not([data-typeset])')).filter(e=>e.isConnected);
+  if(!nodes.length)return;nodes.forEach(e=>{e.dataset.typeset='true';e.textContent=`\\(${e.dataset.tex}\\)`;});
+  return engine.typesetPromise(nodes);
+ }).catch(()=>{root.querySelectorAll('.sx-math').forEach(e=>{if(!e.querySelector('mjx-container')){e.textContent=e.dataset.fallback;delete e.dataset.typeset;}});});
+}
+function mathRule(tex,fallback){const node=el('div','sx-math',fallback);node.dataset.tex=tex;node.dataset.fallback=fallback;return node;}
+function clearMath(){const engine=globalThis.MathJax;if(engine?.typesetClear)engine.typesetClear(Array.from(root.querySelectorAll('.sx-math')));}
+window.addEventListener('load',typesetRules);
 function clearMotion(){root.getAnimations({subtree:true}).forEach(a=>a.cancel());root.querySelectorAll('.sx-flight').forEach(e=>e.remove());}
-function syncPlayer(){$('mini-play').textContent=timer!==null?'Ⅱ Pause':index===frames.length-1?'↻ Wiederholen':'▶ Abspielen';$('mini-play').setAttribute('aria-pressed',String(timer!==null));}
-function stop(){clearMotion();if(timer!==null)clearTimeout(timer);timer=null;$('play').textContent=index===frames.length-1?'↻ Demo wiederholen':'▶ Demo abspielen';$('play').setAttribute('aria-pressed','false');syncPlayer();}
+
+function stop(){clearMotion();if(timer!==null)clearTimeout(timer);timer=null;$('play').textContent=index===frames.length-1?'↻ Demo wiederholen':'▶ Demo abspielen';$('play').setAttribute('aria-pressed','false');}
 function buildFrames(m){
  let s=C.start(m),out=[];const add=(kind,text,extra={})=>{if(out.length>=1800)throw Error('Anzeigegrenze von 1800 Schritten erreicht. Bitte ein kleineres Modell verwenden.');out.push({kind,text,state:s,stable:true,chapter:'pivot',...extra});};
  add('model','Zuerst das Modell: Was dürfen wir entscheiden, was begrenzt uns und was wollen wir optimieren?',{chapter:'setup'});
@@ -66,11 +87,11 @@ function formula(f,i,j){const st=f.step,s=f.state;if(st?.kind==='normalize'&&i==
  return `Z${i+1}, ${j===s.names.length?'b':s.names[j]} = ${s.rows[i][j]}. ${st?'In diesem Teilschritt unverändert.':'Aktueller Koeffizient; wähle eine Zeile oder Spalte, um sie im ganzen Tableau zu verfolgen.'}`;}
 const stages=[['test','1','Verbesserung prüfen'],['column','2','Spalte wählen'],['ratio','3','Engpass suchen'],['pivot','4','Pivot markieren'],['normalize','5','Pivotzeile teilen'],['eliminate','6','Spalte nullen'],['basis','7','Basis wechseln']];
 function render(){
- clearMotion();const f=frames[index],s=f.state,n=s.names.length,c=C.choice(s),table=$('table');
+ clearMotion();clearMath();const f=frames[index],s=f.state,n=s.names.length,c=C.choice(s),table=$('table');
  root.dataset.index=String(index);root.dataset.phase=String(s.phase);root.dataset.kind=c.kind;root.dataset.frame=f.kind;root.dataset.mode=$('mode').value;
  $('step').textContent=`Schritt ${index+1} / ${frames.length} · Phase ${s.phase}${f.iteration?' · Runde '+f.iteration:''} · ${f.stable?'Basis-Tableau':'Zeilenrechnung in Arbeit; Basiswechsel folgt'}`;
  $('explanation').textContent=f.text;$('back').disabled=index===0;$('next').disabled=index===frames.length-1;
- $('mini-back').disabled=index===0;$('mini-next').disabled=index===frames.length-1;$('mini-step').textContent=`${index+1} / ${frames.length}`;syncPlayer();$('timeline').value=String(index);$('progress').style.width=`${100*(index+1)/frames.length}%`;
+ $('timeline').value=String(index);$('progress').style.width=`${100*(index+1)/frames.length}%`;
  $('play').textContent=timer!==null?'Ⅱ Pause':index===frames.length-1?'↻ Demo wiederholen':'▶ Demo abspielen';
  $('table-caption').textContent=f.chapter==='setup'?'Vom Modell zum Starttableau':terminal(f)?'Lösung und Abbruchkriterium':`Phase ${s.phase} · ${f.iteration||1}. Simplex-Runde`;
  const rail=$('algorithm');rail.replaceChildren();let active=stages.findIndex(t=>t[0]===f.kind);if(f.kind==='recalculate')active=6;
@@ -84,6 +105,21 @@ function render(){
  const objective=el('div','sx-equation'+(f.kind==='conversion'?' is-active':''));objective.append(el('strong','',`${model.sense} f = ${expr(model.c)}`));if(f.kind!=='model')objective.append(el('span','sx-equation-arrow','↓'),el('span','',`min ${s.phase===1?'g (erst nach Phase I)':'g'} = ${expr(model.c.map(v=>model.sense==='max'?q(v).neg():v))}`));equations.append(objective);
  model.constraints.forEach((constraint,i)=>{const row=el('div','sx-equation'+(f.kind==='constraint'&&i===f.row?' is-active':''));row.append(el('span','',`${expr(constraint.a)} ${constraint.op.replace('<=','≤').replace('>=','≥')} ${constraint.b}`));if(f.chapter!=='setup'||!['model','conversion'].includes(f.kind))row.append(el('span','sx-equation-arrow','→'),el('span','',frames[0].state.rows[i].slice(0,-1).map((v,j)=>v.cmp(0)!==0?`${v}·${frames[0].state.names[j]}`:null).filter(Boolean).join(' + ').replaceAll('+ -','− ')+' = '+frames[0].state.rows[i].at(-1)));equations.append(row);});
  equations.hidden=!['model','conversion','constraint'].includes(f.kind);
+ if(!equations.hidden){
+  const texExpr=a=>a.map((v,j)=>`${texQ(v)}\\,x_{${j+1}}`).join('+').replaceAll('+-','-');
+  const eqNodes=equations.querySelectorAll('.sx-equation');
+  eqNodes[0].replaceChildren(mathRule(`\\${model.sense} f=${texExpr(model.c)}`,`${model.sense} f = ${expr(model.c)}`));
+  if(f.kind!=='model')eqNodes[0].append(mathRule(`\\min g=${texExpr(model.c.map(v=>model.sense==='max'?q(v).neg():v))}`,`min g = ${expr(model.c.map(v=>model.sense==='max'?q(v).neg():v))}`));
+  model.constraints.forEach((v,i)=>{
+   let tex=`${texExpr(v.a)} ${v.op==='<='?'\\le':v.op==='>='?'\\ge':'='} ${texQ(v.b)}`;
+   if(!['model','conversion'].includes(f.kind)){
+    const initial=frames[0].state,terms=initial.rows[i].slice(0,-1).flatMap((a,j)=>a.cmp(0)===0?[]:[`${texQ(a)}\\,${initial.names[j].replace(/([a-z])(\d+)/g,'$1_{$2}')}`]);
+    tex+=`\\;\\Longrightarrow\\; ${terms.join('+').replaceAll('+-','-')}=${texQ(initial.rows[i].at(-1))}`;
+   }
+   eqNodes[i+1].replaceChildren(mathRule(tex,`${expr(v.a)} ${v.op} ${v.b}`));
+  });
+ }
+
  table.replaceChildren();const caption=el('caption','','Min-Tableau · δ = Σ cB·a − c · Spaltenkopf, Zeilenkopf oder Zahl antippen.');table.append(caption);
  const head=el('thead'),hr=el('tr');for(const [j,title] of ['cB','Basis / Zeile',...s.names,'b','b/a'].entries()){const th=el('th');th.scope='col';if(j>=2&&j<n+2){const b=el('button','sx-col-select',title);b.type='button';b.dataset.col=String(j-2);b.setAttribute('aria-label',`Spalte ${title} auswählen`);b.onclick=()=>selectColumn(j-2);th.append(b);}else th.textContent=title;hr.append(th);}head.append(hr);table.append(head);
  const body=el('tbody');s.rows.forEach((r,i)=>{const tr=el('tr');tr.dataset.row=String(i);const cb=el('th','sx-cb',String(s.cost[s.basis[i]]));cb.scope='row';tr.append(cb);const basis=el('th');basis.scope='row';const rowButton=el('button','sx-row-select',`${s.names[s.basis[i]]} · Z${i+1}`);rowButton.type='button';rowButton.dataset.row=String(i);rowButton.setAttribute('aria-label',`Zeile ${i+1} auswählen, Basis ${s.names[s.basis[i]]}`);rowButton.onclick=()=>selectRow(i);basis.append(rowButton);tr.append(basis);
@@ -103,8 +139,8 @@ function render(){
  if(!$('practice').hidden){$('column').replaceChildren(new Option('Bitte wählen',''));s.names.forEach((name,j)=>{if(!s.basis.includes(j))$('column').add(new Option(name,String(j)));});$('row').replaceChildren(new Option('Bitte wählen',''));s.rows.forEach((_,i)=>$('row').add(new Option(`Z${i+1}`,String(i))));$('answer').value='';$('feedback').textContent='';$('cell-feedback').textContent='';}
  renderSetup(f);renderNarration(f);renderOperation(f);renderGeometry(f);paint();
  root.querySelectorAll('[data-chapter]').forEach(b=>{const current=b.dataset.chapter===f.chapter;b.classList.toggle('is-active',current);b.setAttribute('aria-pressed',String(current));});
- if(index===frames.length-1&&timer!==null){clearTimeout(timer);timer=null;$('play').textContent='↻ Demo wiederholen';$('play').setAttribute('aria-pressed','false');syncPlayer();}
- animateFocus(f);if(f.step&&['normalize','eliminate'].includes(f.kind)&&!practiceMode())animateRows(f);
+ if(index===frames.length-1&&timer!==null){clearTimeout(timer);timer=null;$('play').textContent='↻ Demo wiederholen';$('play').setAttribute('aria-pressed','false');}
+ formatNotation();typesetRules();animateFocus(f);if(f.step&&['normalize','eliminate'].includes(f.kind)&&!practiceMode())animateRows(f);
 }
 function selectColumn(col){stop();selectedCol=col;const f=frames[index];if(!$('practice').hidden)$('column').value=String(col);paint();$('selection').textContent=`Deine Auswahl: Spalte ${f.state.names[col]}. Wähle zusätzlich eine Zeile für die Kreuzungszelle. Die Demo selbst bleibt unverändert.`;}
 function selectRow(row){stop();selectedRow=row;if(!$('practice').hidden)$('row').value=String(row);paint();const s=frames[index].state;$('selection').textContent=`Deine Auswahl: Z${row+1} (${s.names[s.basis[row]]})${selectedCol!==null?`, Kreuzungswert ${s.rows[row][selectedCol]}`:''}. Die Demo selbst bleibt unverändert.`;}
@@ -155,14 +191,18 @@ function renderNarration(f){
  else if(f.kind==='optimal'){why='Alle Nichtbasis-δ sind nichtpositiv. Keine zulässige Eintrittsrichtung verbessert das Minimierungsziel. Die Nichtbasisvariablen sind 0, die Basiswerte stehen in b.';const sol=C.solution(s);sol.x.forEach((v,j)=>line(`x${j+1}`,String(v)));line('Interner Min-Wert g',String(sol.internal));line('Originalziel f',String(sol.value),'is-selected');takeaway=s.names.some((_,j)=>!s.basis.includes(j)&&d[j].cmp(0)===0)?'Es gibt ein Nichtbasis-δ = 0. Ein zulässiger positiver Schritt kann zu einem weiteren optimalen Punkt führen.':'Bei Max nicht die Rückrechnung vergessen: f = −g. Der Mengenvektor bleibt unverändert.';}
  else if(f.kind==='infeasible'){why='Selbst im Minimum bleibt künstliche Restmenge übrig. Die Originalbedingungen können daher nicht gleichzeitig erfüllt werden.';line('min w',String(d.at(-1)));line('Schluss','Originalproblem unzulässig');takeaway='Es gibt keinen Originaloptimalwert. Nicht mit Phase II fortfahren.';}
  else if(f.kind==='unbounded'){why='Das Ziel lässt sich verbessern, aber in der Eintrittsspalte ist kein a > 0 vorhanden. Keine Basisvariable erreicht beim Erhöhen ihre Nullgrenze.';line('Verbessernde Spalte',s.names[c.col]);line('Obere Schrittgrenze','keine');takeaway='Das Modell hat keinen endlichen Optimalwert. Prüfe wirtschaftlich, ob eine Kapazitäts- oder Absatzgrenze fehlt.';}
+ if(['delta','test','column','recalculate'].includes(f.kind))calc.prepend(mathRule(String.raw`\delta_j=\sum_i c_{B_i}a_{ij}-c_j`,'δj = Σ cB·a − c'));
  $('why').textContent=why;$('takeaway').textContent=takeaway;
  $('origin').textContent='Zahl antippen → vollständige Zellrechnung. δ antippen → Kosten-Summe. Die farbige Auswahl erklärt den Algorithmus, verändert aber nicht die Demo.';
 }
-function showDelta(j){const f=frames[index],s=f.state,n=s.names.length;stop();$('origin').textContent=(j===n?'Zielwert':'δ für '+s.names[j])+': '+s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) · (${r[j]})`).join(' + ')+(j===n?'':` − (${s.cost[j]})`)+` = ${C.objective(s)[j]}`;const box=$('flow');box.replaceChildren();s.rows.forEach((r,i)=>box.append(el('span','',`cB(${s.names[s.basis[i]]}) ${s.cost[s.basis[i]]} × ${r[j]}`)));if(j<n)box.append(el('span','',`− c(${s.names[j]}) ${s.cost[j]}`));box.append(el('strong','',`= ${C.objective(s)[j]}`));}
+function showDelta(j){const f=frames[index],s=f.state,n=s.names.length;stop();$('origin').textContent=(j===n?'Zielwert':'δ für '+s.names[j])+': '+s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) · (${r[j]})`).join(' + ')+(j===n?'':` − (${s.cost[j]})`)+` = ${C.objective(s)[j]}`;const box=$('flow');box.replaceChildren();s.rows.forEach((r,i)=>box.append(el('span','',`cB(${s.names[s.basis[i]]}) ${s.cost[s.basis[i]]} × ${r[j]}`)));if(j<n)box.append(el('span','',`− c(${s.names[j]}) ${s.cost[j]}`));box.append(el('strong','',`= ${C.objective(s)[j]}`));formatNotation();}
 function showOrigin(f,i,j){
  stop();(f.revealed??=new Set()).add(`${i}:${j}`);inspected={i,j};if(i===f.step?.row)$('row-machine').querySelectorAll('.sx-new-vector .sx-chip strong')[j]?.replaceChildren(String(f.state.rows[i][j]));$('table').querySelectorAll('.sx-source').forEach(e=>e.classList.remove('sx-source'));paint();$('origin').textContent=formula(f,i,j);const box=$('flow');box.replaceChildren();const st=f.step;
- if(!st||!['normalize','eliminate'].includes(st.kind)||i!==st.row)return;
+ formatNotation();if(!st||!['normalize','eliminate'].includes(st.kind)||i!==st.row)return;
  const old=st.before.rows[i][j],factor=st.kind==='normalize'?st.before.rows[i][st.col]:st.factor;
+ const cellRule=st.kind==='normalize'?`\\frac{${texQ(old)}}{${texQ(factor)}}=${texQ(f.state.rows[i][j])}`:`${texQ(old)}-\\left(${texQ(factor)}\\right)\\cdot\\left(${texQ(st.before.rows[st.pivotRow][j])}\\right)=${texQ(f.state.rows[i][j])}`;
+ $('origin').append(mathRule(cellRule,formula(f,i,j)));typesetRules();
+
  const terms=st.kind==='normalize'?[`Altzelle ${old}`,`÷ Pivot ${factor}`,`Neuzelle ${f.state.rows[i][j]}`]:[`Altzelle ${old}`,`− Faktor ${factor} × Pivotzeile ${st.before.rows[st.pivotRow][j]}`,`Neuzelle ${f.state.rows[i][j]}`];
  terms.forEach((t,k)=>{const e=el('span','',t);box.append(e);if(motion())e.animate([{opacity:.1,transform:`translateY(${k===2?-12:12}px)`},{opacity:1,transform:'none'}],{duration:650,delay:k*130,fill:'backwards'});});
  $('table').querySelector(`tbody tr[data-row="${st.pivotRow??i}"] td[data-col="${j}"]`)?.classList.add('sx-source');
@@ -178,6 +218,10 @@ function renderOperation(f){
  else{board.append(el('p','sx-machine-rule',`− (${st.factor}) × normierte Pivotzeile Z${st.pivotRow+1}`));lane('Pivotzeile',st.before.rows[st.pivotRow],'sx-pivot-vector');board.append(el('p','sx-machine-rule','↓ Spaltenweise verrechnen ↓'));}
  lane(`Neu · Z${st.row+1}`,s.rows[st.row].map((v,j)=>practiceMode()&&!f.revealed?.has(`${st.row}:${j}`)?'?':v),'sx-new-vector');
  $('operation-formula').textContent=st.text+' · einschließlich rechter Seite b';
+ const row=`Z_{${st.row+1}}`,pivot=texQ(st.before.rows[st.row][st.col]);
+ const tex=st.kind==='normalize'?`${row}^{\\mathrm{neu}}=\\frac{${row}^{\\mathrm{alt}}}{${pivot}}`:`${row}^{\\mathrm{neu}}=${row}^{\\mathrm{alt}}-\\left(${texQ(st.factor)}\\right)\\cdot Z_{${st.pivotRow+1}}^{\\mathrm{neu}}`;
+ $('operation-formula').append(mathRule(tex,st.text));
+
  if(!practiceMode()){const j=st.col;const old=st.before.rows[st.row][j];const terms=st.kind==='normalize'?[`Altzelle ${old}`,`÷ Pivot ${old}`,`Neuzelle ${s.rows[st.row][j]}`]:[`Altzelle ${old}`,`− Faktor ${st.factor} × Pivotzeile 1`,`Neuzelle ${s.rows[st.row][j]}`];terms.forEach(t=>$('flow').append(el('span','',t)));$('origin').textContent=formula(f,st.row,j);}
 }
 function animateFocus(f){
@@ -187,14 +231,17 @@ function animateFocus(f){
  root.querySelectorAll(selector).forEach((node,i)=>node.animate([{opacity:.2,transform:f.kind==='pivot'?'scale(1.12)':'translateY(6px)'},{opacity:1,transform:'none'}],{duration:650,delay:Math.min(i*65,400),fill:'backwards'}));
 }
 function animateRows(f){
- if(!motion())return;const st=f.step,wrap=$('table-wrap'),rect=wrap.getBoundingClientRect(),rows=$('table').querySelectorAll('tbody tr');
+ const st=f.step,wrap=$('table-wrap'),rect=wrap.getBoundingClientRect(),rows=$('table').querySelectorAll('tbody tr');
  const target=rows[st.row];if(!target)return;
  target.querySelectorAll('td[data-col]').forEach((td,j)=>{
+  td.classList.add('sx-destination');const sourceCell=rows[st.kind==='eliminate'?st.pivotRow:st.row].querySelector(`td[data-col="${j}"]`);sourceCell.classList.add('sx-operand');
   const dest=td.getBoundingClientRect(),source=rows[st.kind==='eliminate'?st.pivotRow:st.row].querySelector(`td[data-col="${j}"]`).getBoundingClientRect();
+  if(!motion())return;
   const flight=el('span','sx-flight',st.kind==='eliminate'?`− (${st.factor}) × ${st.before.rows[st.pivotRow][j]}`:`÷ ${st.before.rows[st.row][st.col]}`);
   flight.setAttribute('aria-hidden','true');flight.style.left=`${dest.left-rect.left+wrap.scrollLeft}px`;flight.style.top=`${dest.top-rect.top+wrap.scrollTop}px`;flight.style.width=`${dest.width}px`;wrap.append(flight);
   const a=flight.animate([{opacity:0,transform:`translateY(${source.top-dest.top-20}px) scale(.85)`},{opacity:1,offset:.25},{opacity:.95,offset:.7,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(10px) scale(.9)'}],{duration:Math.min(1100,Number($('speed').value)-450),delay:Math.min(j*55,250),fill:'both'});a.onfinish=()=>flight.remove();
  });
+ if(!motion())return;
  $('row-machine').querySelectorAll('.sx-new-vector .sx-chip').forEach((chip,j)=>chip.animate([{opacity:.15,transform:'translateY(-18px)'},{opacity:1,transform:'none'}],{duration:600,delay:Math.min(j*55,250),fill:'backwards'}));
 }
 function renderSetup(f){
@@ -214,11 +261,11 @@ $('timeline').oninput=()=>go(Number($('timeline').value));
 root.querySelectorAll('[data-chapter]').forEach(b=>b.onclick=()=>{const i=frames.findIndex(f=>f.chapter===b.dataset.chapter);if(i>=0)go(i);});
 $('replay-step').onclick=()=>{stop();render();};
 $('play').onclick=()=>{
- if(timer!==null){stop();return;}if(index===frames.length-1)index=0;
- const tick=()=>{next();if(index<frames.length-1){timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');syncPlayer();}else stop();};
- timer=setTimeout(tick,Number($('speed').value));render();root.querySelector('.sx-player-bar').scrollIntoView({behavior:motion()?'smooth':'instant',block:'start'});$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');syncPlayer();
+ if(timer!==null){stop();return;}if(index===frames.length-1){index=0;render();}
+ const tick=()=>{next();if(index<frames.length-1){timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');}else stop();};
+ timer=setTimeout(tick,Number($('speed').value));$('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-pressed','true');
 };
-$('mini-back').onclick=()=>go(index-1);$('mini-next').onclick=()=>go(index+1);$('mini-play').onclick=()=>$('play').click();
+
 $('speed').onchange=()=>{if(timer!==null){stop();$('play').click();}};
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
