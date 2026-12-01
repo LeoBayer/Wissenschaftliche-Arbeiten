@@ -195,3 +195,13 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
  .sx-navigation .sx-controls label {grid-column:1/-1;grid-row:auto;flex-wrap:wrap}
  .sx-board .sx-algorithm {grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Meaning and arithmetic stay directly below the existing tableau. */
+#sx-table .sx-cost-select {font:inherit;color:inherit;background:transparent;border:0;padding:.3rem;min-height:2.2rem;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
+#sx-table .sx-objective-row th {font-size:.8rem;border-bottom:1px dashed var(--sx-purple)}
+#sx-table .sx-inspect-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
+#sx-table .sx-inspect-result {outline:4px double var(--sx-purple);outline-offset:-4px}
+#simplex-studio .sx-inspection-steps {display:grid;gap:.65rem;margin:.5rem 0;padding-left:1.6rem;line-height:1.65;min-width:0}
+#simplex-studio .sx-inspection-steps button {text-align:left;white-space:normal;line-height:1.6;font:inherit;color:inherit;background:var(--sx-soft);border:1px solid var(--sx-purple);border-radius:.4rem;padding:.5rem .65rem;width:100%}
+#simplex-studio #sx-flow {display:block;overflow-wrap:anywhere}
+#simplex-studio .sx-beginner p {font-size:.9rem;line-height:1.65}

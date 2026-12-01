@@ -21,7 +21,7 @@ const terminal=f=>['optimal','infeasible','unbounded'].includes(f.kind);
 function formatNotation(scope=root){
  const walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);const nodes=[];
  while(walker.nextNode()){const node=walker.currentNode;if(!node.parentElement.closest('sub,sup,script,style,select,textarea,input,svg,mjx-container,.sx-math'))nodes.push(node);}
- for(const node of nodes){const text=node.nodeValue,pattern=/\b([xsuaZ])(\d+)\b|\bcB\b|δj\b|\bxj\b/g;let match,last=0,fragment=null;
+ for(const node of nodes){const text=node.nodeValue,pattern=/\b([xsuacZ])(\d+)\b|\bcB\b|δj\b|\bxj\b/g;let match,last=0,fragment=null;
   while((match=pattern.exec(text))){fragment??=document.createDocumentFragment();fragment.append(text.slice(last,match.index));const token=match[0],base=match[1]||token[0],sub=match[2]||(token==='cB'?'B':'j');fragment.append(base,el('sub','',sub));last=pattern.lastIndex;}
   if(fragment){fragment.append(text.slice(last));node.replaceWith(fragment);}
  }
@@ -121,17 +121,20 @@ function render(){
  }
 
  table.replaceChildren();const caption=el('caption','','Min-Tableau · δ = Σ cB·a − c · Spaltenkopf, Zeilenkopf oder Zahl antippen.');table.append(caption);
- const head=el('thead'),hr=el('tr');for(const [j,title] of ['cB','Basis / Zeile',...s.names,'b','b/a'].entries()){const th=el('th');th.scope='col';if(j>=2&&j<n+2){const b=el('button','sx-col-select',title);b.type='button';b.dataset.col=String(j-2);b.setAttribute('aria-label',`Spalte ${title} auswählen`);b.onclick=()=>selectColumn(j-2);th.append(b);}else th.textContent=title;hr.append(th);}head.append(hr);table.append(head);
- const body=el('tbody');s.rows.forEach((r,i)=>{const tr=el('tr');tr.dataset.row=String(i);const cb=el('th','sx-cb',String(s.cost[s.basis[i]]));cb.scope='row';tr.append(cb);const basis=el('th');basis.scope='row';const rowButton=el('button','sx-row-select',`${s.names[s.basis[i]]} · Z${i+1}`);rowButton.type='button';rowButton.dataset.row=String(i);rowButton.setAttribute('aria-label',`Zeile ${i+1} auswählen, Basis ${s.names[s.basis[i]]}`);rowButton.onclick=()=>selectRow(i);basis.append(rowButton);tr.append(basis);
+ const head=el('thead'),costRow=el('tr','sx-objective-row');
+ costRow.append(el('th','','Ziel'),el('th','',s.phase===1?'c · Hilfsziel w':'c · Min-Ziel g'));
+ s.cost.forEach((v,j)=>{const th=el('th');th.scope='col';th.dataset.cost=String(j);const b=el('button','sx-cost-select',String(v));b.type='button';b.setAttribute('aria-label',`Zielkoeffizient c für ${s.names[j]}: ${v}. Bedeutung erklären`);b.onclick=()=>showCost(j);th.append(b);costRow.append(th);});costRow.append(el('th','','–'),el('th','','–'));head.append(costRow);
+ const hr=el('tr');for(const [j,title] of ['cB','Basis / Zeile',...s.names,'b','b/a'].entries()){const th=el('th');th.scope='col';if(j>=2&&j<n+2){const b=el('button','sx-col-select',title);b.type='button';b.dataset.col=String(j-2);b.setAttribute('aria-label',`Spalte ${title} auswählen`);b.onclick=()=>selectColumn(j-2);th.append(b);}else th.textContent=title;hr.append(th);}head.append(hr);table.append(head);
+ const body=el('tbody');s.rows.forEach((r,i)=>{const tr=el('tr');tr.dataset.row=String(i);const cb=el('th','sx-cb',String(s.cost[s.basis[i]]));cb.scope='row';const cbButton=el('button','sx-cost-select',String(s.cost[s.basis[i]]));cbButton.type='button';cbButton.setAttribute('aria-label',`Basiskosten Zeile ${i+1} erklären`);cbButton.onclick=()=>showCost(s.basis[i],i);cb.replaceChildren(cbButton);tr.append(cb);const basis=el('th');basis.scope='row';const rowButton=el('button','sx-row-select',`${s.names[s.basis[i]]} · Z${i+1}`);rowButton.type='button';rowButton.dataset.row=String(i);rowButton.setAttribute('aria-label',`Zeile ${i+1} auswählen, Basis ${s.names[s.basis[i]]}`);rowButton.onclick=()=>selectRow(i);basis.append(rowButton);tr.append(basis);
   r.forEach((v,j)=>{const td=el('td');td.dataset.col=String(j);const b=el('button','sx-cell');b.type='button';b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: ${v}. Rechenweg anzeigen`);const active=f.step&&['normalize','eliminate'].includes(f.kind)&&i===f.step.row;
    if(active&&!practiceMode())b.append(el('small','sx-old',String(f.step.before.rows[i][j])),el('span','sx-cell-arrow','↓'));
    if(active&&practiceMode()&&!f.revealed?.has(`${i}:${j}`))b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: Wert verdeckt. Zum Aufdecken aktivieren`);
    const value=el('span','sx-value',active&&practiceMode()&&!f.revealed?.has(`${i}:${j}`)?'?':String(v));b.append(value);b.dataset.value=String(v);b.onclick=()=>{value.textContent=String(v);b.setAttribute('aria-label',`Zeile ${i+1}, ${j===n?'rechte Seite':s.names[j]}: ${v}. Rechenweg anzeigen`);showOrigin(f,i,j);};td.append(b);tr.append(td);
-  });const ratio=el('td','sx-ratio-cell');ratio.textContent=f.ratios?(f.ratios[i]===null?'– (a ≤ 0)':String(f.ratios[i])):'–';tr.append(ratio);body.append(tr);
+  });const ratio=el('td','sx-ratio-cell');if(f.ratios){const rb=el('button','',f.ratios[i]===null?'– (a ≤ 0)':String(f.ratios[i]));rb.type='button';rb.setAttribute('aria-label',`Quotient in Zeile ${i+1} erklären`);rb.onclick=()=>showRatio(i);ratio.append(rb);}else ratio.textContent='–';tr.append(ratio);body.append(tr);
  });table.append(body);
  const foot=el('tfoot'),dr=el('tr');dr.append(el('td'),el('th','','δ = cB·A − c'));
  for(let j=0;j<=n;j++){const td=el('td');td.dataset.col=String(j);if(f.stable){const b=el('button','',String(C.objective(s)[j]));b.type='button';b.setAttribute('aria-label',j===n?'Zielwert erklären':`δ für ${s.names[j]} erklären`);b.onclick=()=>showDelta(j);td.append(b);}else td.textContent='…';dr.append(td);}dr.append(el('td'));foot.append(dr);table.append(foot);
- $('costs').textContent='Kosten c: '+s.names.map((name,j)=>`${name}: ${s.cost[j]}`).join(' · ');
+ $('costs').textContent=(s.phase===1?'Oben steht c für das Hilfsziel w: künstliche Variablen kosten 1, alle anderen 0.':'Oben steht c für das interne Min-Ziel g. '+(model.sense==='max'?'Das Originalziel wird negiert: z. B. aus +3 wird −3. ':'Kein Vorzeichenwechsel nötig. '))+'c sind feste Faktoren vor den Variablen, keine Mengen und kein Zielwert. Links steht cB: derselbe Faktor für die jeweilige Basisvariable. Tippe auf einen Faktor.';
  const sol=C.solution(s);$('result').textContent=!f.stable?'Zwischenzustand: Erst nach allen Zeilenoperationen ist die neue Basislösung ablesbar.':c.kind==='infeasible'?`Unzulässig: min w = ${C.objective(s).at(-1)} > 0. Künstliche Variablen können nicht alle null werden. Kein Originaloptimum.`:c.kind==='unbounded'?'Unbeschränkt: Verbessernde Spalte, aber kein positiver Eintrag für einen Engpass. Kein endlicher Optimalwert.':`Basislösung: ${sol.x.map((x,i)=>`x${i+1} = ${x}`).join(', ')}. ${s.phase===1?`Hilfsziel w = ${C.objective(s).at(-1)}; noch kein Originaloptimum.`:`Interner Wert g = ${sol.internal}; Original f = ${sol.value}. ${c.kind==='optimal'?'Optimal: alle δ ≤ 0.':'Noch nicht optimal.'}`}`;
  $('basis-details').textContent=s.basis.map((j,i)=>`Z${i+1}: ${s.names[j]} = ${s.rows[i].at(-1)}, cB = ${s.cost[j]}`).join(' · ');
  const metrics=$('metrics');metrics.replaceChildren();metrics.append(el('div','',`Basis: ${s.basis.map(j=>s.names[j]).join(', ')}`),el('strong','',f.stable?(s.phase===1?`Hilfsziel w = ${C.objective(s).at(-1)}`:`Originalziel f = ${sol.value}`):'Zeilenrechnung …'));
@@ -142,8 +145,8 @@ function render(){
  if(index===frames.length-1&&timer!==null){clearTimeout(timer);timer=null;$('play').textContent='↻ Demo wiederholen';$('play').setAttribute('aria-pressed','false');}
  formatNotation();typesetRules();animateFocus(f);if(f.step&&['normalize','eliminate'].includes(f.kind)&&!practiceMode())animateRows(f);
 }
-function selectColumn(col){stop();selectedCol=col;const f=frames[index];if(!$('practice').hidden)$('column').value=String(col);paint();$('selection').textContent=`Deine Auswahl: Spalte ${f.state.names[col]}. Wähle zusätzlich eine Zeile für die Kreuzungszelle. Die Demo selbst bleibt unverändert.`;}
-function selectRow(row){stop();selectedRow=row;if(!$('practice').hidden)$('row').value=String(row);paint();const s=frames[index].state;$('selection').textContent=`Deine Auswahl: Z${row+1} (${s.names[s.basis[row]]})${selectedCol!==null?`, Kreuzungswert ${s.rows[row][selectedCol]}`:''}. Die Demo selbst bleibt unverändert.`;}
+function selectColumn(col){stop();selectedCol=col;const f=frames[index];if(!$('practice').hidden)$('column').value=String(col);paint();if(selectedRow!==null)showOrigin(f,selectedRow,col);else showColumn(col);$('selection').textContent=`Deine Auswahl: Spalte ${f.state.names[col]}. Wähle zusätzlich eine Zeile für die Kreuzungszelle. Die Demo selbst bleibt unverändert.`;}
+function selectRow(row){stop();selectedRow=row;if(!$('practice').hidden)$('row').value=String(row);paint();const s=frames[index].state;if(selectedCol!==null)showOrigin(frames[index],row,selectedCol);else showRow(row);$('selection').textContent=`Deine Auswahl: Z${row+1} (${s.names[s.basis[row]]})${selectedCol!==null?`, Kreuzungswert ${s.rows[row][selectedCol]}`:''}. Die Demo selbst bleibt unverändert.`;}
 function paint(){
  const f=frames[index],s=f.state,manual=selectedCol!==null||selectedRow!==null;
  let col=manual?selectedCol:f.col,row=manual?selectedRow:f.row;
@@ -153,8 +156,8 @@ function paint(){
  table.querySelectorAll('tr').forEach(tr=>{const i=Number(tr.dataset.row);const isBody=tr.dataset.row!==undefined;tr.classList.toggle('sx-row',isBody&&i===row);tr.classList.toggle('sx-working-row',isBody&&f.kind==='eliminate'&&i===f.step.row);tr.classList.toggle('sx-pivot-source',isBody&&f.kind==='eliminate'&&i===f.step.pivotRow);tr.classList.toggle('sx-start-basis',isBody&&f.kind==='start-basis');tr.classList.toggle('sx-constraint-muted',isBody&&f.kind==='constraint'&&i>f.row);
   Array.from(tr.children).forEach((cell,j)=>{cell.classList.toggle('sx-col',col!==null&&col!==undefined&&j===col+2);cell.classList.toggle('sx-pivot',isBody&&row!=null&&col!=null&&i===row&&j===col+2);cell.classList.toggle('sx-unit',isBody&&f.kind==='start-basis'&&j===s.basis[i]+2);cell.classList.toggle('sx-cost-highlight',f.kind==='cost'&&(j===0||j===1));});
  });
- table.querySelectorAll('.sx-cell').forEach(b=>{const label=b.getAttribute('aria-label').replace(/^Pivotelement\. /,'');b.setAttribute('aria-label',(b.parentElement.classList.contains('sx-pivot')?'Pivotelement. ':'')+label);});
- table.querySelectorAll('thead button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.col)===col)));
+ table.querySelectorAll('.sx-cell').forEach(b=>{const label=b.getAttribute('aria-label').replace(/^Pivotelement\. /,'');b.setAttribute('aria-label',(!manual&&b.parentElement.classList.contains('sx-pivot')?'Pivotelement. ':'')+label);});
+ table.querySelectorAll('thead .sx-col-select').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.col)===col)));
  table.querySelectorAll('.sx-row-select').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.row)===row)));
  table.querySelector('tfoot').classList.toggle('sx-delta-highlight',['test','delta','recalculate','optimal','infeasible'].includes(f.kind));
  if(inspected)table.querySelector(`tbody tr[data-row="${inspected.i}"] td[data-col="${inspected.j}"]`)?.classList.add('sx-source');
@@ -195,17 +198,84 @@ function renderNarration(f){
  $('why').textContent=why;$('takeaway').textContent=takeaway;
  $('origin').textContent='Zahl antippen → vollständige Zellrechnung. δ antippen → Kosten-Summe. Die farbige Auswahl erklärt den Algorithmus, verändert aber nicht die Demo.';
 }
-function showDelta(j){const f=frames[index],s=f.state,n=s.names.length;stop();$('origin').textContent=(j===n?'Zielwert':'δ für '+s.names[j])+': '+s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) · (${r[j]})`).join(' + ')+(j===n?'':` − (${s.cost[j]})`)+` = ${C.objective(s)[j]}`;const box=$('flow');box.replaceChildren();s.rows.forEach((r,i)=>box.append(el('span','',`cB(${s.names[s.basis[i]]}) ${s.cost[s.basis[i]]} × ${r[j]}`)));if(j<n)box.append(el('span','',`− c(${s.names[j]}) ${s.cost[j]}`));box.append(el('strong','',`= ${C.objective(s)[j]}`));formatNotation();}
+// Each inspection owns its source marks; algorithm colours remain unchanged.
+function clearInspection(){
+ $('table').querySelectorAll('.sx-inspect-source,.sx-inspect-result').forEach(e=>e.classList.remove('sx-inspect-source','sx-inspect-result'));
+ $('flow').replaceChildren();
+}
+function mark(selector,result=false){$('table').querySelectorAll(selector).forEach(e=>e.classList.add(result?'sx-inspect-result':'sx-inspect-source'));}
+function explain(text){clearInspection();$('origin').textContent=text;}
+function finishInspection(){formatNotation();typesetRules();}
+function showCost(j,row=null){
+ stop();const s=frames[index].state,name=s.names[j],v=s.cost[j];
+ explain(`c(${name}) = ${v}: Das ist der Faktor vor ${name} im aktuellen ${s.phase===1?'Hilfsziel w':'Min-Ziel g'}, nicht die Menge von ${name}. ${s.phase===1?'Künstliche Variablen erhalten 1, alle anderen 0; wir wollen die künstliche Restmenge auf null senken.':j<model.c.length?`Im Originalziel steht ${model.c[j]}. ${model.sense==='max'?`Für die interne Minimierung: −(${model.c[j]}) = ${v}.`:'Bei Minimierung bleibt dieser Faktor unverändert.'}`:'Diese Zusatzvariable kommt im Originalziel nicht vor; ihr Faktor ist deshalb 0.'} ${row===null?'cB links übernimmt genau diese Faktoren für die aktuellen Basisvariablen.':`In Z${row+1} ist ${name} Basisvariable. Deshalb kopieren wir ${v} aus der oberen Zielzeile nach links zu cB.`}`);
+ mark(`thead [data-cost="${j}"]`);if(row!==null)mark(`tbody tr[data-row="${row}"] .sx-cb`,true);finishInspection();
+}
+function showColumn(j){
+ const s=frames[index].state;
+ explain(`Spalte ${s.names[j]}: Lies sie von oben nach unten. Oben steht ihr Zielfunktionsfaktor c = ${s.cost[j]}. Die Zahlen im Körper gehören zu den aktuellen Gleichungen, unten steht der Verbesserungswert δ. Das sind unterschiedliche Größen, nicht alles Werte von ${s.names[j]}. Wähle eine Zeile dazu: Unter dem Tableau erscheint dann die Rechnung der Kreuzungszelle.`);finishInspection();
+}
+function showRow(i){
+ const s=frames[index].state;
+ explain(`Z${i+1} ist eine Gleichung: ${s.rows[i].slice(0,-1).map((v,j)=>`(${v})·${s.names[j]}`).join(' + ')} = ${s.rows[i].at(-1)}. Links nennt „Basis“ die Variable ${s.names[s.basis[i]]}; cB = ${s.cost[s.basis[i]]} ist ihr Zielfunktionsfaktor. Rechts steht b = ${s.rows[i].at(-1)}. ${frames[index].stable?'Wenn alle Nichtbasisvariablen null sind, ist b der aktuelle Wert dieser Basisvariable.':'Die Zeilenrechnung läuft noch; die neue Basislösung lesen wir erst nach Abschluss aller Zeilenoperationen ab.'}`);finishInspection();
+}
+function showRatio(i){
+ stop();const f=frames[index],s=f.source||f.state,j=f.col;if(j===undefined)return;
+ const a=s.rows[i][j],b=s.rows[i].at(-1);
+ explain(`Engpass in Z${i+1}: Wie weit darf ${s.names[j]} steigen, bevor die bisherige Basisvariable null wird? ${a.cmp(0)>0?`Rechte Seite ÷ positiver Spaltenwert: ${b} ÷ ${a} = ${b.div(a)}. Vergleiche mit allen anderen zulässigen Quotienten; der kleinste begrenzt den Schritt.`:`Der Spaltenwert ${a} ist nicht positiv. Diese Zeile begrenzt den Anstieg nicht; hier wird kein zulässiger Quotient gebildet.`}`);
+ mark(`tbody tr[data-row="${i}"] td[data-col="${j}"],tbody tr[data-row="${i}"] td[data-col="${s.names.length}"]`);mark(`tbody tr[data-row="${i}"] .sx-ratio-cell`,true);finishInspection();
+}
+function showDelta(j){
+ stop();const f=frames[index],s=f.state,n=s.names.length;clearInspection();
+ $('origin').textContent=(j===n?'Zielwert: Multipliziere die Basiskosten links mit den rechten Seiten und addiere alles.':'δ ist ein Verbesserungsanzeiger, kein Mengenwert. Multipliziere je Zeile die Basiskosten links mit dem Eintrag dieser Spalte. Addiere die Produkte und ziehe dann den Zielfunktionsfaktor ganz oben ab.')+' Markierte Felder = Eingaben; doppelt umrandetes Feld = Ergebnis. Die nummerierten Rechenschritte kannst du einzeln antippen.';
+ const list=el('ol','sx-inspection-steps');let total=q(0);
+ const add=(text,action)=>{const li=el('li'),b=el('button','',text);b.type='button';b.onclick=()=>{clearInspectionMarks();action();};li.append(b);list.append(li);action();};
+ s.rows.forEach((r,i)=>{const cb=s.cost[s.basis[i]],product=cb.mul(r[j]);total=total.add(product);add(`Z${i+1}: ${cb} × ${r[j]} = ${product}. Bisherige Summe: ${total}.`,()=>mark(`tbody tr[data-row="${i}"] .sx-cb,tbody tr[data-row="${i}"] td[data-col="${j}"]`));});
+ const sum=total;if(j<n)add(`Zielkoeffizient abziehen: ${sum} − (${s.cost[j]}) = ${C.objective(s)[j]}.`,()=>mark(`thead [data-cost="${j}"]`));
+ $('flow').append(list,el('strong','',`${j===n?'Zielwert':'δ('+s.names[j]+')'} = ${C.objective(s)[j]}`));
+ mark(`tfoot td[data-col="${j}"]`,true);finishInspection();
+}
+function clearInspectionMarks(){$('table').querySelectorAll('.sx-inspect-source').forEach(e=>e.classList.remove('sx-inspect-source'));}
+// Find the last actual operation even after advancing to basis/decision frames.
+function cellHistory(f,i,j){
+ let row=i;const name=f.state.names[j],rhs=j===f.state.names.length;
+ for(let t=frames.indexOf(f);t>=0;t--){const past=frames[t],st=past.step;
+  if(past.kind==='redundant'&&st?.row!==undefined&&row>=st.row){row++;continue;}
+  const col=rhs?past.state.names.length:past.state.names.indexOf(name);
+  if(col<0||!past.state.rows[row])continue;
+  if(st&&['normalize','eliminate'].includes(st.kind)&&st.row===row)return {frame:past,row,col};
+ }
+ return {initialRow:row};
+}
 function showOrigin(f,i,j){
- stop();(f.revealed??=new Set()).add(`${i}:${j}`);inspected={i,j};if(i===f.step?.row)$('row-machine').querySelectorAll('.sx-new-vector .sx-chip strong')[j]?.replaceChildren(String(f.state.rows[i][j]));$('table').querySelectorAll('.sx-source').forEach(e=>e.classList.remove('sx-source'));paint();$('origin').textContent=formula(f,i,j);const box=$('flow');box.replaceChildren();const st=f.step;
- formatNotation();if(!st||!['normalize','eliminate'].includes(st.kind)||i!==st.row)return;
- const old=st.before.rows[i][j],factor=st.kind==='normalize'?st.before.rows[i][st.col]:st.factor;
- const cellRule=st.kind==='normalize'?`\\frac{${texQ(old)}}{${texQ(factor)}}=${texQ(f.state.rows[i][j])}`:`${texQ(old)}-\\left(${texQ(factor)}\\right)\\cdot\\left(${texQ(st.before.rows[st.pivotRow][j])}\\right)=${texQ(f.state.rows[i][j])}`;
- $('origin').append(mathRule(cellRule,formula(f,i,j)));typesetRules();
-
- const terms=st.kind==='normalize'?[`Altzelle ${old}`,`÷ Pivot ${factor}`,`Neuzelle ${f.state.rows[i][j]}`]:[`Altzelle ${old}`,`− Faktor ${factor} × Pivotzeile ${st.before.rows[st.pivotRow][j]}`,`Neuzelle ${f.state.rows[i][j]}`];
- terms.forEach((t,k)=>{const e=el('span','',t);box.append(e);if(motion())e.animate([{opacity:.1,transform:`translateY(${k===2?-12:12}px)`},{opacity:1,transform:'none'}],{duration:650,delay:k*130,fill:'backwards'});});
- $('table').querySelector(`tbody tr[data-row="${st.pivotRow??i}"] td[data-col="${j}"]`)?.classList.add('sx-source');
+ stop();(f.revealed??=new Set()).add(`${i}:${j}`);inspected={i,j};
+ if(i===f.step?.row)$('row-machine').querySelectorAll('.sx-new-vector .sx-chip strong')[j]?.replaceChildren(String(f.state.rows[i][j]));
+ paint();clearInspection();const s=f.state,n=s.names.length,value=s.rows[i][j],name=j===n?'b':s.names[j];
+ const meaning=j===n?`Rechte Seite b in Z${i+1}: ${value}. ${f.stable?'Bei Nichtbasisvariablen = 0 ist dies der Wert der aktuellen Basisvariable.':'Noch ein Zwischenwert; die neue Basislösung steht erst nach allen Zeilenoperationen fest.'}`:`Eintrag in Z${i+1}, Spalte ${name}: ${value}. Er ist der Faktor vor ${name} in dieser Gleichung, nicht die aktuelle Menge und nicht ihr Zielfunktionsfaktor c.`;
+ $('origin').textContent=meaning;mark(`tbody tr[data-row="${i}"] td[data-col="${j}"]`,true);
+ const history=cellHistory(f,i,j),box=$('flow');
+ if(!history.frame){
+  const initial=frames[0].state,col=j===n?initial.names.length:initial.names.indexOf(name),originalRow=history.initialRow;
+  box.append(el('p','',`Aus der Aufstellung übernommen: ${col>=0&&initial.rows[originalRow]?initial.rows[originalRow][col]:value}. Die Startzeilen entstehen aus den Nebenbedingungen: rechte Seite nach b; Faktoren in die passende Variablenspalte; Schlupf +1, Überschuss −1 und bei Bedarf künstliche Variable +1. Bei negativer rechter Seite wird zuerst die ganze Bedingung mit −1 multipliziert. Seitdem wurde diese Zelle nicht neu berechnet.`));finishInspection();return;
+ }
+ const {frame:past,row,col}=history,st=past.step,old=st.before.rows[row][col],factor=st.kind==='normalize'?st.before.rows[row][st.col]:st.factor;
+ $('origin').append(' '+formula(past,row,col));
+ const note=el('p','',`${past===f?'Aktuelle Rechnung':'Herkunft aus Schritt '+(frames.indexOf(past)+1)}: ${formula(past,row,col)}. Die folgenden Karten zeigen die damaligen Ausgangswerte, nicht etwa neue Eingaben.`);box.append(note);
+ const steps=el('ol','sx-inspection-steps');const line=text=>{const li=el('li','',text);steps.append(li);};
+ if(st.kind==='normalize'){
+  line(`Alter Zellwert: ${old}. Pivotelement in Z${row+1}, Spalte ${past.state.names[st.col]}: ${factor}.`);
+  line(`Teilen: ${old} ÷ (${factor}) = ${value}. Genau so wird jede Zelle der Pivotzeile geteilt, auch b.`);
+ }else{
+  const pivotValue=st.before.rows[st.pivotRow][col],product=factor.mul(pivotValue);
+  line(`Alter Zellwert in Z${row+1}: ${old}. Faktor aus der Pivotspalte derselben alten Zeile: ${factor}.`);
+  line(`Gleiche Spalte der normierten Pivotzeile Z${st.pivotRow+1}: ${pivotValue}. Erst multiplizieren: (${factor}) × (${pivotValue}) = ${product}.`);
+  line(`Dann abziehen: ${old} − (${product}) = ${value}. Die Pivotzeile selbst bleibt unverändert.`);
+  const pivotRow=s.rows.length===past.state.rows.length?st.pivotRow:null;
+  if(pivotRow!==null&&s.rows[pivotRow][j].cmp(pivotValue)===0)mark(`tbody tr[data-row="${pivotRow}"] td[data-col="${j}"]`);
+ }
+ box.append(steps);
+ const rule=st.kind==='normalize'?`\\frac{${texQ(old)}}{${texQ(factor)}}=${texQ(value)}`:`${texQ(old)}-\\left(${texQ(factor)}\\right)\\cdot\\left(${texQ(st.before.rows[st.pivotRow][col])}\\right)=${texQ(value)}`;
+ $('origin').append(mathRule(rule,formula(past,row,col)));finishInspection();
 }
 function renderOperation(f){
  const st=f.step,active=st&&['normalize','eliminate'].includes(st.kind);$('operation').hidden=!active||!practiceMode();$('operation-visual').hidden=!active;$('flow').replaceChildren();
@@ -249,7 +319,7 @@ function renderSetup(f){
  $('setup').hidden=f.chapter!=='setup'||!practiceMode();
  if(!$('setup').hidden){const targets=[...s.basis.map((j,i)=>({label:`Basis Z${i+1}`,value:s.names[j],text:true})),...s.rows.flatMap((r,i)=>r.map((v,j)=>({label:`Z${i+1}, ${j===s.names.length?'b':s.names[j]}`,value:v}))),...s.cost.map((v,j)=>({label:`Kosten c(${s.names[j]})`,value:v})),...C.objective(s).map((v,j)=>({label:j===s.names.length?'Zielwert':`δ(${s.names[j]})`,value:v}))];for(const t of targets){const label=el('label','',t.label+' '),input=el('input');input.type='text';input.size=5;input.setAttribute('aria-label',t.label);input.dataset.expected=String(t.value);if(t.text)input.dataset.text='true';label.append(input);setup.append(label);}}
 }
-$('selection-reset').onclick=()=>{selectedCol=null;selectedRow=null;paint();};
+$('selection-reset').onclick=()=>{selectedCol=null;selectedRow=null;inspected=null;clearInspection();paint();$('origin').textContent='Tippe eine Zahl oder einen Kopf an, um Bedeutung und Rechenweg zu sehen.';};
 $('check').onclick=()=>{const s=frames[index].state,col=Number($('column').value),row=Number($('row').value);if($('column').value===''||$('row').value===''){$('feedback').textContent='Wähle zuerst eine Spalte und eine Zeile.';return;}try{C.pivot(s,row,col);selectedCol=col;selectedRow=row;paint();$('feedback').textContent=`Richtig: ${s.names[col]} verbessert das Min-Ziel und Z${row+1} erfüllt den Quotiententest. Berechne nun die neue rechte Seite dieser Pivotzeile.`;}catch(e){$('feedback').textContent=s.basis.includes(col)||C.objective(s)[col].cmp(0)<=0?'Noch nicht: Eine eintretende Nichtbasisvariable braucht δ > 0.':'Noch nicht: Nutze nur a > 0 und wähle den kleinsten Quotienten b/a; null ist erlaubt.';}};
 $('check-cell').onclick=()=>{const s=frames[index].state;if(selectedCol===null||$('column').value===''||$('row').value===''){$('cell-feedback').textContent='Prüfe zunächst eine zulässige Pivotwahl.';return;}try{const col=Number($('column').value),row=Number($('row').value);C.pivot(s,row,col);const target=s.rows[row].at(-1).div(s.rows[row][col]);$('cell-feedback').textContent=q($('answer').value).cmp(target)===0?'Richtig: Die gesamte Pivotzeile wird durch das Pivotelement geteilt.':'Noch nicht: Neue rechte Seite = alte rechte Seite / Pivotelement. Die Lösung bleibt verborgen.';}catch(e){$('cell-feedback').textContent='Prüfe Pivotwahl und Zahleneingabe (z. B. 3/2 oder 1,5).';}};
 $('hint').onclick=()=>{$('feedback').textContent='Suche eine Nichtbasisspalte mit δ > 0. Teile dann b durch jeden positiven Eintrag dieser Spalte. Der kleinste Quotient begrenzt den zulässigen Anstieg.';};
