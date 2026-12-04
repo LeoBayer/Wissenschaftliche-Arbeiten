@@ -205,3 +205,12 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #simplex-studio .sx-inspection-steps button {text-align:left;white-space:normal;line-height:1.6;font:inherit;color:inherit;background:var(--sx-soft);border:1px solid var(--sx-purple);border-radius:.4rem;padding:.5rem .65rem;width:100%}
 #simplex-studio #sx-flow {display:block;overflow-wrap:anywhere}
 #simplex-studio .sx-beginner p {font-size:.9rem;line-height:1.65}
+
+/* Explicit labels supplement the existing colour/animation system. */
+#simplex-studio .sx-pivot-source .sx-row-select::after { content: " · Pivotquelle"; }
+#simplex-studio .sx-working-row .sx-row-select::after { content: " · Zielzeile"; }
+#simplex-studio .sx-col-select[aria-pressed="true"]::after { content: " ↓"; }
+#simplex-studio .sx-column-calculations { padding: .7rem; border-inline-start: 3px solid currentColor; overflow-wrap: anywhere; }
+#simplex-studio .sx-new-vector { border: 2px double currentColor; }
+#simplex-studio .sx-vector-label { overflow-wrap: anywhere; }
+.sx-variable-guide { margin-block: 1.5rem; }

@@ -413,6 +413,39 @@ window.Quarto = {
 <section id="das-visuelle-tutorial" class="level2">
 <h2 class="anchored" data-anchor-id="das-visuelle-tutorial">Das visuelle Tutorial</h2>
 <p><strong>So startest du:</strong> „Demo abspielen“ führt vom Modell bis zur Lösung. Links siehst du die markierten Tableau-Schritte, rechts die passende Erklärung. Mit der Steuerung direkt bei der Erklärung, den Kapiteln oder dem Positionsregler springst du direkt zu einer Stelle. Tippe Zeilen- und Spaltenköpfe an: Die ganze Auswahl färbt sich violett; „Algorithmusfokus“ bringt dich zur Demo-Markierung zurück. Im Modus „Selbst rechnen“ bleiben neue Zeilenwerte zunächst verdeckt.</p>
+<section id="welche-zusatzvariable-brauche-ich" class="level3 sx-variable-guide">
+<h3 class="anchored" data-anchor-id="welche-zusatzvariable-brauche-ich">Welche Zusatzvariable brauche ich?</h3>
+<p>Zuerst negative rechte Seiten normalisieren: die <strong>gesamte Bedingung</strong> mit −1 multiplizieren und ≤/≥ umkehren. Danach gilt unabhängig von Min oder Max:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Bedingung</th>
+<th>Umwandlung zur Gleichung</th>
+<th>Typ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>≤</td>
+<td>+sᵢ</td>
+<td>Schlupfvariable</td>
+</tr>
+<tr class="even">
+<td>≥</td>
+<td>−uᵢ</td>
+<td>Überschussvariable</td>
+</tr>
+<tr class="odd">
+<td>=</td>
+<td>Keine Schlupf-/Überschussvariable</td>
+<td>Bereits eine Gleichung</td>
+</tr>
+</tbody>
+</table>
+<p>Alle Zusatzvariablen sind <strong>nichtnegativ</strong>. Beispiel: x₁+x₂ ≤ 4 wird zu x₁+x₂+s₁ = 4. Bei x₁+x₂ = 3 ist s₁ = 1: eine Einheit Kapazität bleibt ungenutzt. Bei ≥ misst uᵢ die Übererfüllung einer Mindestmenge.</p>
+<p>Eine <strong>Basis</strong> besteht aus Variablen mit Einheitsvektorspalten (eine 1, sonst 0); die übrigen Variablen setzen wir auf 0. Bei ≤ und b ≥ 0 liefert +sᵢ unmittelbar eine Startbasisspalte. Bei ≥ und = können künstliche Variablen nötig sein; hier baut Phase I damit eine zulässige Startbasis auf. Sie sind nur rechnerische Hilfen, keine wirtschaftlichen Mengen.</p>
+<p><strong>Zeilen lesen:</strong> I, II, III … bezeichnen die Gleichungen, nicht die wechselnden Basisvariablen. „I − 1 · II → I“ bedeutet: normierte Zeile II einmal von der alten Zeile I abziehen und das Ergebnis in I schreiben. Die Pivotspalte benötigt eine 1 in der Pivotzeile und sonst Nullen, damit die eintretende Basisvariable eindeutig mit ihrem Wert b ablesbar ist. Auch δ der neuen Basisvariable ist dann 0.</p>
+</section>
 <section id="simplex-studio" aria-label="Interaktives Simplex-Tutorial">
 <div class="sx-studio-heading"><div><p class="sx-eyebrow">SIMPLEX · SCHRITT FÜR SCHRITT</p><h2 class="anchored">Sieh dem Algorithmus beim Rechnen zu.</h2><p>Demo abspielen, jederzeit anhalten und jede Zeile, Spalte und Zahl selbst erkunden.</p></div><label for="sx-mode">Lernmodus <select id="sx-mode"><option value="demo">Geführte Demo · alle Rechenwege</option><option value="practice">Selbst rechnen · Werte aufdecken</option></select></label></div>
 <details class="sx-model-details sx-beginner"><summary>Neu hier? Die Tableau-Sprache in einfachen Worten</summary>
@@ -482,8 +515,13 @@ window.Quarto = {
 <p><strong>Erst zuschauen, dann selbst rechnen.</strong> In der Demo sind die Rechenwege sichtbar; im Übungsmodus prüfst du deine eigene Auswahl und deckst neue Werte erst nach deinem Versuch auf. „Nächster Schritt“ führt durch Spaltenwahl, Quotienten, Pivotmarkierung, Normierung, einzelne Eliminierungen und Basiswechsel. Tippe eine Zahl an, um ihre Rechnung zu sehen. Während eines Zwischenzustands wird die δ-Zeile bewusst ausgeblendet: Erst nach Abschluss aller Operationen ist die neue Basis kanonisch.</p>
 <section id="woher-kommen-die-neuen-zahlen" class="level3">
 <h3 class="anchored" data-anchor-id="woher-kommen-die-neuen-zahlen">Woher kommen die neuen Zahlen?</h3>
-<p>Ist das Pivotelement <span class="math inline">\(p=a_{rk}\)</span>, wird zunächst <strong>die ganze Pivotzeile</strong> geteilt: <span class="math inline">\(Z_r^{neu}=Z_r^{alt}/p\)</span>, einschließlich ihrer rechten Seite. Anschließend gilt für jede andere Zeile <span class="math inline">\(i\)</span>:</p>
-<p><span class="math display">\[Z_i^{neu}=Z_i^{alt}-a_{ik}^{alt}\,Z_r^{neu}.\]</span></p>
+<p>Ist das Pivotelement <span class="math inline">\(p\)</span>, wird zunächst <strong>die ganze Pivotzeile</strong> durch <span class="math inline">\(p\)</span> geteilt, einschließlich b. Steht die Pivotzeile an Position II, heißt das <strong>II ÷ p → II</strong>. Dadurch wird der Pivot 1. Anschließend ziehen wir von jeder anderen Zeile ihren bisherigen Pivotspalteneintrag mal die normierte Pivotzeile ab. Ein vorhandener Nulleintrag benötigt keine Änderung.</p>
+<p><strong>Beispiel I − 1 · II → I:</strong> Die Zeilenkennung bleibt bestehen, auch wenn sich ihre Basisvariable ändert.</p>
+<p><span class="math display">\[\mathrm{I}_{\mathrm{alt}}=(1,1,1,0,0\mid4),\qquad
+\mathrm{II}_{\mathrm{normiert}}=(1,0,0,1,0\mid2).\]</span></p>
+<p><span class="math display">\[\mathrm{I}_{\mathrm{neu}}=\mathrm{I}_{\mathrm{alt}}-1\cdot\mathrm{II}_{\mathrm{normiert}}
+=(1-1,1-0,1-0,0-1,0-0\mid4-2)=(0,1,1,-1,0\mid2).\]</span></p>
+<p>II ist hier die Quelle und bleibt unverändert; I ist die Zielzeile. Auch b wird verrechnet. Die entstehende Einheitsvektorspalte erlaubt, die neue Basisvariable direkt mit ihrem b-Wert abzulesen.</p>
 <p>Damit steht in der Pivotspalte eine 1 in der Pivotzeile und sonst eine 0. Die Gleichungen beschreiben weiterhin dieselbe Lösungsmenge. Neu ist nur die gewählte Basis. Das Studio berechnet die δ-Zeile danach aus den neuen Basis-Kosten, statt sie mit einer fremden Zielfunktionszeilen-Konvention zu vermischen.</p>
 </section>
 </section>
