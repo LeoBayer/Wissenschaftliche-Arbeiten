@@ -60,28 +60,28 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 .sx-equation.is-active {background:var(--sx-orange-bg);border-color:var(--sx-orange);color:var(--sx-orange)}
 .sx-equation-arrow {font-size:1.2rem;font-weight:800;color:var(--sx-blue)}
 .sx-table-wrap {overflow:auto;max-width:100%;position:relative;border:1px solid var(--sx-line);border-radius:.5rem;isolation:isolate}
-#sx-table {border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem;margin:0}
-#sx-table caption {caption-side:top;text-align:left;padding:.6rem;color:inherit;white-space:normal;font-size:.72rem}
-#sx-table th,#sx-table td {padding:.3rem;text-align:center;white-space:nowrap;border-right:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line);position:relative;transition:background-color .3s,border-color .3s}
-#sx-table th {font-weight:650}
-#sx-table thead th {background:var(--sx-soft)}
-#sx-table button {border:0;background:transparent;padding:.3rem;min-width:2.1rem;min-height:44px;font-size:inherit;border-radius:.25rem}
-#sx-table button:hover {background:var(--sx-blue-bg);box-shadow:inset 0 0 0 1px var(--sx-blue)}
-#sx-table tfoot {font-weight:750} #sx-table tfoot td,#sx-table tfoot th {border-top:2px solid var(--sx-line)}
-#sx-table .sx-col {background:var(--sx-blue-bg);color:var(--sx-blue);box-shadow:inset 2px 0 var(--sx-blue),inset -2px 0 var(--sx-blue)}
-#sx-table .sx-row>* {background:var(--sx-orange-bg);color:var(--sx-orange);border-top:2px solid var(--sx-orange);border-bottom:2px solid var(--sx-orange)}
-#sx-table .sx-working-row>* {background:var(--sx-orange-bg);color:var(--sx-orange);box-shadow:inset 0 -3px var(--sx-orange)}
-#sx-table .sx-pivot {background:var(--sx-green-bg)!important;color:var(--sx-green)!important;outline:3px solid var(--sx-green);outline-offset:-4px;font-weight:850;border-radius:.35rem}
-#sx-table .sx-pivot:after {content:'⊙';position:absolute;right:1px;top:-3px;font-size:.7rem;color:var(--sx-green)}
-#sx-table[data-selection=manual] .sx-col,#sx-table[data-selection=manual] .sx-row>* {background:var(--sx-purple-bg);color:var(--sx-purple);border-color:var(--sx-purple)}
-#sx-table[data-selection=manual] .sx-col {box-shadow:inset 2px 0 var(--sx-purple),inset -2px 0 var(--sx-purple)}
-#sx-table[data-selection=manual] .sx-pivot {outline-color:var(--sx-purple)}
-#sx-table .sx-unit {background:var(--sx-green-bg);color:var(--sx-green);outline:2px solid var(--sx-green);outline-offset:-3px}
-#sx-table .sx-cost-highlight {background:var(--sx-orange-bg);color:var(--sx-orange)}
-#sx-table .sx-delta-highlight>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
-#sx-table .sx-constraint-muted {opacity:.3}
-#sx-table .sx-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
-#sx-table .sx-cell {display:inline-flex;flex-direction:column;align-items:center}
+:is(#sx-table,#sx-setup-table) {border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem;margin:0}
+:is(#sx-table,#sx-setup-table) caption {caption-side:top;text-align:left;padding:.6rem;color:inherit;white-space:normal;font-size:.72rem}
+:is(#sx-table,#sx-setup-table) th,:is(#sx-table,#sx-setup-table) td {padding:.3rem;text-align:center;white-space:nowrap;border-right:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line);position:relative;transition:background-color .3s,border-color .3s}
+:is(#sx-table,#sx-setup-table) th {font-weight:650}
+:is(#sx-table,#sx-setup-table) thead th {background:var(--sx-soft)}
+:is(#sx-table,#sx-setup-table) button {border:0;background:transparent;padding:.3rem;min-width:2.1rem;min-height:44px;font-size:inherit;border-radius:.25rem}
+:is(#sx-table,#sx-setup-table) button:hover {background:var(--sx-blue-bg);box-shadow:inset 0 0 0 1px var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) tfoot {font-weight:750} :is(#sx-table,#sx-setup-table) tfoot td,:is(#sx-table,#sx-setup-table) tfoot th {border-top:2px solid var(--sx-line)}
+:is(#sx-table,#sx-setup-table) .sx-col {background:var(--sx-blue-bg);color:var(--sx-blue);box-shadow:inset 2px 0 var(--sx-blue),inset -2px 0 var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-row>* {background:var(--sx-orange-bg);color:var(--sx-orange);border-top:2px solid var(--sx-orange);border-bottom:2px solid var(--sx-orange)}
+:is(#sx-table,#sx-setup-table) .sx-working-row>* {background:var(--sx-orange-bg);color:var(--sx-orange);box-shadow:inset 0 -3px var(--sx-orange)}
+:is(#sx-table,#sx-setup-table) .sx-pivot {background:var(--sx-green-bg)!important;color:var(--sx-green)!important;outline:3px solid var(--sx-green);outline-offset:-4px;font-weight:850;border-radius:.35rem}
+:is(#sx-table,#sx-setup-table) .sx-pivot:after {content:'⊙';position:absolute;right:1px;top:-3px;font-size:.7rem;color:var(--sx-green)}
+:is(#sx-table,#sx-setup-table)[data-selection=manual] .sx-col,:is(#sx-table,#sx-setup-table)[data-selection=manual] .sx-row>* {background:var(--sx-purple-bg);color:var(--sx-purple);border-color:var(--sx-purple)}
+:is(#sx-table,#sx-setup-table)[data-selection=manual] .sx-col {box-shadow:inset 2px 0 var(--sx-purple),inset -2px 0 var(--sx-purple)}
+:is(#sx-table,#sx-setup-table)[data-selection=manual] .sx-pivot {outline-color:var(--sx-purple)}
+:is(#sx-table,#sx-setup-table) .sx-unit {background:var(--sx-green-bg);color:var(--sx-green);outline:2px solid var(--sx-green);outline-offset:-3px}
+:is(#sx-table,#sx-setup-table) .sx-cost-highlight {background:var(--sx-orange-bg);color:var(--sx-orange)}
+:is(#sx-table,#sx-setup-table) .sx-delta-highlight>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-constraint-muted {opacity:.3}
+:is(#sx-table,#sx-setup-table) .sx-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
+:is(#sx-table,#sx-setup-table) .sx-cell {display:inline-flex;flex-direction:column;align-items:center}
 .sx-old {font-size:.7rem;opacity:.75;text-decoration:line-through}
 .sx-cell-arrow {font-size:.65rem;line-height:1.2} .sx-value {font-weight:700}
 .sx-flight {position:absolute;pointer-events:none;z-index:3;border-radius:.4rem;background:var(--sx-blue-bg);border:1px solid var(--sx-blue);color:var(--sx-blue);font-size:.68rem;font-weight:750;padding:.4rem .2rem;text-align:center;box-shadow:0 3px 10px #0002}
@@ -121,10 +121,10 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #sx-geometry svg {max-width:360px;width:100%}
 @media(min-width:1200px){body:has(#simplex-studio) main.content {max-width:1480px;margin-inline:auto;width:100%}}
 @media(max-width:1000px){.sx-workspace {grid-template-columns:minmax(0,1fr)}.sx-tutorial {position:static}.sx-tutorial {display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}.sx-tutorial>h3,.sx-tutorial>.sx-eyebrow,.sx-tutorial>#sx-explanation {grid-column:1/-1}.sx-tutorial>.sx-calculation {grid-column:1;grid-row:4/8;margin-top:0}.sx-tutorial>h4,.sx-tutorial>#sx-why,.sx-tutorial>.sx-takeaway {grid-column:2}.sx-controls label {margin-left:0}}
-@media(max-width:600px){.sx-studio-heading,.sx-model-bar {flex-direction:column;gap:.7rem}.sx-model-bar label {flex:auto;width:100%}.sx-studio-heading>label {width:100%}.sx-tutorial {display:block}.sx-algorithm {grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem}.sx-algorithm li {font-size:.67rem;padding:.4rem}.sx-controls button {font-size:.8rem!important}.sx-controls #sx-play {flex:1 0 100%}.sx-controls label {width:100%}.sx-chapters {gap:.2rem}.sx-chapters button {font-size:.7rem!important;padding:.35rem .5rem!important}.sx-timeline {grid-template-columns:1fr}.sx-selection-bar {align-items:start;flex-direction:column}.sx-tutorial {padding:1rem}.sx-equations {font-size:.75rem}.sx-board {padding:.5rem}#sx-table {font-size:.78rem}.sx-metrics {font-size:.75rem}}
+@media(max-width:600px){.sx-studio-heading,.sx-model-bar {flex-direction:column;gap:.7rem}.sx-model-bar label {flex:auto;width:100%}.sx-studio-heading>label {width:100%}.sx-tutorial {display:block}.sx-algorithm {grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem}.sx-algorithm li {font-size:.67rem;padding:.4rem}.sx-controls button {font-size:.8rem!important}.sx-controls #sx-play {flex:1 0 100%}.sx-controls label {width:100%}.sx-chapters {gap:.2rem}.sx-chapters button {font-size:.7rem!important;padding:.35rem .5rem!important}.sx-timeline {grid-template-columns:1fr}.sx-selection-bar {align-items:start;flex-direction:column}.sx-tutorial {padding:1rem}.sx-equations {font-size:.75rem}.sx-board {padding:.5rem}:is(#sx-table,#sx-setup-table) {font-size:.78rem}.sx-metrics {font-size:.75rem}}
 @media(prefers-reduced-motion:reduce){#simplex-studio *,#simplex-studio *:before,#simplex-studio *:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-#sx-table .sx-pivot-source>* {background:var(--sx-blue-bg);color:var(--sx-blue);border-color:var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-pivot-source>* {background:var(--sx-blue-bg);color:var(--sx-blue);border-color:var(--sx-blue)}
 /* Quarto's global aside placement must not create implicit page-grid tracks here. */
 .sx-workspace>.sx-tutorial {grid-column:auto!important;grid-row:auto!important;width:auto;max-width:none;margin:0;float:none}
 .sx-tutorial>* {min-width:0;overflow-wrap:anywhere}
@@ -156,20 +156,20 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 .sx-board .sx-algorithm li {padding:.45rem .25rem;font-size:.65rem;overflow-wrap:normal}
 .sx-board .sx-setup-guide {margin:0 0 .7rem}
 /* Explicit cell surfaces override Quarto/Bootstrap table striping in both themes. */
-#sx-table {color:inherit;background:var(--sx-panel);--bs-table-bg:transparent;--bs-table-color:inherit;--bs-table-striped-bg:transparent}
-#sx-table th,#sx-table td {background-color:var(--sx-panel);color:inherit;box-shadow:none}
-#sx-table thead th,#sx-table tbody th {background-color:var(--sx-header)}
-#simplex-studio #sx-table button {background:transparent;color:inherit}
-#sx-table tfoot th,#sx-table tfoot td {background-color:var(--sx-soft)}
-#sx-table .sx-col {background:var(--sx-blue-bg);color:var(--sx-blue);box-shadow:inset 2px 0 var(--sx-blue),inset -2px 0 var(--sx-blue)}
-#sx-table .sx-row>*,#sx-table .sx-working-row>* {background:var(--sx-orange-bg);color:var(--sx-orange)}
-#sx-table .sx-pivot-source>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
-#sx-table .sx-unit {background:var(--sx-green-bg);color:var(--sx-green)}
-#sx-table .sx-cost-highlight {background:var(--sx-orange-bg);color:var(--sx-orange)}
-#sx-table .sx-delta-highlight>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
-#sx-table .sx-operand {outline:2px dashed var(--sx-blue);outline-offset:-4px}
-#sx-table .sx-destination {box-shadow:inset 0 -4px var(--sx-green)}
-#sx-table .sx-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
+:is(#sx-table,#sx-setup-table) {color:inherit;background:var(--sx-panel);--bs-table-bg:transparent;--bs-table-color:inherit;--bs-table-striped-bg:transparent}
+:is(#sx-table,#sx-setup-table) th,:is(#sx-table,#sx-setup-table) td {background-color:var(--sx-panel);color:inherit;box-shadow:none}
+:is(#sx-table,#sx-setup-table) thead th,:is(#sx-table,#sx-setup-table) tbody th {background-color:var(--sx-header)}
+#simplex-studio :is(#sx-table,#sx-setup-table) button {background:transparent;color:inherit}
+:is(#sx-table,#sx-setup-table) tfoot th,:is(#sx-table,#sx-setup-table) tfoot td {background-color:var(--sx-soft)}
+:is(#sx-table,#sx-setup-table) .sx-col {background:var(--sx-blue-bg);color:var(--sx-blue);box-shadow:inset 2px 0 var(--sx-blue),inset -2px 0 var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-row>*,:is(#sx-table,#sx-setup-table) .sx-working-row>* {background:var(--sx-orange-bg);color:var(--sx-orange)}
+:is(#sx-table,#sx-setup-table) .sx-pivot-source>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-unit {background:var(--sx-green-bg);color:var(--sx-green)}
+:is(#sx-table,#sx-setup-table) .sx-cost-highlight {background:var(--sx-orange-bg);color:var(--sx-orange)}
+:is(#sx-table,#sx-setup-table) .sx-delta-highlight>* {background:var(--sx-blue-bg);color:var(--sx-blue)}
+:is(#sx-table,#sx-setup-table) .sx-operand {outline:2px dashed var(--sx-blue);outline-offset:-4px}
+:is(#sx-table,#sx-setup-table) .sx-destination {box-shadow:inset 0 -4px var(--sx-green)}
+:is(#sx-table,#sx-setup-table) .sx-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
 #simplex-studio sub {font-size:.72em;line-height:0}
 .sx-math {font-family:serif;font-size:1.1rem;max-width:100%;overflow-x:auto;padding:.45rem .15rem;line-height:1.7}
 .sx-math mjx-container {margin:0!important;max-width:100%}
@@ -197,10 +197,10 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 }
 
 /* Meaning and arithmetic stay directly below the existing tableau. */
-#sx-table .sx-cost-select {font:inherit;color:inherit;background:transparent;border:0;padding:.3rem;min-height:2.2rem;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
-#sx-table .sx-objective-row th {font-size:.8rem;border-bottom:1px dashed var(--sx-purple)}
-#sx-table .sx-inspect-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
-#sx-table .sx-inspect-result {outline:4px double var(--sx-purple);outline-offset:-4px}
+:is(#sx-table,#sx-setup-table) .sx-cost-select {font:inherit;color:inherit;background:transparent;border:0;padding:.3rem;min-height:2.2rem;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.2em}
+:is(#sx-table,#sx-setup-table) .sx-objective-row th {font-size:.8rem;border-bottom:1px dashed var(--sx-purple)}
+:is(#sx-table,#sx-setup-table) .sx-inspect-source {outline:3px dashed var(--sx-purple);outline-offset:-4px}
+:is(#sx-table,#sx-setup-table) .sx-inspect-result {outline:4px double var(--sx-purple);outline-offset:-4px}
 #simplex-studio .sx-inspection-steps {display:grid;gap:.65rem;margin:.5rem 0;padding-left:1.6rem;line-height:1.65;min-width:0}
 #simplex-studio .sx-inspection-steps button {text-align:left;white-space:normal;line-height:1.6;font:inherit;color:inherit;background:var(--sx-soft);border:1px solid var(--sx-purple);border-radius:.4rem;padding:.5rem .65rem;width:100%}
 #simplex-studio #sx-flow {display:block;overflow-wrap:anywhere}
@@ -218,3 +218,9 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 /* Keep the complete paper calculation locally scrollable on narrow screens. */
 .sx-paper-example { min-width: 0; }
 .sx-paper-example mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35rem; }
+
+/* The exercise uses the same tableau geometry, headers and theme as the demo. */
+#simplex-studio #sx-setup-table input { width: 4.5rem; min-height: 44px; text-align: center; padding: .35rem; border-color: var(--sx-line); }
+#simplex-studio #sx-setup-table input[aria-invalid="true"] { border: 2px solid var(--sx-orange); background: var(--sx-orange-bg); }
+#simplex-studio .sx-setup-roman { display: block; font-size: .75rem; margin-bottom: .3rem; }
+#simplex-studio #sx-setup-table th { vertical-align: middle; }
