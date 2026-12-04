@@ -516,12 +516,14 @@ window.Quarto = {
 <section id="woher-kommen-die-neuen-zahlen" class="level3">
 <h3 class="anchored" data-anchor-id="woher-kommen-die-neuen-zahlen">Woher kommen die neuen Zahlen?</h3>
 <p>Ist das Pivotelement <span class="math inline">\(p\)</span>, wird zunächst <strong>die ganze Pivotzeile</strong> durch <span class="math inline">\(p\)</span> geteilt, einschließlich b. Steht die Pivotzeile an Position II, heißt das <strong>II ÷ p → II</strong>. Dadurch wird der Pivot 1. Anschließend ziehen wir von jeder anderen Zeile ihren bisherigen Pivotspalteneintrag mal die normierte Pivotzeile ab. Ein vorhandener Nulleintrag benötigt keine Änderung.</p>
+<div class="sx-paper-example">
 <p><strong>Beispiel I − 1 · II → I:</strong> Die Zeilenkennung bleibt bestehen, auch wenn sich ihre Basisvariable ändert.</p>
-<p><span class="math display">\[\mathrm{I}_{\mathrm{alt}}=(1,1,1,0,0\mid4),\qquad
-\mathrm{II}_{\mathrm{normiert}}=(1,0,0,1,0\mid2).\]</span></p>
+<p><span class="math display">\[\mathrm{I}_{\mathrm{alt}}=(1,1,1,0,0\mid4).\]</span></p>
+<p><span class="math display">\[\mathrm{II}_{\mathrm{normiert}}=(1,0,0,1,0\mid2).\]</span></p>
 <p><span class="math display">\[\mathrm{I}_{\mathrm{neu}}=\mathrm{I}_{\mathrm{alt}}-1\cdot\mathrm{II}_{\mathrm{normiert}}
 =(1-1,1-0,1-0,0-1,0-0\mid4-2)=(0,1,1,-1,0\mid2).\]</span></p>
 <p>II ist hier die Quelle und bleibt unverändert; I ist die Zielzeile. Auch b wird verrechnet. Die entstehende Einheitsvektorspalte erlaubt, die neue Basisvariable direkt mit ihrem b-Wert abzulesen.</p>
+</div>
 <p>Damit steht in der Pivotspalte eine 1 in der Pivotzeile und sonst eine 0. Die Gleichungen beschreiben weiterhin dieselbe Lösungsmenge. Neu ist nur die gewählte Basis. Das Studio berechnet die δ-Zeile danach aus den neuen Basis-Kosten, statt sie mit einer fremden Zielfunktionszeilen-Konvention zu vermischen.</p>
 </section>
 </section>

@@ -214,3 +214,7 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #simplex-studio .sx-new-vector { border: 2px double currentColor; }
 #simplex-studio .sx-vector-label { overflow-wrap: anywhere; }
 .sx-variable-guide { margin-block: 1.5rem; }
+
+/* Keep the complete paper calculation locally scrollable on narrow screens. */
+.sx-paper-example { min-width: 0; }
+.sx-paper-example mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .35rem; }
