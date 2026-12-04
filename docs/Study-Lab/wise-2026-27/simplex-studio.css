@@ -222,5 +222,7 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 /* The exercise uses the same tableau geometry, headers and theme as the demo. */
 #simplex-studio #sx-setup-table input { width: 4.5rem; min-height: 44px; text-align: center; padding: .35rem; border-color: var(--sx-line); }
 #simplex-studio #sx-setup-table input[aria-invalid="true"] { border: 2px solid var(--sx-orange); background: var(--sx-orange-bg); }
-#simplex-studio .sx-setup-roman { display: block; font-size: .75rem; margin-bottom: .3rem; }
+#simplex-studio .sx-setup-roman { font-size: .85rem; font-weight: 750; }
 #simplex-studio #sx-setup-table th { vertical-align: middle; }
+
+#simplex-studio .sx-basis-variable { font-weight: 750; }
