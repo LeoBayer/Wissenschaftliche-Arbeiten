@@ -226,3 +226,25 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #simplex-studio #sx-setup-table th { vertical-align: middle; }
 
 #simplex-studio .sx-basis-variable { font-weight: 750; }
+
+/* Three separate learning paths; exercise answers never appear in the demo panel. */
+#simplex-studio.sx-training-active > .sx-workspace,
+#simplex-studio.sx-training-active > .sx-model-details,
+#simplex-studio.sx-training-active > #sx-practice,
+#simplex-studio.sx-training-active > #sx-setup,
+#simplex-studio.sx-training-active > section:not(.sx-training) { display:none !important; }
+#simplex-studio .sx-training { min-width:0; border:1px solid var(--sx-line); border-radius:1rem; padding:clamp(.65rem,2vw,1.3rem); }
+#simplex-studio .sx-training-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7rem; }
+#simplex-studio .sx-training-model { padding:.8rem; margin:.8rem 0; border-left:3px solid var(--sx-blue); overflow-wrap:anywhere; }
+#simplex-studio .sx-training-model p { margin:.35rem 0; }
+#simplex-studio .sx-training-work { min-width:0; }
+#simplex-studio .sx-training-work > button { margin:.35rem .4rem .35rem 0; }
+#simplex-studio .sx-training-choice { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; margin:.7rem 0; }
+#simplex-studio .sx-training input[type=text] { width:5.2rem; min-width:3rem; max-width:100%; text-align:center; }
+#simplex-studio .sx-training input[aria-invalid=true],
+#simplex-studio .sx-training select[aria-invalid=true] { border:2px solid #c33; outline:1px dashed currentColor; }
+#simplex-studio #sx-train-feedback, #simplex-studio #sx-train-solution { overflow-wrap:anywhere; }
+#simplex-studio #sx-train-table { width:max-content; min-width:100%; }
+#simplex-studio #sx-train-table th,#simplex-studio #sx-train-table td { min-width:3rem; }
+
+#simplex-studio.sx-training-active #sx-model { display:none; }
