@@ -40,4 +40,4 @@ Aktueller sichtbarer MünsterRad-Fallauftrag und Zwilling, Abruf 07.12.2026; Net
 
 Methodischer Bezug: [Graves / Willems (2000), Optimizing Strategic Safety Stock Placement in Supply Chains](https://doi.org/10.1287/msom.2.1.68.23267).
 
-[Die vollständige zwölfseitige Ausarbeitung](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement.pdf) enthält Kalibrierungstabelle, Kennzahlen für alle zwölf Teil-Ort-Kombinationen und durchgerechnete Beispiele.
+[Die vollständige zwölfseitige Ausarbeitung](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement-v3.pdf) enthält Kalibrierungstabelle, Kennzahlen für alle zwölf Teil-Ort-Kombinationen und durchgerechnete Beispiele.

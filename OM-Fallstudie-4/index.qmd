@@ -10,7 +10,7 @@ title: "Das Ersatzteilnetz gemeinsam planen"
 <div class="kpi-grid"><div><strong>12.518 €</strong><span>je 52 Wochen im Zwilling</span></div><div><strong>99,6 %</strong><span>Lieferfähigkeit ohne Kurier</span></div><div><strong>−45,9 %</strong><span>gegenüber den bisherigen Zielen</span></div></div>
 ```
 
-[Ausarbeitung als PDF herunterladen](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement.pdf){.btn .btn-primary}
+[Ausarbeitung als PDF herunterladen](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement-v3.pdf){.btn .btn-primary}
 [Zum interaktiven Bestandslabor](labor.qmd){.btn .btn-case-outline}
 
 ## Die neue Zieltabelle
