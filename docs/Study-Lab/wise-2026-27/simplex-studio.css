@@ -262,3 +262,9 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #simplex-studio .sx-training-hint { margin-top:.8rem; color:var(--bs-secondary-color); font-size:.9rem; }
 @media(max-width:1000px) { #simplex-studio .sx-training-layout { grid-template-columns:minmax(0,1fr); } }
 #simplex-studio .sx-training-layout > * { grid-column:auto!important; grid-row:auto!important; width:auto; max-width:none; margin:0; float:none; }
+
+#simplex-studio .sx-training-reference { display:block; grid-column:auto; width:100%; min-width:0; margin:0; padding:0; }
+#simplex-studio .sx-training-operands { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; width:100%; }
+#simplex-studio .sx-training-operand { min-width:0; padding:.65rem; border:1px solid var(--sx-line); border-radius:.5rem; background:var(--sx-panel); font-size:.85rem; }
+#simplex-studio .sx-training-operand p { margin:.3rem 0 0; }
+#simplex-studio .sx-training-expression { color:var(--sx-blue); }

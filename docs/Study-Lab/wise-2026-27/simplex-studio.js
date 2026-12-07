@@ -405,6 +405,21 @@ function trainTable(s,active,previous=null){
  td.append(cell(`r:${i}:${j}`,`${roman(i)}, ${j===s.names.length?'b':s.names[j]}`,v,rule,active('row',i,j)));row.append(td);});body.append(row);});table.append(body);
  const foot=el('tfoot'),dr=el('tr'),dl=el('th','','δ = cB·A − c');dl.colSpan=2;dr.append(dl);C.objective(s).forEach((v,j)=>{const td=el('td');const products=s.rows.map((r,i)=>`(${s.cost[s.basis[i]]}) × (${r[j]})`).join(' + ');td.append(cell(`d:${j}`,j===s.names.length?'Zielwert':`δ(${s.names[j]})`,v,products+(j===s.names.length?'':` − (${s.cost[j]})`),active('delta',null,j)));dr.append(td);});foot.append(dr);table.append(foot);wrap.append(table);return wrap;
 }
+function trainOperationReference(step){
+ const reference=el('section','sx-training-reference');reference.setAttribute('aria-label','Ausgangswerte für die Zeilenrechnung');
+ const normalizing=step.kind==='normalize',divisor=step.before.rows[step.row][step.col];
+ reference.append(el('h4','','Deine Ausgangswerte'),el('p','',normalizing?`Neue Zeile ${roman(step.row)} = alte Zeile ${roman(step.row)} ÷ (${divisor}).`:`Neue Zeile ${roman(step.row)} = alte Zeile ${roman(step.row)} − (${step.factor}) × Pivotzeile ${roman(step.pivotRow)}.`));
+ reference.append(el('p','sx-training-hint',normalizing?'Teile jeden alten Wert durch das Pivotelement. Auch die rechte Seite b wird geteilt.':'Die Pivotzeile ist bereits normiert. Verwende für jede Spalte den alten Wert der Zielzeile und den Wert derselben Spalte der Pivotzeile – einschließlich b.'));
+ const values=el('div','sx-training-operands');
+ step.before.rows[step.row].forEach((value,j)=>{
+  const card=el('div','sx-training-operand');card.dataset.column=String(j);
+  card.append(el('strong','',j===step.before.names.length?'b · rechte Seite':step.before.names[j]),el('p','',`Alt (${roman(step.row)}): ${value}`));
+  if(!normalizing)card.append(el('p','',`Pivot (${roman(step.pivotRow)}): ${step.before.rows[step.pivotRow][j]}`));
+  card.append(el('p','sx-training-expression',normalizing?`(${value}) ÷ (${divisor}) = ?`:`(${value}) − (${step.factor}) × (${step.before.rows[step.pivotRow][j]}) = ?`));
+  values.append(card);
+ });
+ reference.append(values);return reference;
+}
 function renderTraining(){
  training??=freshTraining();const t=training,s=t.s,guided=$('mode').value==='practice';if(!guided&&t.stage==='identify')t.stage='start';
  root.classList.add('sx-training-active');trainingPanel.hidden=false;trainingPanel.replaceChildren();root.dataset.mode=$('mode').value;root.dataset.trainingStage=t.stage;
@@ -453,6 +468,7 @@ function renderTraining(){
  }else if(t.stage==='operation'){
   const step=t.pending.steps[t.op];if(step.kind==='basis'){t.s=t.pending.next;t.pending=null;t.round++;trainAdvance('cb');return;}
   prompt.textContent=step.kind==='normalize'?`Normiere ${roman(step.row)}: Teile die ganze Zeile durch ${step.before.rows[step.row][step.col]}.`:`Eliminiere in ${roman(step.row)}: alte Zeile − (${step.factor}) × ${roman(step.pivotRow)} (normierte Pivotzeile).`;
+  work.append(trainOperationReference(step));
   const opTable=trainTable(step.after,(type,i)=>type==='row'&&i===step.row,step);opTable.querySelector('tfoot').hidden=true;work.append(opTable);check(()=>{t.op++;trainAdvance('operation');});
  }else if(t.stage==='result'){
   prompt.textContent='Lies die Lösung ab und rechne zum Originalziel zurück.';const sol=C.solution(s);sol.x.forEach((v,j)=>{const label=el('label','sx-training-choice',`x${j+1}: `);label.append(trainInput(`x:${j}`,`Lösung x${j+1}`,v,'Basisvariable: rechte Seite der Einheitsvektorzeile. Nichtbasisvariable: 0.'));work.append(label);});const label=el('label','sx-training-choice','Originalziel f: ');label.append(trainInput('f','Originalziel f',sol.value,`${model.sense==='max'?'−':''}(${sol.internal})`));work.append(label);check(()=>{prompt.textContent='Geschafft! Du hast das Modell eigenständig gelöst.';work.replaceChildren(el('p','',`x = (${sol.x.join(', ')}), f = ${sol.value}.`),trainButton('Jetzt ohne Führung lösen',()=>{$('mode').value='free';training=freshTraining();renderTraining();}));});
