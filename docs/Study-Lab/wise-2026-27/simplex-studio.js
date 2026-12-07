@@ -421,7 +421,7 @@ function renderTraining(){
   [`${model.sense} f = ${expr(model.c)}`,...model.constraints.map(v=>`${expr(v.a)} ${v.op} ${v.b}`)].forEach((text,i)=>work.append(trainButton(text,()=>{if(i===0)trainAdvance('constraints');else feedback.textContent='Das ist eine Nebenbedingung: Sie begrenzt die Entscheidung. Die Zielfunktion sagt, was wir optimieren.';})));
  }else if(t.stage==='constraints'){
   prompt.textContent='Welche Aussagen sind Nebenbedingungen? Markiere alle Grenzen, nicht das Ziel.';
-  const options=[`${model.sense} f = ${expr(model.c)}`,...model.constraints.map(v=>`${expr(v.a)} ${v.op} ${v.b}`)];options.forEach((text,i)=>{const label=el('label','sx-training-choice'),cb=el('input');cb.type='checkbox';cb.dataset.choice=String(i);label.append(cb,document.createTextNode(text));work.append(label);});
+  const options=[`${model.sense} f = ${expr(model.c)}`,...model.constraints.map(v=>`${expr(v.a)} ${v.op} ${v.b}`)];options.forEach((text,i)=>{const label=el('label','sx-training-choice'),cb=el('input');cb.type='checkbox';cb.dataset.choice=String(i);label.append(cb,el('span','',text));work.append(label);});
   work.append(trainButton('Auswahl prüfen',()=>{const fields=Array.from(work.querySelectorAll('[data-choice]'));if(fields.every((f,i)=>f.checked===(i>0)))trainAdvance('extras');else feedback.textContent='Jede Ungleichung oder Gleichung begrenzt die Variablen. Das Min/Max-Ziel gehört nicht zu den Nebenbedingungen.';}));
  }else if(t.stage==='extras'){
   prompt.textContent='Welche Zusatzvariablen brauchst du nach der Normalisierung auf b ≥ 0?';
@@ -457,7 +457,23 @@ function renderTraining(){
  }else if(t.stage==='result'){
   prompt.textContent='Lies die Lösung ab und rechne zum Originalziel zurück.';const sol=C.solution(s);sol.x.forEach((v,j)=>{const label=el('label','sx-training-choice',`x${j+1}: `);label.append(trainInput(`x:${j}`,`Lösung x${j+1}`,v,'Basisvariable: rechte Seite der Einheitsvektorzeile. Nichtbasisvariable: 0.'));work.append(label);});const label=el('label','sx-training-choice','Originalziel f: ');label.append(trainInput('f','Originalziel f',sol.value,`${model.sense==='max'?'−':''}(${sol.internal})`));work.append(label);check(()=>{prompt.textContent='Geschafft! Du hast das Modell eigenständig gelöst.';work.replaceChildren(el('p','',`x = (${sol.x.join(', ')}), f = ${sol.value}.`),trainButton('Jetzt ohne Führung lösen',()=>{$('mode').value='free';training=freshTraining();renderTraining();}));});
  }
- trainingPanel.append(feedback,reveal,solution);if(t.log.length){const history=el('details');history.append(el('summary','','Deine bisherigen Basiswechsel'));t.log.forEach(text=>history.append(el('p','',text)));trainingPanel.append(history);}formatNotation(trainingPanel);
+ trainingPanel.append(feedback,reveal,solution);if(t.log.length){const history=el('details');history.append(el('summary','','Deine bisherigen Basiswechsel'));t.log.forEach(text=>history.append(el('p','',text)));trainingPanel.append(history);}
+ // Keep the learner's tableau in the same left-hand workspace as the demo.
+ const workspace=el('div','sx-training-layout'),board=el('div','sx-training-board'),guide=el('aside','sx-training-guide');
+ guide.setAttribute('aria-label',guided?'Schrittweise Führung':'Deine Aktionen');
+ let table=work.querySelector('.sx-table-wrap');
+ if(!table){
+  table=trainTable(s,()=>false);
+  if(['identify','constraints','extras'].includes(t.stage)){
+   table.querySelectorAll('thead tr:first-child th:not(:first-child),tbody td,tfoot td').forEach(cell=>cell.replaceChildren(el('span','','…')));
+  }
+ }
+ board.append(table);
+ if(['identify','constraints','extras'].includes(t.stage))board.append(el('p','sx-training-hint','Hier entsteht dein Tableau. Die Werte trägst du nach der Modellvorbereitung Schritt für Schritt ein.'));
+ guide.append(el('p','sx-eyebrow',guided?'DEIN NÄCHSTER SCHRITT':'SELBST RECHNEN'));
+ // Move the existing controls, preserving all handlers and validation semantics.
+ Array.from(trainingPanel.children).filter(node=>node!==heading&&node!==task).forEach(node=>guide.append(node));
+ workspace.append(board,guide);trainingPanel.append(workspace);formatNotation(trainingPanel);
 }
 
 cases.forEach((c,i)=>$('case').add(new Option(c.name,String(i))));load();

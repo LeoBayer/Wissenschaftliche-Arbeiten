@@ -248,3 +248,17 @@ body.quarto-dark #simplex-studio {--sx-blue:#88c7ff;--sx-blue-bg:#193b59;--sx-or
 #simplex-studio #sx-train-table th,#simplex-studio #sx-train-table td { min-width:3rem; }
 
 #simplex-studio.sx-training-active #sx-model { display:none; }
+
+/* Exercise workspace mirrors the demo, without inheriting Quarto section grids. */
+#simplex-studio .sx-training { display:block; width:100%; max-width:none; grid-column:1/-1; }
+#simplex-studio .sx-training-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr); gap:1.2rem; align-items:start; }
+#simplex-studio .sx-training-board, #simplex-studio .sx-training-guide { min-width:0; }
+#simplex-studio .sx-training-guide { padding:1rem; border:1px solid var(--sx-line); border-radius:.8rem; background:var(--sx-soft); }
+#simplex-studio .sx-training-work { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+#simplex-studio .sx-training-work > button { margin:0; }
+#simplex-studio .sx-training-choice { display:flex; flex-direction:row; flex-wrap:nowrap; align-items:center; gap:.65rem; width:100%; margin:.2rem 0; padding:.65rem; border:1px solid var(--sx-line); border-radius:.5rem; background:var(--sx-panel); line-height:1.5; }
+#simplex-studio .sx-training-choice input[type=checkbox] { flex:0 0 auto; width:1.15rem; height:1.15rem; margin:0; }
+#simplex-studio .sx-training-choice select { flex:1; min-width:0; }
+#simplex-studio .sx-training-hint { margin-top:.8rem; color:var(--bs-secondary-color); font-size:.9rem; }
+@media(max-width:1000px) { #simplex-studio .sx-training-layout { grid-template-columns:minmax(0,1fr); } }
+#simplex-studio .sx-training-layout > * { grid-column:auto!important; grid-row:auto!important; width:auto; max-width:none; margin:0; float:none; }
