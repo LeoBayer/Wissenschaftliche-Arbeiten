@@ -1,0 +1,55 @@
+---
+title: "Das Ersatzteilnetz gemeinsam planen"
+---
+
+::: {.decision}
+**Empfehlung: heutige Netzstruktur A beibehalten, aber alle zwölf Zielbestände koordiniert ändern.** Die korrekte Kalibrierung bildet sämtliche zwölf gemessenen Bestandskurven über 140 Tage ab. Die vollständige neue Tabelle erreicht im geprüften Zwilling-Lauf erheblich weniger Kurierbedarf.
+:::
+
+```{=html}
+<div class="kpi-grid"><div><strong>12.518 €</strong><span>je 52 Wochen im Zwilling</span></div><div><strong>99,6 %</strong><span>Lieferfähigkeit ohne Kurier</span></div><div><strong>−45,9 %</strong><span>gegenüber den bisherigen Zielen</span></div></div>
+```
+
+[Ausarbeitung als PDF herunterladen](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement.pdf){.btn .btn-primary}
+[Zum interaktiven Bestandslabor](labor.qmd){.btn .btn-case-outline}
+
+## Die neue Zieltabelle
+
+| Teil | Greven | Köln | Dortmund | Leipzig |
+|:--|--:|--:|--:|--:|
+| Bremsbelag-Set | 136 | 20 | 22 | 12 |
+| Ersatzakku 500 Wh | 18 | 3 | 4 | 2 |
+| Getriebenabe | 15 | 2 | 2 | 2 |
+
+**S ist eine Bestandsposition, kein dauerhaft einzuhaltender physischer Regalbestand.** Offene Bestellungen zählen mit; Rückstände müssen berücksichtigt werden. Ein Teil der Grevener Zielmenge ist deshalb normalerweise unterwegs.
+
+## Warum mehr Lager hier weniger kostet
+
+| Kostenblock je 52 Wochen | Bisherige Ziele | Empfehlung | Änderung |
+|:--|--:|--:|--:|
+| Lagerung | 3.686 € | 5.053 € | +1.367 € |
+| Kurier | 12.754 € | 670 € | −12.084 € |
+| Touren | 4.680 € | 4.680 € | 0 € |
+| Bestellgebühren | 2.015 € | 2.115 € | +100 € |
+| **Summe** | **23.135 €** | **12.518 €** | **−10.617 €** |
+
+Die größte Einsparung entsteht durch vermiedene Kuriere. Die Reserve wird nicht überall pauschal gekürzt oder erhöht: Greven sichert das Netz und die sofortige Theke; an den teuren Hubflächen werden gerade Akkus differenziert geplant.
+
+## Nicht dem billigsten Bildschirmwert folgen
+
+::: {.warning-note}
+Bei täglichem Versand zeigt der Zwilling nur 156 Touren. Nach dem Kostenblatt sind aber **5 Tage × 3 Hubs × 52 Wochen = 780 fest bezahlte Touren** erforderlich. Die Differenz beträgt **9.360 €**. Deshalb wird der angezeigte Preisvorteil der täglichen Versandvarianten nicht ungeprüft als reale Ersparnis verwendet. [Zur Kostenprüfung](netz.qmd#kostenprüfung).
+:::
+
+## Was nachgewiesen ist – und was nicht
+
+Die Zieltabelle wurde gemeinsam im kalibrierten Zwilling geprüft. Die Jahresdifferenz ist ein Modellvergleich, keine Einspargarantie. 100 % historische Deckung beweisen keine sichere Vorhersage. Der begrenzte Kandidatensatz beweist kein globales Optimum. Die zwölfseitige Ausarbeitung legt Rechenwege, Alternativen, Nachsuche und Grenzen offen.
+
+## Lesepfad
+
+1. [Netz und Kalibrierung](netz.qmd): Wie läuft die Versorgung tatsächlich?
+2. [Rechenweg](methode.qmd): Wie entstehen die Startwerte und die gemeinsame Tabelle?
+3. [Bestandslabor](labor.qmd): Parameter verändern und belegte Varianten vergleichen.
+4. [Prüfungen und Grenzen](nachweise.qmd): Wie belastbar sind die Ergebnisse?
+
+Die dargestellten Falldaten gehören zu einem fiktiven Lehrunternehmen. Diese Seite ist eine eigene Analyse und kein öffentliches Archiv der Kursunterlagen.

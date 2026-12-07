@@ -38,6 +38,8 @@ website:
         text: 2 · Prozessdesign
       - href: ../OM-Fallstudie-3/index.html
         text: 3 · Qualitätsmanagement
+      - href: ../OM-Fallstudie-4/index.html
+        text: 4 · Bestandsmanagement
   page-footer: MünsterRad · Nachfrageprognose · Stand 30.10.2026
 format:
   html:

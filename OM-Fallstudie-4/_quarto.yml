@@ -1,0 +1,44 @@
+project:
+  type: website
+  output-dir: _site
+  render: [index.qmd, netz.qmd, methode.qmd, labor.qmd, nachweise.qmd]
+  resources: [data.json, model.js, labor.js, downloads/]
+website:
+  title: MünsterRad · Bestandsmanagement
+  site-url: https://leobayer.github.io/Wissenschaftliche-Arbeiten/OM-Fallstudie-4/
+  navbar:
+    left:
+      - href: index.qmd
+        text: Entscheidung
+      - href: netz.qmd
+        text: Netz & Kalibrierung
+      - href: methode.qmd
+        text: Rechenweg
+      - href: labor.qmd
+        text: Bestandslabor
+      - href: nachweise.qmd
+        text: Prüfungen & Grenzen
+    right:
+      - text: Fallstudien
+        menu:
+          - href: ../OM-Fallstudien/index.html
+            text: Alle Fallstudien
+          - href: ../OM-Fallstudie-1/index.html
+            text: 1 · Nachfrageprognose
+          - href: ../OM-Fallstudie-2/index.html
+            text: 2 · Prozessdesign
+          - href: ../OM-Fallstudie-3/index.html
+            text: 3 · Qualitätsmanagement
+          - href: index.qmd
+            text: 4 · Bestandsmanagement
+  page-footer: Fallstudie 4 · Leo Bayer · 07.12.2026
+format:
+  html:
+    lang: de
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    html-math-method: mathml
+lang: de

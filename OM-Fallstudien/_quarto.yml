@@ -13,6 +13,8 @@ website:
       text: 2 · Prozessdesign
     - href: ../OM-Fallstudie-3/index.html
       text: 3 · Qualitätsmanagement
+    - href: ../OM-Fallstudie-4/index.html
+      text: 4 · Bestandsmanagement
   page-footer: Operations Management · Leo Bayer
   site-url: https://leobayer.github.io/Wissenschaftliche-Arbeiten/OM-Fallstudien/
 format:

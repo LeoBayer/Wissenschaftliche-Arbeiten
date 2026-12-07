@@ -2,7 +2,7 @@
 title: "MünsterRad: Entscheidungen nachvollziehen"
 ---
 
-Drei Fallstudien, drei verschiedene Entscheidungen. Hier lassen sich Ergebnisse lesen, Rechenwege prüfen und Annahmen interaktiv verändern. Die Navigation oben verbindet alle Fälle; jede Falllösung bleibt für sich verständlich.
+Vier Fallstudien, vier verschiedene Entscheidungen. Hier lassen sich Ergebnisse lesen, Rechenwege prüfen und Annahmen interaktiv verändern. Die Navigation oben verbindet alle Fälle; jede Falllösung bleibt für sich verständlich.
 
 ::: {.case-grid}
 ::: {.case-card}
@@ -32,10 +32,19 @@ Lebensdauern mit unvollständigen Beobachtungen, Wechselkosten und ein Vergleich
 
 [Fallstudie 3 öffnen](../OM-Fallstudie-3/index.html){.btn .btn-primary}
 :::
+::: {.case-card}
+### 04 · Bestandsmanagement
+
+**Wie viele Ersatzteile gehören an welche Stufe?**
+
+Ein kalibrierter digitaler Zwilling, gemeinsame Zielbestände und eine unabhängige Kostenprüfung. Im Bestandslabor lassen sich Schutzzeiten verändern und echte Prüfläufe vergleichen.
+
+[Fallstudie 4 öffnen](../OM-Fallstudie-4/index.html){.btn .btn-primary}
+:::
 :::
 
 ## Von einer Kennzahl zur Entscheidung
 
-Die Prognose beschreibt eine erwartete Nachfrage. Die Prozessanalyse prüft, ob die Fertigung diese Menge leisten kann. Das Qualitätsmanagement vergleicht, wie die technische Verfügbarkeit wirtschaftlich abgesichert werden kann. Keine einzelne Zahl ersetzt die Annahmen dahinter.
+Die Prognose beschreibt eine erwartete Nachfrage. Die Prozessanalyse prüft, ob die Fertigung diese Menge leisten kann. Das Qualitätsmanagement vergleicht, wie die technische Verfügbarkeit wirtschaftlich abgesichert werden kann. Das Bestandsmanagement stimmt die Ersatzteilreserven über beide Lagerstufen ab. Keine einzelne Zahl ersetzt die Annahmen dahinter.
 
 Die interaktiven Rechnungen sind **Szenarien**, keine neuen Messungen. Die PDF-Fassungen enthalten die jeweilige schriftliche Ausarbeitung. Alle Unternehmen und Betriebsdaten dieser Fallstudien gehören zum fiktiven Lehrfall MünsterRad.

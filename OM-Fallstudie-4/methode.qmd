@@ -1,0 +1,49 @@
+---
+title: "Von der Schutzzeit zur gemeinsamen Zieltabelle"
+---
+
+## Bestandsposition und Auffüllmenge
+
+Die Auffüllpolitik bestellt am Bestelltag bis S. Vereinfacht:
+
+$$IP = \text{physischer Bestand}+\text{offene Zugänge}-\text{Rückstände},\qquad Q=\max(0,S-IP).$$
+
+Eine neue S-Tabelle ist kein Auftrag, S Stück zusätzlich zu bestellen. Der bereits eingeplante Zulauf muss mitgezählt werden.
+
+## Analytische Startwerte
+
+Für Wochenmittel μ, Wochenstreuung σ und Schutzzeit T in Kalendertagen:
+
+$$S_{Start}=\left\lceil\mu\frac{T}{7}+z\sigma\sqrt{\frac{T}{7}}\right\rceil.$$
+
+Der erste Term deckt den Mittelbedarf, der zweite bildet eine Sicherheitsreserve. Die Wurzel-Zeit-Skalierung ist eine stationäre Näherung. Bei stückweiser, seltener Nachfrage oder korrelierten Spitzen ist sie nicht automatisch die exakte Quantilfunktion.
+
+In Greven startet T mit R + L. An den Hubs kommen Transport und Warten auf die Abfahrt hinzu. In der serviceorientierten Variante wird das fünf Tage lange Händlerzeitfenster berücksichtigt; negative Schutzzeiten werden auf null begrenzt. Eine daraus abgeleitete Null ist **kein Beweis**, dass ein leerer Hub in jedem Kalenderzustand ausreicht.
+
+### Beispiel Greven, Bremsbeläge
+
+R = 7 und L = 14 ergeben T = 21 Tage. Der Mittelbedarf beträgt 130,35 Sets. Die Reserve bei z = 1,65 beträgt 21,52 Sets. Aufgerundet ergeben sich **152 Sets als Startwert**.
+
+### Beispiel Köln, Bremsbeläge
+
+Freitagsbestellung → vier Tage Warten → zwei Tage Transport. Mit sieben Tagen Bestellabstand und fünf Tagen Händlerfrist ergibt sich T = 8. Mittelbedarf 12,65 plus Reserve 6,49 führt auf **20 Sets**. Der endgültige Grevener Wert 136 ist keine andere Rundung der 152, sondern das Ergebnis der Nachsuche.
+
+## Warum gemeinsam?
+
+Ein Fehlbestand in Greven trifft mehrere Hubs. Gleichzeitig sind Bestände in Greven deutlich günstiger als auf den Hubflächen. Die sofortige Theke verhindert aber, die gesamte Absicherung ohne Weiteres an nachgelagerte Lager zu verschieben. Auch die mögliche Wartezeit eines Händlers muss zur Nachfrage derselben Stufe passen.
+
+Das [Guaranteed-Service-Konzept von Graves und Willems](https://doi.org/10.1287/msom.2.1.68.23267) motiviert die netzweite Abstimmung. Sein klassischer Rahmen benötigt begrenzte Nachfrage und verbindliche Zwischenstufen-Servicezeiten. Diese Voraussetzungen sind hier nicht vollständig erfüllt. Wir behaupten daher **keine exakte GSM-Optimierung**, sondern verwenden eine daran orientierte Startrechnung mit gemeinsamen Simulationstests.
+
+## Gezielte ganzzahlige Nachsuche
+
+- 20 Startvarianten: vier Strukturen, volle oder serviceorientierte Schutzzeit, drei Sicherheitsniveaus.
+- 27 zusätzliche Parameterkombinationen: je Artikel drei Grevener Bestände und drei Hubskalierungen. Durch Ganzzahlrundung können einzelne Tabellen identisch werden; das sind keine unabhängigen neuen Szenarien.
+- Gemeinsame Endprüfung der ausgewählten zwölf Werte.
+
+Die lokale 95-%-Startrechnung für A kostet 15.671 € bei 100,0 % modellierter Lieferfähigkeit. Der serviceorientierte Start kostet 13.283 € bei 99,7 %. Die gemeinsame Empfehlung erreicht 12.518 € bei 99,6 %. Diese Stufen trennen den Nutzen der Methode vom Nutzen der diskreten Nachsuche.
+
+Für seltene Teile wird zusätzlich die Kuriermenge beobachtet. Ein näherungsweiser artikelbezogener Versorgungsindikator muss mindestens 97 % erreichen. Er verwendet gerundete Kennzahlen und ist **kein offizieller exakter Artikel-Servicegrad**. Die Netz-Gesamtrate allein könnte die Nabenversorgung hinter der großen Bremsbelagmenge verstecken.
+
+## Keine globale Optimalitätsbehauptung
+
+Die Empfehlung ist die bevorzugte Politik im begründet untersuchten Kandidatensatz. Es wurde weder jeder ganzzahlige Bestandsvektor getestet noch ein unabhängiges neues Nachfragejahr beobachtet. Mehrere Tests derselben Zwilling-Szenarien sind keine unabhängigen Wiederholungen.

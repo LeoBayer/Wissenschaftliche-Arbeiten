@@ -1,0 +1,43 @@
+---
+title: "Prüfungen, Grenzen und Einführung"
+---
+
+## Rechenprüfung statt Abschreiben
+
+Die modellierten mittleren Abendbestände lassen sich unabhängig bewerten. Mit 364 Kostentagen und dem zeitanteiligen Kapitalansatz ergeben sich aus den gerundeten Beständen **5.053,86 €** Lagerkosten gegenüber **5.053 €** in der Anzeige. Die Abweichung ist kleiner als ein Euro und mit der Ausgaberundung vereinbar. Die Kurierteile ergeben **669,50 €**, passend zu **670 €** in der Anzeige.
+
+Die Kostenblöcke summieren sich zu 12.518 €. Die Differenz zu 23.135 € beträgt 10.617 € beziehungsweise 45,9 %. Der Kalender liefert unabhängig 312 feste Touren für Struktur A. Für täglichen Versand müssten es 780 sein; die sichtbaren 156 wurden nicht ungeprüft übernommen.
+
+## Die seltenen Teile nicht verstecken
+
+| Teil | Kurierteile/Jahr | Externe Nachfrage-Näherung/Jahr | Versorgungsindikator |
+|:--|--:|--:|--:|
+| Bremsbelag | 4,10 | 2.155,40 | 99,81 % |
+| Akku | 4,50 | 229,32 | 98,04 % |
+| Nabe | 1,70 | 62,40 | 97,28 % |
+
+Diese Kontrollindikatoren sind Näherungen aus gerundeten Größen. Der offizielle Nachweis für die gemeinsame Tabelle bleibt **99,6 % Gesamtlieferfähigkeit ohne Kurier** im Zwilling. Ein Servicegrad ist außerdem nicht mit der Wahrscheinlichkeit zu verwechseln, dass ein ganzes Jahr völlig ohne Fehlmenge verläuft.
+
+## Was die Untersuchung nicht belegt
+
+- 100 % historische Deckung ist keine unabhängige Prognosevalidierung.
+- 20 Messwochen reichen nicht, um saisonale Spitzen oder seltene Nabenbedarfe sicher auszuschließen.
+- Die Normalnäherung ist kein exaktes diskretes Nachfragemodell.
+- Der begrenzte Kandidatensatz beweist kein globales Optimum.
+- Erneute Strategieprüfungen im Zwilling liefern nicht automatisch frische Nachfragepfade.
+- Die Tourkosten-Brücke korrigiert nur einen sichtbaren Kostenblock, nicht das vollständige Tagesversandmodell.
+- Die Sensitivitätsrechnung im Labor ist keine zusätzliche Simulation des Originalnetzes.
+
+## Einführung und Monitoring
+
+Zuerst Lieferzeiten, Kalender und die Dortmunder Verbrauchsbuchung klären. Dann alle zwölf Zielbestände gemeinsam setzen und offene Bestellungen in der Bestandsposition berücksichtigen. Keine Überbestände vernichten, nur um einen niedrigeren Sollwert sofort zu erreichen.
+
+Wöchentlich sind Bestandsposition, mittlerer physischer Bestand, Kurierteile je Artikel/Ort und tatsächliche Verspätungen zu verfolgen. Nach vier Wochen operative Probleme prüfen; nach acht bis zwölf Wochen erstmals systematisch nachkalibrieren. Für Naben werden wegen der geringen Mengen längere Zeiträume benötigt. Die Lagerkosten dürfen nicht isoliert von Kurieren und Gebühren beurteilt werden.
+
+## Quellenbasis
+
+Aktueller sichtbarer MünsterRad-Fallauftrag und Zwilling, Abruf 07.12.2026; Netz- und Kostenangaben der Lehrfall-Persona; aktuelle Vorlesungs- und Tutoriumsunterlagen aus Learnweb. Die Website veröffentlicht eigene aggregierte Auswertungen, keine vollständigen Gespräche oder Originalmaterialien.
+
+Methodischer Bezug: [Graves / Willems (2000), Optimizing Strategic Safety Stock Placement in Supply Chains](https://doi.org/10.1287/msom.2.1.68.23267).
+
+[Die vollständige zwölfseitige Ausarbeitung](downloads/MuensterRad-Fallstudie-4-Bestandsmanagement.pdf) enthält Kalibrierungstabelle, Kennzahlen für alle zwölf Teil-Ort-Kombinationen und durchgerechnete Beispiele.

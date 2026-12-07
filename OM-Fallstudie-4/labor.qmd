@@ -1,0 +1,68 @@
+---
+title: "Bestandslabor: rechnen, vergleichen, hinterfragen"
+---
+
+::: {.warning-note}
+**Zwei klar getrennte Ebenen:** Der Schutzzeitrechner berechnet neue analytische Startwerte. Der Variantenvergleich zeigt ausschließlich dokumentierte Original-Zwilling-Läufe. Eine eigene, noch nicht geprüfte Tabelle erhält hier keine erfundenen Jahreskosten oder Servicewerte.
+:::
+
+## 1 · Schutzzeit und Zielbestände verändern
+
+```{=html}
+<section class="lab-panel" aria-labelledby="calc-title">
+<h3 id="calc-title">Was ändert den benötigten Zielbestand?</h3>
+<div class="lab-controls">
+<label>Netzstruktur<select id="structure"><option value="A">A · bestehende Kalender</option><option value="B">B · täglich versenden</option><option value="C">C · täglich bestellen</option><option value="D">D · beides täglich</option></select></label>
+<label>Teil<select id="part"><option value="0">Bremsbelag-Set</option><option value="1">Ersatzakku 500 Wh</option><option value="2">Getriebenabe</option></select></label>
+<label>Sicherheitsfaktor z<input id="z" type="number" min="0" max="4" step="0.01" value="1.65"><small>1,65 ist eine Normalnäherung, kein garantierter Netz-Servicegrad.</small></label>
+<label>Nachfrageniveau ×<input id="mean-scale" type="number" min="0.1" max="3" step="0.05" value="1"></label>
+<label>Nachfragestreuung ×<input id="sd-scale" type="number" min="0.1" max="3" step="0.05" value="1"></label>
+<label>Händlerfrist in Tagen<input id="service" type="number" min="0" max="5" step="1" value="5"><small>Greven-Theke bleibt sofort zu bedienen.</small></label>
+<label>Versandkalender berücksichtigen<input id="calendar" type="checkbox" checked></label>
+</div>
+<p id="lab-error" role="alert"></p>
+<p class="formula-result">S = aufrunden(μ · T/7 + z · σ · √(T/7))</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Schutzzeitrechnung, horizontal scrollbar"><table class="table"><thead><tr><th>Ort</th><th>μ/Woche</th><th>σ/Woche</th><th>R</th><th>L</th><th>Warten</th><th>Frist</th><th>T</th><th>Mittelbedarf</th><th>Reserve</th><th>S Start</th></tr></thead><tbody id="plan-rows"></tbody></table></div>
+<p id="calc-note" class="lab-status" aria-live="polite"></p>
+<button id="apply-plan" type="button" class="btn btn-primary">Startwerte dieses Teils in eigene Tabelle übernehmen</button>
+<button id="reset" type="button" class="btn btn-case-outline">Rechner zurücksetzen</button>
+</section>
+```
+
+Für A sind vier Tage Wartezeit in Köln/Dortmund und ein Tag in Leipzig aus dem Kalender ableitbar. Für C verwendet die Startrechnung einen **vereinfachten Zwei-Tage-Zuschlag als Szenarioparameter**, nicht die exakte Wartezeit jeder täglichen Bestellung. Die wirklichen Laufzeiten hängen von Wochentag und Verfügbarkeit in Greven ab. Wochenendnachfrage, Abhängigkeiten und Fehlmengendynamik werden durch die Schutzzeitformel nicht vollständig simuliert.
+
+## 2 · Belegte Original-Zwilling-Läufe erkunden
+
+```{=html}
+<section class="lab-panel" aria-labelledby="explorer-title">
+<h3 id="explorer-title">Welche geprüften Varianten sind wirtschaftlich?</h3>
+<div class="lab-controls">
+<label>Strukturfilter<select id="filter-structure"><option value="all">Alle Strukturen</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label>Mindestens Lieferfähigkeit %<input id="min-fill" type="number" min="0" max="100" step="0.1" value="95"></label>
+<label>Kostenbasis<select id="cost-basis"><option value="audit">Mit unabhängiger Tourkosten-Brücke</option><option value="twin">Unverändert laut Zwilling</option></select></label>
+</div>
+<p id="frontier-summary" class="lab-status" aria-live="polite"></p>
+<div id="frontier"></div>
+<p class="caption-note">Jeder Punkt bezeichnet einen gespeicherten Prüflauf, nicht ein neu simuliertes Szenario. Punkte sind mit Maus und Tastatur wählbar. Die Kostenbrücke addiert bei B/D 9.360 €; sie repariert keine anderen Modellannahmen.</p>
+<label for="saved-run">Gespeicherten Prüflauf auswählen</label><select id="saved-run" class="form-select"></select>
+<p id="saved-summary" class="lab-status" aria-live="polite"></p>
+<button id="load-run" type="button" class="btn btn-primary">Diese Zieltabelle übernehmen</button>
+<div class="table-wrap run-table" tabindex="0" role="region" aria-label="Kosten- und Servicevergleich, scrollbar"><table class="table"><thead><tr><th>Prüflauf</th><th>Struktur</th><th>Kosten je 52 Wochen</th><th>Lieferfähigkeit</th></tr></thead><tbody id="run-rows"></tbody></table></div>
+</section>
+```
+
+## 3 · Eigene Tabelle zusammenstellen
+
+```{=html}
+<section class="lab-panel" aria-labelledby="stock-title">
+<h3 id="stock-title">Alle zwölf Zielbestände gemeinsam prüfen</h3>
+<p>Die Ausgangswerte entsprechen der Empfehlung. Die Struktur dieser Tabelle ist <strong id="stock-structure">A</strong>.</p>
+<div class="table-wrap stock-grid" tabindex="0" role="region" aria-label="Eigene Zielbestände"><table class="table"><thead><tr><th>Teil</th><th>Greven</th><th>Köln</th><th>Dortmund</th><th>Leipzig</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+<p id="stock-summary" class="lab-status" aria-live="polite"></p>
+<button id="download" type="button" class="btn btn-primary">Eigene Tabelle als CSV speichern</button>
+</section>
+<script src="model.js"></script>
+<script src="labor.js"></script>
+```
+
+Ein gespeicherter Treffer belegt nur genau diese Struktur und genau diese zwölf Bestände. Für andere Werte ist ein erneuter gemeinsamer Prüflauf im Original-Zwilling nötig. Der Rechner sendet keine Daten an den Kurs und löst keine Abgabe aus.

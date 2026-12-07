@@ -1,0 +1,191 @@
+[
+  {
+    "objectID": "nachweise.html",
+    "href": "nachweise.html",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "",
+    "text": "Die modellierten mittleren Abendbestände lassen sich unabhängig bewerten. Mit 364 Kostentagen und dem zeitanteiligen Kapitalansatz ergeben sich aus den gerundeten Beständen 5.053,86 € Lagerkosten gegenüber 5.053 € in der Anzeige. Die Abweichung ist kleiner als ein Euro und mit der Ausgaberundung vereinbar. Die Kurierteile ergeben 669,50 €, passend zu 670 € in der Anzeige.\nDie Kostenblöcke summieren sich zu 12.518 €. Die Differenz zu 23.135 € beträgt 10.617 € beziehungsweise 45,9 %. Der Kalender liefert unabhängig 312 feste Touren für Struktur A. Für täglichen Versand müssten es 780 sein; die sichtbaren 156 wurden nicht ungeprüft übernommen."
+  },
+  {
+    "objectID": "nachweise.html#rechenprüfung-statt-abschreiben",
+    "href": "nachweise.html#rechenprüfung-statt-abschreiben",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "",
+    "text": "Die modellierten mittleren Abendbestände lassen sich unabhängig bewerten. Mit 364 Kostentagen und dem zeitanteiligen Kapitalansatz ergeben sich aus den gerundeten Beständen 5.053,86 € Lagerkosten gegenüber 5.053 € in der Anzeige. Die Abweichung ist kleiner als ein Euro und mit der Ausgaberundung vereinbar. Die Kurierteile ergeben 669,50 €, passend zu 670 € in der Anzeige.\nDie Kostenblöcke summieren sich zu 12.518 €. Die Differenz zu 23.135 € beträgt 10.617 € beziehungsweise 45,9 %. Der Kalender liefert unabhängig 312 feste Touren für Struktur A. Für täglichen Versand müssten es 780 sein; die sichtbaren 156 wurden nicht ungeprüft übernommen."
+  },
+  {
+    "objectID": "nachweise.html#die-seltenen-teile-nicht-verstecken",
+    "href": "nachweise.html#die-seltenen-teile-nicht-verstecken",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "Die seltenen Teile nicht verstecken",
+    "text": "Die seltenen Teile nicht verstecken\n\n\n\n\n\n\n\n\n\nTeil\nKurierteile/Jahr\nExterne Nachfrage-Näherung/Jahr\nVersorgungsindikator\n\n\n\n\nBremsbelag\n4,10\n2.155,40\n99,81 %\n\n\nAkku\n4,50\n229,32\n98,04 %\n\n\nNabe\n1,70\n62,40\n97,28 %\n\n\n\nDiese Kontrollindikatoren sind Näherungen aus gerundeten Größen. Der offizielle Nachweis für die gemeinsame Tabelle bleibt 99,6 % Gesamtlieferfähigkeit ohne Kurier im Zwilling. Ein Servicegrad ist außerdem nicht mit der Wahrscheinlichkeit zu verwechseln, dass ein ganzes Jahr völlig ohne Fehlmenge verläuft."
+  },
+  {
+    "objectID": "nachweise.html#was-die-untersuchung-nicht-belegt",
+    "href": "nachweise.html#was-die-untersuchung-nicht-belegt",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "Was die Untersuchung nicht belegt",
+    "text": "Was die Untersuchung nicht belegt\n\n100 % historische Deckung ist keine unabhängige Prognosevalidierung.\n20 Messwochen reichen nicht, um saisonale Spitzen oder seltene Nabenbedarfe sicher auszuschließen.\nDie Normalnäherung ist kein exaktes diskretes Nachfragemodell.\nDer begrenzte Kandidatensatz beweist kein globales Optimum.\nErneute Strategieprüfungen im Zwilling liefern nicht automatisch frische Nachfragepfade.\nDie Tourkosten-Brücke korrigiert nur einen sichtbaren Kostenblock, nicht das vollständige Tagesversandmodell.\nDie Sensitivitätsrechnung im Labor ist keine zusätzliche Simulation des Originalnetzes."
+  },
+  {
+    "objectID": "nachweise.html#einführung-und-monitoring",
+    "href": "nachweise.html#einführung-und-monitoring",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "Einführung und Monitoring",
+    "text": "Einführung und Monitoring\nZuerst Lieferzeiten, Kalender und die Dortmunder Verbrauchsbuchung klären. Dann alle zwölf Zielbestände gemeinsam setzen und offene Bestellungen in der Bestandsposition berücksichtigen. Keine Überbestände vernichten, nur um einen niedrigeren Sollwert sofort zu erreichen.\nWöchentlich sind Bestandsposition, mittlerer physischer Bestand, Kurierteile je Artikel/Ort und tatsächliche Verspätungen zu verfolgen. Nach vier Wochen operative Probleme prüfen; nach acht bis zwölf Wochen erstmals systematisch nachkalibrieren. Für Naben werden wegen der geringen Mengen längere Zeiträume benötigt. Die Lagerkosten dürfen nicht isoliert von Kurieren und Gebühren beurteilt werden."
+  },
+  {
+    "objectID": "nachweise.html#quellenbasis",
+    "href": "nachweise.html#quellenbasis",
+    "title": "Prüfungen, Grenzen und Einführung",
+    "section": "Quellenbasis",
+    "text": "Quellenbasis\nAktueller sichtbarer MünsterRad-Fallauftrag und Zwilling, Abruf 07.12.2026; Netz- und Kostenangaben der Lehrfall-Persona; aktuelle Vorlesungs- und Tutoriumsunterlagen aus Learnweb. Die Website veröffentlicht eigene aggregierte Auswertungen, keine vollständigen Gespräche oder Originalmaterialien.\nMethodischer Bezug: Graves / Willems (2000), Optimizing Strategic Safety Stock Placement in Supply Chains.\nDie vollständige zwölfseitige Ausarbeitung enthält Kalibrierungstabelle, Kennzahlen für alle zwölf Teil-Ort-Kombinationen und durchgerechnete Beispiele."
+  },
+  {
+    "objectID": "methode.html",
+    "href": "methode.html",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "",
+    "text": "Die Auffüllpolitik bestellt am Bestelltag bis S. Vereinfacht:\nIP=physischer Bestand+offene Zugänge−Rückstände,Q=max⁡(0,S−IP).IP = \\text{physischer Bestand}+\\text{offene Zugänge}-\\text{Rückstände},\\qquad Q=\\max(0,S-IP).\nEine neue S-Tabelle ist kein Auftrag, S Stück zusätzlich zu bestellen. Der bereits eingeplante Zulauf muss mitgezählt werden."
+  },
+  {
+    "objectID": "methode.html#bestandsposition-und-auffüllmenge",
+    "href": "methode.html#bestandsposition-und-auffüllmenge",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "",
+    "text": "Die Auffüllpolitik bestellt am Bestelltag bis S. Vereinfacht:\nIP=physischer Bestand+offene Zugänge−Rückstände,Q=max⁡(0,S−IP).IP = \\text{physischer Bestand}+\\text{offene Zugänge}-\\text{Rückstände},\\qquad Q=\\max(0,S-IP).\nEine neue S-Tabelle ist kein Auftrag, S Stück zusätzlich zu bestellen. Der bereits eingeplante Zulauf muss mitgezählt werden."
+  },
+  {
+    "objectID": "methode.html#analytische-startwerte",
+    "href": "methode.html#analytische-startwerte",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "Analytische Startwerte",
+    "text": "Analytische Startwerte\nFür Wochenmittel μ, Wochenstreuung σ und Schutzzeit T in Kalendertagen:\nSStart=⌈μT7+zσT7⌉.S_{Start}=\\left\\lceil\\mu\\frac{T}{7}+z\\sigma\\sqrt{\\frac{T}{7}}\\right\\rceil.\nDer erste Term deckt den Mittelbedarf, der zweite bildet eine Sicherheitsreserve. Die Wurzel-Zeit-Skalierung ist eine stationäre Näherung. Bei stückweiser, seltener Nachfrage oder korrelierten Spitzen ist sie nicht automatisch die exakte Quantilfunktion.\nIn Greven startet T mit R + L. An den Hubs kommen Transport und Warten auf die Abfahrt hinzu. In der serviceorientierten Variante wird das fünf Tage lange Händlerzeitfenster berücksichtigt; negative Schutzzeiten werden auf null begrenzt. Eine daraus abgeleitete Null ist kein Beweis, dass ein leerer Hub in jedem Kalenderzustand ausreicht.\n\nBeispiel Greven, Bremsbeläge\nR = 7 und L = 14 ergeben T = 21 Tage. Der Mittelbedarf beträgt 130,35 Sets. Die Reserve bei z = 1,65 beträgt 21,52 Sets. Aufgerundet ergeben sich 152 Sets als Startwert.\n\n\nBeispiel Köln, Bremsbeläge\nFreitagsbestellung → vier Tage Warten → zwei Tage Transport. Mit sieben Tagen Bestellabstand und fünf Tagen Händlerfrist ergibt sich T = 8. Mittelbedarf 12,65 plus Reserve 6,49 führt auf 20 Sets. Der endgültige Grevener Wert 136 ist keine andere Rundung der 152, sondern das Ergebnis der Nachsuche."
+  },
+  {
+    "objectID": "methode.html#warum-gemeinsam",
+    "href": "methode.html#warum-gemeinsam",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "Warum gemeinsam?",
+    "text": "Warum gemeinsam?\nEin Fehlbestand in Greven trifft mehrere Hubs. Gleichzeitig sind Bestände in Greven deutlich günstiger als auf den Hubflächen. Die sofortige Theke verhindert aber, die gesamte Absicherung ohne Weiteres an nachgelagerte Lager zu verschieben. Auch die mögliche Wartezeit eines Händlers muss zur Nachfrage derselben Stufe passen.\nDas Guaranteed-Service-Konzept von Graves und Willems motiviert die netzweite Abstimmung. Sein klassischer Rahmen benötigt begrenzte Nachfrage und verbindliche Zwischenstufen-Servicezeiten. Diese Voraussetzungen sind hier nicht vollständig erfüllt. Wir behaupten daher keine exakte GSM-Optimierung, sondern verwenden eine daran orientierte Startrechnung mit gemeinsamen Simulationstests."
+  },
+  {
+    "objectID": "methode.html#gezielte-ganzzahlige-nachsuche",
+    "href": "methode.html#gezielte-ganzzahlige-nachsuche",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "Gezielte ganzzahlige Nachsuche",
+    "text": "Gezielte ganzzahlige Nachsuche\n\n20 Startvarianten: vier Strukturen, volle oder serviceorientierte Schutzzeit, drei Sicherheitsniveaus.\n27 zusätzliche Parameterkombinationen: je Artikel drei Grevener Bestände und drei Hubskalierungen. Durch Ganzzahlrundung können einzelne Tabellen identisch werden; das sind keine unabhängigen neuen Szenarien.\nGemeinsame Endprüfung der ausgewählten zwölf Werte.\n\nDie lokale 95-%-Startrechnung für A kostet 15.671 € bei 100,0 % modellierter Lieferfähigkeit. Der serviceorientierte Start kostet 13.283 € bei 99,7 %. Die gemeinsame Empfehlung erreicht 12.518 € bei 99,6 %. Diese Stufen trennen den Nutzen der Methode vom Nutzen der diskreten Nachsuche.\nFür seltene Teile wird zusätzlich die Kuriermenge beobachtet. Ein näherungsweiser artikelbezogener Versorgungsindikator muss mindestens 97 % erreichen. Er verwendet gerundete Kennzahlen und ist kein offizieller exakter Artikel-Servicegrad. Die Netz-Gesamtrate allein könnte die Nabenversorgung hinter der großen Bremsbelagmenge verstecken."
+  },
+  {
+    "objectID": "methode.html#keine-globale-optimalitätsbehauptung",
+    "href": "methode.html#keine-globale-optimalitätsbehauptung",
+    "title": "Von der Schutzzeit zur gemeinsamen Zieltabelle",
+    "section": "Keine globale Optimalitätsbehauptung",
+    "text": "Keine globale Optimalitätsbehauptung\nDie Empfehlung ist die bevorzugte Politik im begründet untersuchten Kandidatensatz. Es wurde weder jeder ganzzahlige Bestandsvektor getestet noch ein unabhängiges neues Nachfragejahr beobachtet. Mehrere Tests derselben Zwilling-Szenarien sind keine unabhängigen Wiederholungen."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "",
+    "text": "Empfehlung: heutige Netzstruktur A beibehalten, aber alle zwölf Zielbestände koordiniert ändern. Die korrekte Kalibrierung bildet sämtliche zwölf gemessenen Bestandskurven über 140 Tage ab. Die vollständige neue Tabelle erreicht im geprüften Zwilling-Lauf erheblich weniger Kurierbedarf.\nAusarbeitung als PDF herunterladen Zum interaktiven Bestandslabor"
+  },
+  {
+    "objectID": "index.html#die-neue-zieltabelle",
+    "href": "index.html#die-neue-zieltabelle",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "Die neue Zieltabelle",
+    "text": "Die neue Zieltabelle\n\n\n\nTeil\nGreven\nKöln\nDortmund\nLeipzig\n\n\n\n\nBremsbelag-Set\n136\n20\n22\n12\n\n\nErsatzakku 500 Wh\n18\n3\n4\n2\n\n\nGetriebenabe\n15\n2\n2\n2\n\n\n\nS ist eine Bestandsposition, kein dauerhaft einzuhaltender physischer Regalbestand. Offene Bestellungen zählen mit; Rückstände müssen berücksichtigt werden. Ein Teil der Grevener Zielmenge ist deshalb normalerweise unterwegs."
+  },
+  {
+    "objectID": "index.html#warum-mehr-lager-hier-weniger-kostet",
+    "href": "index.html#warum-mehr-lager-hier-weniger-kostet",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "Warum mehr Lager hier weniger kostet",
+    "text": "Warum mehr Lager hier weniger kostet\n\n\n\nKostenblock je 52 Wochen\nBisherige Ziele\nEmpfehlung\nÄnderung\n\n\n\n\nLagerung\n3.686 €\n5.053 €\n+1.367 €\n\n\nKurier\n12.754 €\n670 €\n−12.084 €\n\n\nTouren\n4.680 €\n4.680 €\n0 €\n\n\nBestellgebühren\n2.015 €\n2.115 €\n+100 €\n\n\nSumme\n23.135 €\n12.518 €\n−10.617 €\n\n\n\nDie größte Einsparung entsteht durch vermiedene Kuriere. Die Reserve wird nicht überall pauschal gekürzt oder erhöht: Greven sichert das Netz und die sofortige Theke; an den teuren Hubflächen werden gerade Akkus differenziert geplant."
+  },
+  {
+    "objectID": "index.html#nicht-dem-billigsten-bildschirmwert-folgen",
+    "href": "index.html#nicht-dem-billigsten-bildschirmwert-folgen",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "Nicht dem billigsten Bildschirmwert folgen",
+    "text": "Nicht dem billigsten Bildschirmwert folgen\n\nBei täglichem Versand zeigt der Zwilling nur 156 Touren. Nach dem Kostenblatt sind aber 5 Tage × 3 Hubs × 52 Wochen = 780 fest bezahlte Touren erforderlich. Die Differenz beträgt 9.360 €. Deshalb wird der angezeigte Preisvorteil der täglichen Versandvarianten nicht ungeprüft als reale Ersparnis verwendet. Zur Kostenprüfung."
+  },
+  {
+    "objectID": "index.html#was-nachgewiesen-ist-und-was-nicht",
+    "href": "index.html#was-nachgewiesen-ist-und-was-nicht",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "Was nachgewiesen ist – und was nicht",
+    "text": "Was nachgewiesen ist – und was nicht\nDie Zieltabelle wurde gemeinsam im kalibrierten Zwilling geprüft. Die Jahresdifferenz ist ein Modellvergleich, keine Einspargarantie. 100 % historische Deckung beweisen keine sichere Vorhersage. Der begrenzte Kandidatensatz beweist kein globales Optimum. Die zwölfseitige Ausarbeitung legt Rechenwege, Alternativen, Nachsuche und Grenzen offen."
+  },
+  {
+    "objectID": "index.html#lesepfad",
+    "href": "index.html#lesepfad",
+    "title": "Das Ersatzteilnetz gemeinsam planen",
+    "section": "Lesepfad",
+    "text": "Lesepfad\n\nNetz und Kalibrierung: Wie läuft die Versorgung tatsächlich?\nRechenweg: Wie entstehen die Startwerte und die gemeinsame Tabelle?\nBestandslabor: Parameter verändern und belegte Varianten vergleichen.\nPrüfungen und Grenzen: Wie belastbar sind die Ergebnisse?\n\nDie dargestellten Falldaten gehören zu einem fiktiven Lehrunternehmen. Diese Seite ist eine eigene Analyse und kein öffentliches Archiv der Kursunterlagen."
+  },
+  {
+    "objectID": "netz.html",
+    "href": "netz.html",
+    "title": "Erst das Netz verstehen, dann Bestände optimieren",
+    "section": "",
+    "text": "Bestellung montags · Lieferzeiten 14 / 21 / 42 Kalendertage für Bremsbeläge / Akkus / Naben. Greven versorgt zusätzlich die sofortige Theke.Versand dienstags und donnerstags · Köln 2, Dortmund 1, Leipzig 3 Tage Transport. Köln fährt nur über Dortmund; Dortmund lagert die Kölner Teile nicht ein.\nKöln und Dortmund bestellen freitags, Leipzig montags. Die nächste Abfahrt folgt damit erst vier beziehungsweise einen Tag später. Bei vollständiger Verfügbarkeit in Greven ergibt das 6 / 5 / 4 Tage von der Bestellung bis zum Hub-Eingang. Die im Kennzahlenblatt ausgewiesenen 2 / 1 / 3 Tage sind deshalb nicht die vollständige Kalenderwirkung."
+  },
+  {
+    "objectID": "netz.html#zwei-stufen-keine-vermeintliche-dritte",
+    "href": "netz.html#zwei-stufen-keine-vermeintliche-dritte",
+    "title": "Erst das Netz verstehen, dann Bestände optimieren",
+    "section": "",
+    "text": "Bestellung montags · Lieferzeiten 14 / 21 / 42 Kalendertage für Bremsbeläge / Akkus / Naben. Greven versorgt zusätzlich die sofortige Theke.Versand dienstags und donnerstags · Köln 2, Dortmund 1, Leipzig 3 Tage Transport. Köln fährt nur über Dortmund; Dortmund lagert die Kölner Teile nicht ein.\nKöln und Dortmund bestellen freitags, Leipzig montags. Die nächste Abfahrt folgt damit erst vier beziehungsweise einen Tag später. Bei vollständiger Verfügbarkeit in Greven ergibt das 6 / 5 / 4 Tage von der Bestellung bis zum Hub-Eingang. Die im Kennzahlenblatt ausgewiesenen 2 / 1 / 3 Tage sind deshalb nicht die vollständige Kalenderwirkung."
+  },
+  {
+    "objectID": "netz.html#die-entscheidenden-korrekturen",
+    "href": "netz.html#die-entscheidenden-korrekturen",
+    "title": "Erst das Netz verstehen, dann Bestände optimieren",
+    "section": "Die entscheidenden Korrekturen",
+    "text": "Die entscheidenden Korrekturen\n\n\n\nParameter\nTatsächlicher Wert\n\n\n\n\nZulieferzeit Bremsbeläge\n14 statt veralteter 10 Tage\n\n\nZulieferzeit Naben\n42 statt veralteter 28 Tage\n\n\nVersandtage\nDienstag und Donnerstag\n\n\nHubbestelltage\nKöln Fr, Dortmund Fr, Leipzig Mo\n\n\nGrevener Theke\nzusätzliche regulär gebuchte Entnahmen\n\n\nDortmund\nzusätzlich 2 ungebuchte Bremsbelag-Sets je Freitag\n\n\n\nMit diesen Einstellungen erreicht der historische Abgleich 100,0 % Deckung: 12 von 12 Kurven über 140 Tage. Ausgangsseitig waren es 39,8 % und keine vollständig passende Kurve. Die perfekte Deckung ist ein Konsistenznachweis für diese Messperiode; keine Garantie für das nächste Jahr."
+  },
+  {
+    "objectID": "netz.html#nachfrage-sauber-trennen",
+    "href": "netz.html#nachfrage-sauber-trennen",
+    "title": "Erst das Netz verstehen, dann Bestände optimieren",
+    "section": "Nachfrage sauber trennen",
+    "text": "Nachfrage sauber trennen\nDie 1.680 Messzeilen enthalten 20 volle Wochen. In Greven wird die Thekennachfrage aufgezeichnet. Für den Zentrallagerbedarf kommen Hubbestellungen und Dortmunder Entnahmen hinzu. Die Grevener Spalte darf deshalb weder als gesamte Netznachfrage verwendet noch anschließend ein zweites Mal zu einer schon aggregierten Größe addiert werden.\nBei Bremsbelägen liegen die gemessenen Wochenmittel bei 7,35 an der Theke sowie 11,20 / 14,80 / 7,85 an den Hubs. Zusammen mit zwei ungebuchten Sets sind das 43,20 physische Sets pro Woche. Der Kennwert des Zwillings von 43,45 stammt dagegen aus zehn simulierten Jahren; die kleine Abweichung ist kein Widerspruch."
+  },
+  {
+    "objectID": "netz.html#kostenprüfung",
+    "href": "netz.html#kostenprüfung",
+    "title": "Erst das Netz verstehen, dann Bestände optimieren",
+    "section": "Kostenprüfung",
+    "text": "Kostenprüfung\n\n\n\n\n\n\n\n\n\n\nTeil\nWert\nLagerkapital je Jahr\nHubplatz je Tag\nKurier je Teil\n\n\n\n\nBremsbelag\n18 €\n3,60 €\n0,03 €\n30 €\n\n\nAkku\n440 €\n88 €\n0,90 €\n95 €\n\n\nNabe\n310 €\n62 €\n0,60 €\n70 €\n\n\n\nDie Hubs verursachen zusätzlich 7 € je Bestellposition. Feste Touren kosten 15 € je Versandtag und Hub, auch wenn der Lkw leer ist. Damit kosten zwei Versandtage 4.680 € und fünf Versandtage 11.700 € je 52 Wochen.\nDie Varianten B und D zeigen dagegen nur 2.340 € Tourkosten. Wir können die Ursache nicht aus der Oberfläche belegen. Die Kostenbrücke ersetzt nur diesen sichtbaren Block durch die Kostenblatt-Rechnung. Sie ist keine vollständige Reparatur des täglichen Versandmodells: Weitere Auswirkungen einer abweichenden Versandlogik bleiben möglich.\n\n\n\nStruktur\nZwilling-Standardkosten\nMit Tourkosten-Brücke\n\n\n\n\nA · bestehende Kalender\n14.002 €\n14.002 €\n\n\nB · täglich versenden\n12.359 €\n21.719 €\n\n\nC · täglich bestellen\n15.373 €\n15.373 €\n\n\nD · beides täglich\n13.322 €\n22.682 €\n\n\n\nDiese Standardwerte sind keine jeweils optimalen Bestandsvektoren. Im Labor stehen zusätzlich die tatsächlich geprüften eigenen Kandidaten zur Auswahl."
+  },
+  {
+    "objectID": "labor.html",
+    "href": "labor.html",
+    "title": "Bestandslabor: rechnen, vergleichen, hinterfragen",
+    "section": "",
+    "text": "Zwei klar getrennte Ebenen: Der Schutzzeitrechner berechnet neue analytische Startwerte. Der Variantenvergleich zeigt ausschließlich dokumentierte Original-Zwilling-Läufe. Eine eigene, noch nicht geprüfte Tabelle erhält hier keine erfundenen Jahreskosten oder Servicewerte."
+  },
+  {
+    "objectID": "labor.html#schutzzeit-und-zielbestände-verändern",
+    "href": "labor.html#schutzzeit-und-zielbestände-verändern",
+    "title": "Bestandslabor: rechnen, vergleichen, hinterfragen",
+    "section": "1 · Schutzzeit und Zielbestände verändern",
+    "text": "1 · Schutzzeit und Zielbestände verändern\n\nWas ändert den benötigten Zielbestand?\n\nNetzstrukturA · bestehende KalenderB · täglich versendenC · täglich bestellenD · beides täglich\nTeilBremsbelag-SetErsatzakku 500 WhGetriebenabe\nSicherheitsfaktor z1,65 ist eine Normalnäherung, kein garantierter Netz-Servicegrad.\nNachfrageniveau ×\nNachfragestreuung ×\nHändlerfrist in TagenGreven-Theke bleibt sofort zu bedienen.\nVersandkalender berücksichtigen\n\n\nS = aufrunden(μ · T/7 + z · σ · √(T/7))\n\n\n\n\nOrt\nμ/Woche\nσ/Woche\nR\nL\nWarten\nFrist\nT\nMittelbedarf\nReserve\nS Start\n\n\n\n\n\n\n\nStartwerte dieses Teils in eigene Tabelle übernehmen\nRechner zurücksetzen\n\nFür A sind vier Tage Wartezeit in Köln/Dortmund und ein Tag in Leipzig aus dem Kalender ableitbar. Für C verwendet die Startrechnung einen vereinfachten Zwei-Tage-Zuschlag als Szenarioparameter, nicht die exakte Wartezeit jeder täglichen Bestellung. Die wirklichen Laufzeiten hängen von Wochentag und Verfügbarkeit in Greven ab. Wochenendnachfrage, Abhängigkeiten und Fehlmengendynamik werden durch die Schutzzeitformel nicht vollständig simuliert."
+  },
+  {
+    "objectID": "labor.html#belegte-original-zwilling-läufe-erkunden",
+    "href": "labor.html#belegte-original-zwilling-läufe-erkunden",
+    "title": "Bestandslabor: rechnen, vergleichen, hinterfragen",
+    "section": "2 · Belegte Original-Zwilling-Läufe erkunden",
+    "text": "2 · Belegte Original-Zwilling-Läufe erkunden\n\nWelche geprüften Varianten sind wirtschaftlich?\n\nStrukturfilterAlle StrukturenABCD\nMindestens Lieferfähigkeit %\nKostenbasisMit unabhängiger Tourkosten-BrückeUnverändert laut Zwilling\n\n\n\nJeder Punkt bezeichnet einen gespeicherten Prüflauf, nicht ein neu simuliertes Szenario. Punkte sind mit Maus und Tastatur wählbar. Die Kostenbrücke addiert bei B/D 9.360 €; sie repariert keine anderen Modellannahmen.\nGespeicherten Prüflauf auswählen\n\nDiese Zieltabelle übernehmen\n\n\n\n\nPrüflauf\nStruktur\nKosten je 52 Wochen\nLieferfähigkeit"
+  },
+  {
+    "objectID": "labor.html#eigene-tabelle-zusammenstellen",
+    "href": "labor.html#eigene-tabelle-zusammenstellen",
+    "title": "Bestandslabor: rechnen, vergleichen, hinterfragen",
+    "section": "3 · Eigene Tabelle zusammenstellen",
+    "text": "3 · Eigene Tabelle zusammenstellen\n\nAlle zwölf Zielbestände gemeinsam prüfen\nDie Ausgangswerte entsprechen der Empfehlung. Die Struktur dieser Tabelle ist A.\n\n\n\n\nTeil\nGreven\nKöln\nDortmund\nLeipzig\n\n\n\n\n\n\n\nEigene Tabelle als CSV speichern\n\n\n\nEin gespeicherter Treffer belegt nur genau diese Struktur und genau diese zwölf Bestände. Für andere Werte ist ein erneuter gemeinsamer Prüflauf im Original-Zwilling nötig. Der Rechner sendet keine Daten an den Kurs und löst keine Abgabe aus."
+  }
+]
