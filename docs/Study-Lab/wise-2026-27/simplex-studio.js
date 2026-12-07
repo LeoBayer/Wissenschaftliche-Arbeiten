@@ -385,7 +385,7 @@ function trainButton(text,fn){const b=el('button','',text);b.type='button';b.onc
 function trainAdvance(stage){training.stage=stage;training.draft.clear();renderTraining();}
 function trainCheck(done){
  const fields=Array.from(trainingPanel.querySelectorAll('input[data-key]'));let errors=0,empty=0;
- for(const field of fields){let ok=false;if(!field.value.trim())empty++;else try{ok=field._text?field.value.trim()===field._expected:q(field.value).cmp(field._expected)===0;}catch{}field.setAttribute('aria-invalid',String(!ok));if(!ok)errors++;}
+ for(const field of fields){let ok=false;if(!field.value.trim())empty++;else try{ok=field._text?(field._expected==='–'?/^[-–—−]$/.test(field.value.trim()):field.value.trim()===field._expected):q(field.value).cmp(field._expected)===0;}catch{}field.setAttribute('aria-invalid',String(!ok));if(!ok)errors++;}
  if(errors){$('train-feedback').textContent=empty?`Noch ${empty} Felder leer; ${errors-empty} weitere Werte prüfen.`:`${errors} Werte stimmen noch nicht. Die markierten Felder kannst du korrigieren oder den Rechenweg öffnen.`;$('train-reveal').hidden=false;return;}
  done();
 }
@@ -444,7 +444,7 @@ function renderTraining(){
   const label=el('label','','Nächste Aktion '),action=el('select');action.id='sx-train-action';action.add(new Option('Bitte wählen',''));[['pivot','Pivot durchführen'],['optimal','Optimal'],['phase-end','Phase I beenden'],['infeasible','Unzulässig'],['unbounded','Unbeschränkt']].forEach(([v,text])=>action.add(new Option(text,v)));label.append(action);work.append(label);
   work.append(trainButton('Entscheidung prüfen',()=>{const c=C.choice(s);if(action.value!==c.kind){feedback.textContent='Noch nicht: δ > 0 bedeutet Verbesserung. In Phase I entscheidet zusätzlich der Hilfszielwert; ohne positiven Spalteneintrag gibt es keinen Engpass.';return;}if(c.kind==='pivot')trainAdvance('column');else if(c.kind==='phase-end'){t.pending=C.phaseTwo(s);t.stage='next-table';t.draft.clear();renderTraining();}else if(c.kind==='optimal')trainAdvance('result');else{prompt.textContent=c.kind==='infeasible'?'Richtig: unzulässig. Das minimale Hilfsziel ist positiv.':'Richtig: unbeschränkt. Es gibt keine endliche Schrittgrenze.';work.replaceChildren(trainTable(s,()=>false));}}));
  }else if(t.stage==='column'||t.stage==='ratios'||t.stage==='pivot'){
-  prompt.textContent=({column:'Wähle die eintretende Spalte.',ratios:'Berechne den Engpass b/a für jede Zeile. Für a ≤ 0 trage „–“ ein.',pivot:'Wähle die Pivotzeile mit dem kleinsten zulässigen Quotienten.'})[t.stage];work.append(trainTable(s,()=>false));
+  prompt.textContent=({column:'Wähle die eintretende Spalte.',ratios:'Berechne den Engpass b/a für jede Zeile. Für a ≤ 0 trage einen Bindestrich (-) ein.',pivot:'Wähle die Pivotzeile mit dem kleinsten zulässigen Quotienten.'})[t.stage];work.append(trainTable(s,()=>false));
   if(t.stage==='column'){
    s.names.forEach((name,j)=>work.append(trainButton(name,()=>{if(s.basis.includes(j)||C.objective(s)[j].cmp(0)<=0){feedback.textContent='Diese Spalte verbessert das Min-Ziel nicht: Wähle eine Nichtbasisspalte mit δ > 0.';return;}t.col=j;trainAdvance(guided?'ratios':'pivot');})));
   }else if(t.stage==='ratios'){
